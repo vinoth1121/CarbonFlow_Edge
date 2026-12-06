@@ -263,3 +263,8 @@ def get_energy_metrics():
 def dashboard():
     from fastapi.responses import FileResponse
     return FileResponse(Path(__file__).parent / "static" / "dashboard.html")
+
+# Research dashboard browser security.
+from backend.app.control_centre_csp import ControlCentreCSP
+
+app.add_middleware(ControlCentreCSP)
