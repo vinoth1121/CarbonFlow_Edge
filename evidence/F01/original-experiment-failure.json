@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-11-28T06:12:52.626827+00:00",
+  "benchmark_version": "foreground-v2",
+  "stage": "execution-evidence",
+  "error_type": "ConnectionError",
+  "message": "HTTPConnectionPool(host='127.0.0.1', port=9091): Max retries exceeded with url: /api/v1/query?query=kepler_pod_cpu_joules_total%7Bzone%3D%22package%22%2Cnamespace%3D%22kepler%22%2Cjob%3D%22kepler%22%2Cpod_namespace%3D%22carbonflow-jobs%22%2Cpod_id%3D%22f9b7fca0-a115-4452-8b95-19ced3bafb3d%22%7D%5B121s%5D&time=1795846359.0&timeout=8s (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=9091): Failed to establish a new connection: [Errno 111] Connection refused\"))",
+  "automatic_retry": false,
+  "pilot_accepted": false
+}

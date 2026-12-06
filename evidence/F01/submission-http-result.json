@@ -1,0 +1,4 @@
+{
+  "status": 202,
+  "body": "{\"workload_id\":\"37ddb290-bf7e-49d7-afad-c56027a7418d\",\"job_name\":\"carbonflow-37ddb290-bf7e-49d7-afad-c56027a7418d\",\"namespace\":\"carbonflow-jobs\",\"status\":\"queued\",\"submitted\":true,\"reused_intent\":false,\"recovered_existing\":false,\"already_finalized\":false,\"message\":\"Energy benchmark execution recorded.\"}"
+}

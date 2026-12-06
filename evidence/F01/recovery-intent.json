@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-11-28T06:28:09.261879+00:00",
+  "experiment_id": "F01",
+  "workload_id": "37ddb290-bf7e-49d7-afad-c56027a7418d",
+  "run_id": "60d09837-289b-4895-9a03-896c77b75f88",
+  "pod_uid": "f9b7fca0-a115-4452-8b95-19ced3bafb3d",
+  "original_failure_preserved": true,
+  "workload_resubmission": false
+}

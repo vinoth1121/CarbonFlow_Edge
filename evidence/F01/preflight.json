@@ -1,0 +1,98 @@
+{
+  "benchmark_version": "foreground-v2",
+  "pilot_number": 1,
+  "timestamp": "2026-11-28T06:10:38.592569+00:00",
+  "database": {
+    "workloads": 22,
+    "workload_runs": 19,
+    "workload_energy_measurements": 7,
+    "scheduling_decisions": 3
+  },
+  "environment": {
+    "timestamp": "2026-11-28T06:10:37.938431+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 50.0,
+    "system_load": [
+      "1.98",
+      "2.08",
+      "1.98"
+    ]
+  },
+  "monitoring": {
+    "health": "up",
+    "interval": "5s",
+    "timeout": "4s",
+    "availability": 1.0,
+    "telemetry_age_seconds": 3.7860000133514404
+  },
+  "reference": {
+    "benchmark_version": "foreground-v2",
+    "job_uid": "536763d5-8898-4a71-b4d6-c0c4d0769dbd",
+    "node": "asus-tuf-gaming-f16",
+    "image": "busybox:1.36.1",
+    "image_id": "docker.io/library/busybox@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+    "command": [
+      "/bin/sh",
+      "-c"
+    ],
+    "args": [
+      "set -eu\nexec busybox awk -v duration=120 'function monotonic_seconds(    line, fields, rc) {\n    rc = (getline line < \"/proc/uptime\")\n\n    close(\"/proc/uptime\")\n\n    if (rc != 1 || line !~ /^[0-9]+[.][0-9]+[ \\t]/) {\n        print \"Cannot read monotonic uptime\" > \"/dev/stderr\"\n        exit 1\n    }\n\n    split(line, fields)\n\n    return fields[1] + 0\n}\n\nBEGIN {\n    if (duration < 1 || duration > 120 || duration != int(duration)) {\n        print \"Invalid duration\" > \"/dev/stderr\"\n        exit 1\n    }\n\n    print \"CarbonFlow Energy Benchmark Started\"\n\n    printf \"Duration: %d seconds\\n\", duration\n\n    print \"Benchmark version: foreground-v2\"\n\n    fflush()\n\n    started = monotonic_seconds()\n\n    previous = started\n\n    count = 0\n\n    checksum = 1\n\n    do {\n        for (i = 0; i < 1024; i++) {\n            checksum = (checksum * 33 + 17) % 65521\n            count++\n        }\n\n        now = monotonic_seconds()\n\n        if (now < previous) {\n            print \"Monotonic clock moved backward\" > \"/dev/stderr\"\n            exit 1\n        }\n\n        previous = now\n\n    } while (now - started < duration)\n\n    printf \"Iterations: %.0f\\n\", count\n\n    printf \"Checksum: %.0f\\n\", checksum\n\n    printf \"Elapsed: %.3f seconds\\n\", now - started\n\n    print \"CarbonFlow Energy Benchmark Completed\"\n}'\n"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "500m",
+        "memory": "128Mi"
+      },
+      "requests": {
+        "cpu": "250m",
+        "memory": "64Mi"
+      }
+    }
+  },
+  "controller_image": "docker.io/library/carbonflow-controller:v0.6.0",
+  "execution_profile": "energy-benchmark-cpu250",
+  "registration_profile": {
+    "name": "CarbonFlow Energy Benchmark CPU250",
+    "cpu": 250,
+    "memory": 64,
+    "criticality": "flexible"
+  },
+  "expected_resources": {
+    "requests": {
+      "cpu": "250m",
+      "memory": "64Mi"
+    },
+    "limits": {
+      "cpu": "250m",
+      "memory": "128Mi"
+    }
+  },
+  "experiment_kind": "feasibility",
+  "experiment_id": "F01",
+  "runtime_identity": {
+    "boot_id": "9d67820c-f4a5-4afc-a6d7-18aac97ca00b",
+    "kernel": "7.0.0-44-generic",
+    "node": "asus-tuf-gaming-f16",
+    "node_uid": "43639a2b-1578-4b8f-a95b-15e802d1cc06",
+    "node_info": {
+      "architecture": "amd64",
+      "bootID": "9d67820c-f4a5-4afc-a6d7-18aac97ca00b",
+      "containerRuntimeVersion": "containerd://2.3.4-k3s1.36",
+      "kernelVersion": "7.0.0-44-generic",
+      "kubeProxyVersion": "",
+      "kubeletVersion": "v1.36.5+k3s1",
+      "machineID": "fa7e015711f141feb0add286d44c4298",
+      "operatingSystem": "linux",
+      "osImage": "Ubuntu 26.04.1 LTS",
+      "swap": {
+        "capacity": 4294963200
+      },
+      "systemUUID": "cf41e1ea-62c3-ef4e-ada9-e49b6ba2820d"
+    },
+    "controller_pod_uid": "c0d3869f-d2c2-42e7-a20d-3958cba95861",
+    "controller_container_id": "containerd://c25e10552d7fcfdc98928c89caa7b30e0567a4d797590fb02b10cce3760c1ef5",
+    "controller_image_id": "sha256:d26799d2b420b2f8d887ff9bcca70c8c9acff02987d1bf51992a5a6e40585b5a",
+    "controller_restart_count": 1
+  }
+}

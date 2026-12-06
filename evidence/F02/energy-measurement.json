@@ -1,0 +1,21 @@
+{
+  "measurement_id": "ced7b367-eefc-4b9c-b5a8-fa495eb4ba2b",
+  "workload_run_id": "12f61648-e869-4576-824c-fa6f163ea8f4",
+  "pod_uid": "c4abe2bf-bc0d-4cce-8375-1a8caf66add8",
+  "pod_name": "carbonflow-db9196f2-7d7e-4f75-a936-b3e3dedc263c-9wsvd",
+  "namespace": "carbonflow-jobs",
+  "node_name": "asus-tuf-gaming-f16",
+  "source": "Kepler / Intel RAPL",
+  "measurement_method": "observed_counter_delta",
+  "energy_scope": "attributed_cpu_package",
+  "energy_zone": "package",
+  "observed_energy_joules": "177.713694",
+  "observed_average_power_watts": "1.506048",
+  "coverage_percent": "98.33",
+  "sample_count": 60,
+  "extrapolated": false,
+  "persisted": true,
+  "created": true,
+  "reused_measurement": false,
+  "reused_existing": false
+}

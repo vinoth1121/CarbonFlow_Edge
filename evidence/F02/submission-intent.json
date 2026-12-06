@@ -1,0 +1,6 @@
+{
+  "timestamp": "2026-11-28T07:09:12.008427+00:00",
+  "workload_id": "db9196f2-7d7e-4f75-a936-b3e3dedc263c",
+  "benchmark_version": "foreground-v2",
+  "execution_profile": "energy-benchmark-cpu1000"
+}

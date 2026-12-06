@@ -1,0 +1,310 @@
+[
+  {
+    "timestamp": "2026-11-28T07:09:11.149530+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 53.0,
+    "system_load": [
+      "1.57",
+      "1.66",
+      "1.61"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:09:12.051240+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 53.0,
+    "system_load": [
+      "1.57",
+      "1.66",
+      "1.61"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:09:17.290470+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 65.0,
+    "system_load": [
+      "1.60",
+      "1.66",
+      "1.61"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:09:22.388277+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 62.0,
+    "system_load": [
+      "1.80",
+      "1.70",
+      "1.62"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:09:27.487633+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 62.0,
+    "system_load": [
+      "1.73",
+      "1.69",
+      "1.62"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:09:32.578655+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 61.0,
+    "system_load": [
+      "1.75",
+      "1.70",
+      "1.62"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:09:37.673517+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 61.0,
+    "system_load": [
+      "1.85",
+      "1.72",
+      "1.63"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:09:42.780210+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 62.0,
+    "system_load": [
+      "1.95",
+      "1.74",
+      "1.64"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:09:47.884913+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 62.0,
+    "system_load": [
+      "2.03",
+      "1.76",
+      "1.65"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:09:53.006046+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 61.0,
+    "system_load": [
+      "2.11",
+      "1.78",
+      "1.65"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:09:58.114270+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 61.0,
+    "system_load": [
+      "2.02",
+      "1.77",
+      "1.65"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:10:03.216345+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 52.0,
+    "system_load": [
+      "2.02",
+      "1.77",
+      "1.65"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:10:08.326857+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 60.0,
+    "system_load": [
+      "2.02",
+      "1.78",
+      "1.65"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:10:13.430290+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 61.0,
+    "system_load": [
+      "2.18",
+      "1.81",
+      "1.67"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:10:18.558703+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 61.0,
+    "system_load": [
+      "2.24",
+      "1.83",
+      "1.67"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:10:23.664706+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 60.0,
+    "system_load": [
+      "2.14",
+      "1.82",
+      "1.67"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:10:28.768806+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 60.0,
+    "system_load": [
+      "2.13",
+      "1.82",
+      "1.67"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:10:33.863613+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 61.0,
+    "system_load": [
+      "2.04",
+      "1.81",
+      "1.67"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:10:38.970054+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 68.0,
+    "system_load": [
+      "2.04",
+      "1.81",
+      "1.67"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:10:44.062642+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 68.0,
+    "system_load": [
+      "1.95",
+      "1.80",
+      "1.67"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:10:49.172213+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 62.0,
+    "system_load": [
+      "2.04",
+      "1.82",
+      "1.67"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:10:54.266662+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 60.0,
+    "system_load": [
+      "1.95",
+      "1.81",
+      "1.67"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:10:59.361173+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 57.0,
+    "system_load": [
+      "1.88",
+      "1.79",
+      "1.66"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:11:04.451466+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 67.0,
+    "system_load": [
+      "2.13",
+      "1.85",
+      "1.68"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:11:09.544538+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 68.0,
+    "system_load": [
+      "2.04",
+      "1.83",
+      "1.68"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:11:14.644701+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 50.0,
+    "system_load": [
+      "2.03",
+      "1.83",
+      "1.68"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:11:19.786299+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 49.0,
+    "system_load": [
+      "1.95",
+      "1.82",
+      "1.68"
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T07:11:20.765306+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 52.0,
+    "system_load": [
+      "1.95",
+      "1.82",
+      "1.68"
+    ]
+  }
+]

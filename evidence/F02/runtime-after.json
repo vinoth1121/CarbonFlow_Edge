@@ -1,0 +1,25 @@
+{
+  "boot_id": "9d67820c-f4a5-4afc-a6d7-18aac97ca00b",
+  "kernel": "7.0.0-44-generic",
+  "node": "asus-tuf-gaming-f16",
+  "node_uid": "43639a2b-1578-4b8f-a95b-15e802d1cc06",
+  "node_info": {
+    "architecture": "amd64",
+    "bootID": "9d67820c-f4a5-4afc-a6d7-18aac97ca00b",
+    "containerRuntimeVersion": "containerd://2.3.4-k3s1.36",
+    "kernelVersion": "7.0.0-44-generic",
+    "kubeProxyVersion": "",
+    "kubeletVersion": "v1.36.5+k3s1",
+    "machineID": "fa7e015711f141feb0add286d44c4298",
+    "operatingSystem": "linux",
+    "osImage": "Ubuntu 26.04.1 LTS",
+    "swap": {
+      "capacity": 4294963200
+    },
+    "systemUUID": "cf41e1ea-62c3-ef4e-ada9-e49b6ba2820d"
+  },
+  "controller_pod_uid": "c0d3869f-d2c2-42e7-a20d-3958cba95861",
+  "controller_container_id": "containerd://c25e10552d7fcfdc98928c89caa7b30e0567a4d797590fb02b10cce3760c1ef5",
+  "controller_image_id": "sha256:d26799d2b420b2f8d887ff9bcca70c8c9acff02987d1bf51992a5a6e40585b5a",
+  "controller_restart_count": 1
+}

@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-11-28T06:10:38.803232+00:00",
+  "benchmark_version": "foreground-v2",
+  "execution_profile": "energy-benchmark-cpu250",
+  "experiment_kind": "feasibility",
+  "payload": {
+    "name": "CarbonFlow Energy Benchmark CPU250",
+    "criticality": "flexible",
+    "cpu_millicores": 250,
+    "memory_mib": 64,
+    "allow_delay": false,
+    "deadline_at": null
+  }
+}

@@ -1,0 +1,3122 @@
+{
+  "node_cpu_frequency": {
+    "selector": "node_cpu_scaling_frequency_hertz",
+    "window_start": 1795846148,
+    "window_end": 1795846237,
+    "samples_inside_window": 24,
+    "prometheus_response": {
+      "status": "success",
+      "data": {
+        "resultType": "matrix",
+        "result": [
+          {
+            "metric": {
+              "__name__": "node_cpu_scaling_frequency_hertz",
+              "container": "node-exporter",
+              "cpu": "0",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "641146000"
+              ],
+              [
+                1795846177.043,
+                "727212000"
+              ],
+              [
+                1795846207.043,
+                "2171986000"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_scaling_frequency_hertz",
+              "container": "node-exporter",
+              "cpu": "1",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "692616000"
+              ],
+              [
+                1795846177.043,
+                "754798000"
+              ],
+              [
+                1795846207.043,
+                "2113660000"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_scaling_frequency_hertz",
+              "container": "node-exporter",
+              "cpu": "10",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "604932000"
+              ],
+              [
+                1795846177.043,
+                "1059857000"
+              ],
+              [
+                1795846207.043,
+                "399447000"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_scaling_frequency_hertz",
+              "container": "node-exporter",
+              "cpu": "11",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "750275000"
+              ],
+              [
+                1795846177.043,
+                "2210243000"
+              ],
+              [
+                1795846207.043,
+                "726589000"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_scaling_frequency_hertz",
+              "container": "node-exporter",
+              "cpu": "2",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "848887000"
+              ],
+              [
+                1795846177.043,
+                "1600552000"
+              ],
+              [
+                1795846207.043,
+                "399669000"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_scaling_frequency_hertz",
+              "container": "node-exporter",
+              "cpu": "3",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1361077000"
+              ],
+              [
+                1795846177.043,
+                "3313282000"
+              ],
+              [
+                1795846207.043,
+                "400000000"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_scaling_frequency_hertz",
+              "container": "node-exporter",
+              "cpu": "4",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "587649000"
+              ],
+              [
+                1795846177.043,
+                "3800000000"
+              ],
+              [
+                1795846207.043,
+                "400000000"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_scaling_frequency_hertz",
+              "container": "node-exporter",
+              "cpu": "5",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1700048000"
+              ],
+              [
+                1795846177.043,
+                "3800000000"
+              ],
+              [
+                1795846207.043,
+                "400000000"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_scaling_frequency_hertz",
+              "container": "node-exporter",
+              "cpu": "6",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1262884000"
+              ],
+              [
+                1795846177.043,
+                "3799961000"
+              ],
+              [
+                1795846207.043,
+                "1857768000"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_scaling_frequency_hertz",
+              "container": "node-exporter",
+              "cpu": "7",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1614550000"
+              ],
+              [
+                1795846177.043,
+                "400000000"
+              ],
+              [
+                1795846207.043,
+                "1090475000"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_scaling_frequency_hertz",
+              "container": "node-exporter",
+              "cpu": "8",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "916769000"
+              ],
+              [
+                1795846177.043,
+                "558645000"
+              ],
+              [
+                1795846207.043,
+                "1730111000"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_scaling_frequency_hertz",
+              "container": "node-exporter",
+              "cpu": "9",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1153808000"
+              ],
+              [
+                1795846177.043,
+                "687195000"
+              ],
+              [
+                1795846207.043,
+                "1310011000"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "node_cpu_seconds": {
+    "selector": "node_cpu_seconds_total",
+    "window_start": 1795846148,
+    "window_end": 1795846237,
+    "samples_inside_window": 192,
+    "prometheus_response": {
+      "status": "success",
+      "data": {
+        "resultType": "matrix",
+        "result": [
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "0",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "idle",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1639.65"
+              ],
+              [
+                1795846177.043,
+                "1663.18"
+              ],
+              [
+                1795846207.043,
+                "1687.63"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "0",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "iowait",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1.38"
+              ],
+              [
+                1795846177.043,
+                "1.39"
+              ],
+              [
+                1795846207.043,
+                "1.39"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "0",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "irq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "0",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "nice",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0.32"
+              ],
+              [
+                1795846177.043,
+                "0.32"
+              ],
+              [
+                1795846207.043,
+                "0.33"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "0",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "softirq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "2.3"
+              ],
+              [
+                1795846177.043,
+                "2.32"
+              ],
+              [
+                1795846207.043,
+                "2.33"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "0",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "steal",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "0",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "system",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "63.71"
+              ],
+              [
+                1795846177.043,
+                "64.5"
+              ],
+              [
+                1795846207.043,
+                "65.26"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "0",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "user",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "267.44"
+              ],
+              [
+                1795846177.043,
+                "272.16"
+              ],
+              [
+                1795846207.043,
+                "276.03"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "1",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "idle",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1790.01"
+              ],
+              [
+                1795846177.043,
+                "1817.32"
+              ],
+              [
+                1795846207.043,
+                "1845.16"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "1",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "iowait",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0.84"
+              ],
+              [
+                1795846177.043,
+                "0.84"
+              ],
+              [
+                1795846207.043,
+                "0.84"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "1",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "irq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "1",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "nice",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1.03"
+              ],
+              [
+                1795846177.043,
+                "1.03"
+              ],
+              [
+                1795846207.043,
+                "1.04"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "1",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "softirq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1.37"
+              ],
+              [
+                1795846177.043,
+                "1.38"
+              ],
+              [
+                1795846207.043,
+                "1.39"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "1",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "steal",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "1",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "system",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "65.23"
+              ],
+              [
+                1795846177.043,
+                "66"
+              ],
+              [
+                1795846207.043,
+                "66.63"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "1",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "user",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "131.56"
+              ],
+              [
+                1795846177.043,
+                "132.71"
+              ],
+              [
+                1795846207.043,
+                "133.46"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "10",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "idle",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1785.99"
+              ],
+              [
+                1795846177.043,
+                "1813.05"
+              ],
+              [
+                1795846207.043,
+                "1840.44"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "10",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "iowait",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0.78"
+              ],
+              [
+                1795846177.043,
+                "0.78"
+              ],
+              [
+                1795846207.043,
+                "0.78"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "10",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "irq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "10",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "nice",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0.16"
+              ],
+              [
+                1795846177.043,
+                "0.16"
+              ],
+              [
+                1795846207.043,
+                "0.16"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "10",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "softirq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1.07"
+              ],
+              [
+                1795846177.043,
+                "1.08"
+              ],
+              [
+                1795846207.043,
+                "1.09"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "10",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "steal",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "10",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "system",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "55.61"
+              ],
+              [
+                1795846177.043,
+                "56.18"
+              ],
+              [
+                1795846207.043,
+                "56.79"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "10",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "user",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "174.14"
+              ],
+              [
+                1795846177.043,
+                "176.03"
+              ],
+              [
+                1795846207.043,
+                "177.48"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "11",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "idle",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1804.75"
+              ],
+              [
+                1795846177.043,
+                "1832.01"
+              ],
+              [
+                1795846207.043,
+                "1859.38"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "11",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "iowait",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0.58"
+              ],
+              [
+                1795846177.043,
+                "0.58"
+              ],
+              [
+                1795846207.043,
+                "0.58"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "11",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "irq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "11",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "nice",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0.04"
+              ],
+              [
+                1795846177.043,
+                "0.04"
+              ],
+              [
+                1795846207.043,
+                "0.06"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "11",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "softirq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0.98"
+              ],
+              [
+                1795846177.043,
+                "0.99"
+              ],
+              [
+                1795846207.043,
+                "1"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "11",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "steal",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "11",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "system",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "51.24"
+              ],
+              [
+                1795846177.043,
+                "51.83"
+              ],
+              [
+                1795846207.043,
+                "52.38"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "11",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "user",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "164.07"
+              ],
+              [
+                1795846177.043,
+                "165.82"
+              ],
+              [
+                1795846207.043,
+                "167.44"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "2",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "idle",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1641.41"
+              ],
+              [
+                1795846177.043,
+                "1666.65"
+              ],
+              [
+                1795846207.043,
+                "1692.11"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "2",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "iowait",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1.26"
+              ],
+              [
+                1795846177.043,
+                "1.27"
+              ],
+              [
+                1795846207.043,
+                "1.27"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "2",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "irq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "2",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "nice",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0.72"
+              ],
+              [
+                1795846177.043,
+                "0.72"
+              ],
+              [
+                1795846207.043,
+                "0.72"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "2",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "softirq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "9.75"
+              ],
+              [
+                1795846177.043,
+                "9.83"
+              ],
+              [
+                1795846207.043,
+                "9.99"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "2",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "steal",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "2",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "system",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "76.67"
+              ],
+              [
+                1795846177.043,
+                "77.47"
+              ],
+              [
+                1795846207.043,
+                "78.25"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "2",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "user",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "270.74"
+              ],
+              [
+                1795846177.043,
+                "273.86"
+              ],
+              [
+                1795846207.043,
+                "276.79"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "3",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "idle",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1827.61"
+              ],
+              [
+                1795846177.043,
+                "1853.94"
+              ],
+              [
+                1795846207.043,
+                "1880.08"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "3",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "iowait",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1.55"
+              ],
+              [
+                1795846177.043,
+                "1.56"
+              ],
+              [
+                1795846207.043,
+                "1.56"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "3",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "irq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "3",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "nice",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0.2"
+              ],
+              [
+                1795846177.043,
+                "0.2"
+              ],
+              [
+                1795846207.043,
+                "0.2"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "3",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "softirq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0.54"
+              ],
+              [
+                1795846177.043,
+                "0.55"
+              ],
+              [
+                1795846207.043,
+                "0.55"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "3",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "steal",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "3",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "system",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "36.04"
+              ],
+              [
+                1795846177.043,
+                "36.56"
+              ],
+              [
+                1795846207.043,
+                "37.17"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "3",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "user",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "172.88"
+              ],
+              [
+                1795846177.043,
+                "175.73"
+              ],
+              [
+                1795846207.043,
+                "178.71"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "4",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "idle",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1631.36"
+              ],
+              [
+                1795846177.043,
+                "1656.55"
+              ],
+              [
+                1795846207.043,
+                "1681.51"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "4",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "iowait",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1.16"
+              ],
+              [
+                1795846177.043,
+                "1.16"
+              ],
+              [
+                1795846207.043,
+                "1.17"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "4",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "irq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "4",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "nice",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0.25"
+              ],
+              [
+                1795846177.043,
+                "0.25"
+              ],
+              [
+                1795846207.043,
+                "0.26"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "4",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "softirq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1.18"
+              ],
+              [
+                1795846177.043,
+                "1.19"
+              ],
+              [
+                1795846207.043,
+                "1.2"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "4",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "steal",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "4",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "system",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "73.79"
+              ],
+              [
+                1795846177.043,
+                "74.6"
+              ],
+              [
+                1795846207.043,
+                "75.54"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "4",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "user",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "297.49"
+              ],
+              [
+                1795846177.043,
+                "300.82"
+              ],
+              [
+                1795846207.043,
+                "304.26"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "5",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "idle",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1784.19"
+              ],
+              [
+                1795846177.043,
+                "1810.93"
+              ],
+              [
+                1795846207.043,
+                "1838.55"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "5",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "iowait",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1.18"
+              ],
+              [
+                1795846177.043,
+                "1.19"
+              ],
+              [
+                1795846207.043,
+                "1.21"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "5",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "irq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "5",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "nice",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0.08"
+              ],
+              [
+                1795846177.043,
+                "0.08"
+              ],
+              [
+                1795846207.043,
+                "0.08"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "5",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "softirq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0.45"
+              ],
+              [
+                1795846177.043,
+                "0.46"
+              ],
+              [
+                1795846207.043,
+                "0.46"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "5",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "steal",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "5",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "system",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "39.13"
+              ],
+              [
+                1795846177.043,
+                "39.62"
+              ],
+              [
+                1795846207.043,
+                "39.99"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "5",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "user",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "217.71"
+              ],
+              [
+                1795846177.043,
+                "220.31"
+              ],
+              [
+                1795846207.043,
+                "222.06"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "6",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "idle",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1603.01"
+              ],
+              [
+                1795846177.043,
+                "1627.16"
+              ],
+              [
+                1795846207.043,
+                "1651.85"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "6",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "iowait",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1.46"
+              ],
+              [
+                1795846177.043,
+                "1.47"
+              ],
+              [
+                1795846207.043,
+                "1.47"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "6",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "irq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "6",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "nice",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0.2"
+              ],
+              [
+                1795846177.043,
+                "0.2"
+              ],
+              [
+                1795846207.043,
+                "0.21"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "6",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "softirq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1.16"
+              ],
+              [
+                1795846177.043,
+                "1.18"
+              ],
+              [
+                1795846207.043,
+                "1.19"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "6",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "steal",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "6",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "system",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "77.99"
+              ],
+              [
+                1795846177.043,
+                "78.94"
+              ],
+              [
+                1795846207.043,
+                "79.95"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "6",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "user",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "323.79"
+              ],
+              [
+                1795846177.043,
+                "328.05"
+              ],
+              [
+                1795846207.043,
+                "331.7"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "7",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "idle",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1809.3"
+              ],
+              [
+                1795846177.043,
+                "1836.35"
+              ],
+              [
+                1795846207.043,
+                "1864.39"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "7",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "iowait",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1"
+              ],
+              [
+                1795846177.043,
+                "1"
+              ],
+              [
+                1795846207.043,
+                "1"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "7",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "irq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "7",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "nice",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0.28"
+              ],
+              [
+                1795846177.043,
+                "0.28"
+              ],
+              [
+                1795846207.043,
+                "0.28"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "7",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "softirq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0.34"
+              ],
+              [
+                1795846177.043,
+                "0.35"
+              ],
+              [
+                1795846207.043,
+                "0.35"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "7",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "steal",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "7",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "system",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "35.95"
+              ],
+              [
+                1795846177.043,
+                "36.31"
+              ],
+              [
+                1795846207.043,
+                "36.6"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "7",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "user",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "197.9"
+              ],
+              [
+                1795846177.043,
+                "200.3"
+              ],
+              [
+                1795846207.043,
+                "201.76"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "8",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "idle",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1725.02"
+              ],
+              [
+                1795846177.043,
+                "1751.31"
+              ],
+              [
+                1795846207.043,
+                "1777.91"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "8",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "iowait",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0.74"
+              ],
+              [
+                1795846177.043,
+                "0.74"
+              ],
+              [
+                1795846207.043,
+                "0.74"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "8",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "irq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "8",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "nice",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0.12"
+              ],
+              [
+                1795846177.043,
+                "0.12"
+              ],
+              [
+                1795846207.043,
+                "0.13"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "8",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "softirq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1.45"
+              ],
+              [
+                1795846177.043,
+                "1.46"
+              ],
+              [
+                1795846207.043,
+                "1.47"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "8",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "steal",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "8",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "system",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "71.33"
+              ],
+              [
+                1795846177.043,
+                "72.07"
+              ],
+              [
+                1795846207.043,
+                "72.88"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "8",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "user",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "211.87"
+              ],
+              [
+                1795846177.043,
+                "214.17"
+              ],
+              [
+                1795846207.043,
+                "216.11"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "9",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "idle",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1761.61"
+              ],
+              [
+                1795846177.043,
+                "1788.29"
+              ],
+              [
+                1795846207.043,
+                "1815.39"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "9",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "iowait",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0.63"
+              ],
+              [
+                1795846177.043,
+                "0.63"
+              ],
+              [
+                1795846207.043,
+                "0.64"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "9",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "irq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "9",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "nice",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0.11"
+              ],
+              [
+                1795846177.043,
+                "0.11"
+              ],
+              [
+                1795846207.043,
+                "0.11"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "9",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "softirq",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1.26"
+              ],
+              [
+                1795846177.043,
+                "1.27"
+              ],
+              [
+                1795846207.043,
+                "1.28"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "9",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "steal",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "0"
+              ],
+              [
+                1795846177.043,
+                "0"
+              ],
+              [
+                1795846207.043,
+                "0"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "9",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "system",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "61.78"
+              ],
+              [
+                1795846177.043,
+                "62.42"
+              ],
+              [
+                1795846207.043,
+                "63.09"
+              ]
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "node_cpu_seconds_total",
+              "container": "node-exporter",
+              "cpu": "9",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "mode": "user",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "188.47"
+              ],
+              [
+                1795846177.043,
+                "190.61"
+              ],
+              [
+                1795846207.043,
+                "192.3"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "node_load1": {
+    "selector": "node_load1",
+    "window_start": 1795846148,
+    "window_end": 1795846237,
+    "samples_inside_window": 2,
+    "prometheus_response": {
+      "status": "success",
+      "data": {
+        "resultType": "matrix",
+        "result": [
+          {
+            "metric": {
+              "__name__": "node_load1",
+              "container": "node-exporter",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "1.97"
+              ],
+              [
+                1795846177.043,
+                "2.13"
+              ],
+              [
+                1795846207.043,
+                "2.32"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "node_available_memory": {
+    "selector": "node_memory_MemAvailable_bytes",
+    "window_start": 1795846148,
+    "window_end": 1795846237,
+    "samples_inside_window": 2,
+    "prometheus_response": {
+      "status": "success",
+      "data": {
+        "resultType": "matrix",
+        "result": [
+          {
+            "metric": {
+              "__name__": "node_memory_MemAvailable_bytes",
+              "container": "node-exporter",
+              "endpoint": "http-metrics",
+              "instance": "192.168.29.18:9100",
+              "job": "node-exporter",
+              "namespace": "monitoring",
+              "pod": "carbonflow-monitoring-prometheus-node-exporter-9km84",
+              "service": "carbonflow-monitoring-prometheus-node-exporter"
+            },
+            "values": [
+              [
+                1795846147.043,
+                "8144781312"
+              ],
+              [
+                1795846177.043,
+                "8152580096"
+              ],
+              [
+                1795846207.043,
+                "8170332160"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

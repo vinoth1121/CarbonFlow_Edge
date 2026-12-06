@@ -1,0 +1,175 @@
+{
+  "campaign_id": "carbonflow-profile-campaign-v1",
+  "plan_sha256": "6cbd10039d1f6cd6064c57c9a2c89923b340cd4c517c25d4461c72c69d93431c",
+  "timestamp": "2026-11-28T10:50:02.698717+00:00",
+  "runtime_identity": {
+    "boot_id": "7d3a04c9-3f19-43ac-8757-8a99016e166e",
+    "kernel": "7.0.0-44-generic",
+    "node": "asus-tuf-gaming-f16",
+    "node_uid": "43639a2b-1578-4b8f-a95b-15e802d1cc06",
+    "node_info": {
+      "architecture": "amd64",
+      "bootID": "7d3a04c9-3f19-43ac-8757-8a99016e166e",
+      "containerRuntimeVersion": "containerd://2.3.4-k3s1.36",
+      "kernelVersion": "7.0.0-44-generic",
+      "kubeProxyVersion": "",
+      "kubeletVersion": "v1.36.5+k3s1",
+      "machineID": "fa7e015711f141feb0add286d44c4298",
+      "operatingSystem": "linux",
+      "osImage": "Ubuntu 26.04.1 LTS",
+      "swap": {
+        "capacity": 4294963200
+      },
+      "systemUUID": "cf41e1ea-62c3-ef4e-ada9-e49b6ba2820d"
+    },
+    "controller_pod_uid": "c0d3869f-d2c2-42e7-a20d-3958cba95861",
+    "controller_container_id": "containerd://3d096a03de01c121896f3c9c73d8a46e64896b494dd909b2eb93767dc04106f1",
+    "controller_image_id": "sha256:d26799d2b420b2f8d887ff9bcca70c8c9acff02987d1bf51992a5a6e40585b5a",
+    "controller_restart_count": 2,
+    "controller_started_at": "2026-11-28T10:18:49Z"
+  },
+  "historical_f02_runtime": {
+    "boot_id": "9d67820c-f4a5-4afc-a6d7-18aac97ca00b",
+    "kernel": "7.0.0-44-generic",
+    "node": "asus-tuf-gaming-f16",
+    "node_uid": "43639a2b-1578-4b8f-a95b-15e802d1cc06",
+    "node_info": {
+      "architecture": "amd64",
+      "bootID": "9d67820c-f4a5-4afc-a6d7-18aac97ca00b",
+      "containerRuntimeVersion": "containerd://2.3.4-k3s1.36",
+      "kernelVersion": "7.0.0-44-generic",
+      "kubeProxyVersion": "",
+      "kubeletVersion": "v1.36.5+k3s1",
+      "machineID": "fa7e015711f141feb0add286d44c4298",
+      "operatingSystem": "linux",
+      "osImage": "Ubuntu 26.04.1 LTS",
+      "swap": {
+        "capacity": 4294963200
+      },
+      "systemUUID": "cf41e1ea-62c3-ef4e-ada9-e49b6ba2820d"
+    },
+    "controller_pod_uid": "c0d3869f-d2c2-42e7-a20d-3958cba95861",
+    "controller_container_id": "containerd://c25e10552d7fcfdc98928c89caa7b30e0567a4d797590fb02b10cce3760c1ef5",
+    "controller_image_id": "sha256:d26799d2b420b2f8d887ff9bcca70c8c9acff02987d1bf51992a5a6e40585b5a",
+    "controller_restart_count": 1
+  },
+  "database": {
+    "workloads": 24,
+    "workload_runs": 21,
+    "workload_energy_measurements": 8,
+    "scheduling_decisions": 3
+  },
+  "environment": {
+    "timestamp": "2026-11-28T10:50:01.475794+00:00",
+    "external_power_online": true,
+    "power_profile": "balanced",
+    "cpu_package_temperature_c": 58.0,
+    "system_load": [
+      "1.39",
+      "1.16",
+      "1.15"
+    ]
+  },
+  "monitoring": {
+    "health": "up",
+    "interval": "5s",
+    "timeout": "4s",
+    "availability": 1.0,
+    "telemetry_age_seconds": 1.1329998970031738
+  },
+  "reference": {
+    "benchmark_version": "foreground-v2",
+    "job_uid": "536763d5-8898-4a71-b4d6-c0c4d0769dbd",
+    "node": "asus-tuf-gaming-f16",
+    "image": "busybox:1.36.1",
+    "image_id": "docker.io/library/busybox@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+    "command": [
+      "/bin/sh",
+      "-c"
+    ],
+    "args": [
+      "set -eu\nexec busybox awk -v duration=120 'function monotonic_seconds(    line, fields, rc) {\n    rc = (getline line < \"/proc/uptime\")\n\n    close(\"/proc/uptime\")\n\n    if (rc != 1 || line !~ /^[0-9]+[.][0-9]+[ \\t]/) {\n        print \"Cannot read monotonic uptime\" > \"/dev/stderr\"\n        exit 1\n    }\n\n    split(line, fields)\n\n    return fields[1] + 0\n}\n\nBEGIN {\n    if (duration < 1 || duration > 120 || duration != int(duration)) {\n        print \"Invalid duration\" > \"/dev/stderr\"\n        exit 1\n    }\n\n    print \"CarbonFlow Energy Benchmark Started\"\n\n    printf \"Duration: %d seconds\\n\", duration\n\n    print \"Benchmark version: foreground-v2\"\n\n    fflush()\n\n    started = monotonic_seconds()\n\n    previous = started\n\n    count = 0\n\n    checksum = 1\n\n    do {\n        for (i = 0; i < 1024; i++) {\n            checksum = (checksum * 33 + 17) % 65521\n            count++\n        }\n\n        now = monotonic_seconds()\n\n        if (now < previous) {\n            print \"Monotonic clock moved backward\" > \"/dev/stderr\"\n            exit 1\n        }\n\n        previous = now\n\n    } while (now - started < duration)\n\n    printf \"Iterations: %.0f\\n\", count\n\n    printf \"Checksum: %.0f\\n\", checksum\n\n    printf \"Elapsed: %.3f seconds\\n\", now - started\n\n    print \"CarbonFlow Energy Benchmark Completed\"\n}'\n"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "500m",
+        "memory": "128Mi"
+      },
+      "requests": {
+        "cpu": "250m",
+        "memory": "64Mi"
+      }
+    }
+  },
+  "profile_dry_runs": [
+    {
+      "profile": "energy-benchmark-cpu1000",
+      "resources": {
+        "requests": {
+          "cpu": "250m",
+          "memory": "64Mi"
+        },
+        "limits": {
+          "cpu": "1000m",
+          "memory": "128Mi"
+        }
+      },
+      "admission": {
+        "job_name": "carbonflow-6f36c8c7-a1b8-4063-b19d-656273a7aba9",
+        "namespace": "carbonflow-jobs",
+        "kubernetes_uid": "50c20660-6c18-4245-9c0e-8de5d594b183",
+        "dry_run": true,
+        "submitted": false,
+        "recovered_existing": false
+      }
+    },
+    {
+      "profile": "energy-benchmark-cpu250",
+      "resources": {
+        "requests": {
+          "cpu": "250m",
+          "memory": "64Mi"
+        },
+        "limits": {
+          "cpu": "250m",
+          "memory": "128Mi"
+        }
+      },
+      "admission": {
+        "job_name": "carbonflow-81fdba02-e2a9-446a-a376-9f08cfcbc048",
+        "namespace": "carbonflow-jobs",
+        "kubernetes_uid": "c73f8335-abcd-4ccf-a6ac-fa9306c2bd09",
+        "dry_run": true,
+        "submitted": false,
+        "recovered_existing": false
+      }
+    },
+    {
+      "profile": "energy-benchmark",
+      "resources": {
+        "requests": {
+          "cpu": "250m",
+          "memory": "64Mi"
+        },
+        "limits": {
+          "cpu": "500m",
+          "memory": "128Mi"
+        }
+      },
+      "admission": {
+        "job_name": "carbonflow-311038f3-fd22-465d-aa42-7a7f29717faf",
+        "namespace": "carbonflow-jobs",
+        "kubernetes_uid": "2ab9e323-9ba5-49d2-83fa-bc156eb95764",
+        "dry_run": true,
+        "submitted": false,
+        "recovered_existing": false
+      }
+    }
+  ],
+  "runtime_baseline_validated": true,
+  "high_frequency_monitoring_enabled": false,
+  "real_experiment_executed": false,
+  "execution_authorized": false,
+  "training_authorized": false,
+  "model_qualified": false
+}

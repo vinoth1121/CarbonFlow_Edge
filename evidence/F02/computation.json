@@ -1,0 +1,10 @@
+{
+  "benchmark_version": "foreground-v2",
+  "duration_seconds": 120,
+  "elapsed_seconds": 120.0,
+  "iterations": 282005504,
+  "checksum": 59319,
+  "expected_checksum": 59319,
+  "checksum_verified": true,
+  "iterations_per_second": 2350045.8666666667
+}

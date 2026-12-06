@@ -1,0 +1,4 @@
+{
+  "status": 201,
+  "body": "{\"id\":\"37ddb290-bf7e-49d7-afad-c56027a7418d\",\"name\":\"CarbonFlow Energy Benchmark CPU250\",\"criticality\":\"flexible\",\"status\":\"submitted\",\"cpu_millicores\":250,\"memory_mib\":64,\"allow_delay\":false,\"deadline_at\":null,\"created_at\":\"2026-11-28T06:10:39Z\"}"
+}

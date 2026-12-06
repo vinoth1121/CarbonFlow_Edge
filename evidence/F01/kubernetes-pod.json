@@ -1,0 +1,219 @@
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "creationTimestamp": "2026-11-28T06:10:38Z",
+    "generateName": "carbonflow-37ddb290-bf7e-49d7-afad-c56027a7418d-",
+    "generation": 1,
+    "labels": {
+      "app": "carbonflow-edge",
+      "batch.kubernetes.io/controller-uid": "84bd323d-3c26-4a77-8e17-47e6105a7a67",
+      "batch.kubernetes.io/job-name": "carbonflow-37ddb290-bf7e-49d7-afad-c56027a7418d",
+      "carbonflow-benchmark-version": "foreground-v2",
+      "carbonflow-profile": "energy-benchmark-cpu250",
+      "carbonflow-workload-id": "37ddb290-bf7e-49d7-afad-c56027a7418d",
+      "controller-uid": "84bd323d-3c26-4a77-8e17-47e6105a7a67",
+      "job-name": "carbonflow-37ddb290-bf7e-49d7-afad-c56027a7418d"
+    },
+    "name": "carbonflow-37ddb290-bf7e-49d7-afad-c56027a7418d-9wds7",
+    "namespace": "carbonflow-jobs",
+    "ownerReferences": [
+      {
+        "apiVersion": "batch/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "Job",
+        "name": "carbonflow-37ddb290-bf7e-49d7-afad-c56027a7418d",
+        "uid": "84bd323d-3c26-4a77-8e17-47e6105a7a67"
+      }
+    ],
+    "resourceVersion": "56910",
+    "uid": "f9b7fca0-a115-4452-8b95-19ced3bafb3d"
+  },
+  "spec": {
+    "automountServiceAccountToken": false,
+    "containers": [
+      {
+        "args": [
+          "set -eu\nexec busybox awk -v duration=120 'function monotonic_seconds(    line, fields, rc) {\n    rc = (getline line < \"/proc/uptime\")\n\n    close(\"/proc/uptime\")\n\n    if (rc != 1 || line !~ /^[0-9]+[.][0-9]+[ \\t]/) {\n        print \"Cannot read monotonic uptime\" > \"/dev/stderr\"\n        exit 1\n    }\n\n    split(line, fields)\n\n    return fields[1] + 0\n}\n\nBEGIN {\n    if (duration < 1 || duration > 120 || duration != int(duration)) {\n        print \"Invalid duration\" > \"/dev/stderr\"\n        exit 1\n    }\n\n    print \"CarbonFlow Energy Benchmark Started\"\n\n    printf \"Duration: %d seconds\\n\", duration\n\n    print \"Benchmark version: foreground-v2\"\n\n    fflush()\n\n    started = monotonic_seconds()\n\n    previous = started\n\n    count = 0\n\n    checksum = 1\n\n    do {\n        for (i = 0; i < 1024; i++) {\n            checksum = (checksum * 33 + 17) % 65521\n            count++\n        }\n\n        now = monotonic_seconds()\n\n        if (now < previous) {\n            print \"Monotonic clock moved backward\" > \"/dev/stderr\"\n            exit 1\n        }\n\n        previous = now\n\n    } while (now - started < duration)\n\n    printf \"Iterations: %.0f\\n\", count\n\n    printf \"Checksum: %.0f\\n\", checksum\n\n    printf \"Elapsed: %.3f seconds\\n\", now - started\n\n    print \"CarbonFlow Energy Benchmark Completed\"\n}'\n"
+        ],
+        "command": [
+          "/bin/sh",
+          "-c"
+        ],
+        "image": "busybox:1.36.1",
+        "imagePullPolicy": "IfNotPresent",
+        "name": "energy-benchmark",
+        "resources": {
+          "limits": {
+            "cpu": "250m",
+            "memory": "128Mi"
+          },
+          "requests": {
+            "cpu": "250m",
+            "memory": "64Mi"
+          }
+        },
+        "securityContext": {
+          "allowPrivilegeEscalation": false,
+          "capabilities": {
+            "drop": [
+              "ALL"
+            ]
+          },
+          "readOnlyRootFilesystem": true
+        },
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "File"
+      }
+    ],
+    "dnsPolicy": "ClusterFirst",
+    "enableServiceLinks": false,
+    "nodeName": "asus-tuf-gaming-f16",
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "restartPolicy": "Never",
+    "schedulerName": "default-scheduler",
+    "securityContext": {
+      "runAsGroup": 10001,
+      "runAsNonRoot": true,
+      "runAsUser": 10001,
+      "seccompProfile": {
+        "type": "RuntimeDefault"
+      }
+    },
+    "serviceAccount": "carbonflow-workload",
+    "serviceAccountName": "carbonflow-workload",
+    "terminationGracePeriodSeconds": 30,
+    "tolerations": [
+      {
+        "effect": "NoExecute",
+        "key": "node.kubernetes.io/not-ready",
+        "operator": "Exists",
+        "tolerationSeconds": 300
+      },
+      {
+        "effect": "NoExecute",
+        "key": "node.kubernetes.io/unreachable",
+        "operator": "Exists",
+        "tolerationSeconds": 300
+      }
+    ]
+  },
+  "status": {
+    "allocatedResources": {
+      "cpu": "250m",
+      "memory": "64Mi"
+    },
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-28T06:12:41Z",
+        "observedGeneration": 1,
+        "status": "False",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-28T06:10:38Z",
+        "observedGeneration": 1,
+        "reason": "PodCompleted",
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-28T06:12:39Z",
+        "observedGeneration": 1,
+        "reason": "PodCompleted",
+        "status": "False",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-28T06:12:39Z",
+        "observedGeneration": 1,
+        "reason": "PodCompleted",
+        "status": "False",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-28T06:10:38Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "allocatedResources": {
+          "cpu": "250m",
+          "memory": "64Mi"
+        },
+        "containerID": "containerd://cfaa09c18af6faf4886bb5fe99646d7cb1e0b560480ec66738f68c690b0e0c3e",
+        "image": "docker.io/library/busybox:1.36.1",
+        "imageID": "docker.io/library/busybox@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+        "lastState": {},
+        "name": "energy-benchmark",
+        "ready": false,
+        "resources": {
+          "limits": {
+            "cpu": "250m",
+            "memory": "128Mi"
+          },
+          "requests": {
+            "cpu": "250m",
+            "memory": "64Mi"
+          }
+        },
+        "restartCount": 0,
+        "started": false,
+        "state": {
+          "terminated": {
+            "containerID": "containerd://cfaa09c18af6faf4886bb5fe99646d7cb1e0b560480ec66738f68c690b0e0c3e",
+            "exitCode": 0,
+            "finishedAt": "2026-11-28T06:12:39Z",
+            "reason": "Completed",
+            "startedAt": "2026-11-28T06:10:39Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 10001,
+            "supplementalGroups": [
+              10001
+            ],
+            "uid": 10001
+          }
+        }
+      }
+    ],
+    "hostIP": "192.168.29.18",
+    "hostIPs": [
+      {
+        "ip": "192.168.29.18"
+      }
+    ],
+    "observedGeneration": 1,
+    "phase": "Succeeded",
+    "podIP": "10.42.0.5",
+    "podIPs": [
+      {
+        "ip": "10.42.0.5"
+      }
+    ],
+    "qosClass": "Burstable",
+    "resources": {
+      "limits": {
+        "cpu": "250m",
+        "memory": "128Mi"
+      },
+      "requests": {
+        "cpu": "232m",
+        "memory": "64Mi"
+      }
+    },
+    "startTime": "2026-11-28T06:10:38Z"
+  }
+}

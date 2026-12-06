@@ -1,0 +1,20 @@
+{
+  "method": "observed_counter_delta",
+  "energy_zone": "package",
+  "energy_scope": "attributed_cpu_package",
+  "execution_duration_seconds": 120.0,
+  "observed_duration_seconds": 110.0,
+  "sample_count": 23,
+  "coverage_percent": 91.67,
+  "largest_sample_gap_seconds": 5.0,
+  "unobserved_start_seconds": 5.147,
+  "unobserved_end_seconds": 4.853,
+  "first_counter_joules": 0.760752,
+  "last_counter_joules": 17.777272,
+  "observed_energy_joules": 17.01652,
+  "observed_energy_wh": 0.0047268111,
+  "observed_energy_kwh": 4.726811e-06,
+  "observed_average_power_watts": 0.154696,
+  "counter_resets": 0,
+  "extrapolated": false
+}

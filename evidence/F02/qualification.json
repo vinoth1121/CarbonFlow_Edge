@@ -1,0 +1,26 @@
+{
+  "measurement_id": "ced7b367-eefc-4b9c-b5a8-fa495eb4ba2b",
+  "workload_run_id": "12f61648-e869-4576-824c-fa6f163ea8f4",
+  "workload_id": "db9196f2-7d7e-4f75-a936-b3e3dedc263c",
+  "node_name": "asus-tuf-gaming-f16",
+  "execution_profile": "energy-benchmark-cpu1000",
+  "energy_scope": "attributed_cpu_package",
+  "policy": "energy_measurement_screening_v1",
+  "measurement_consistent": true,
+  "recognized_provenance": true,
+  "full_observation_coverage": false,
+  "run_successful": true,
+  "observed_energy_joules": "177.713694",
+  "coverage_percent": "98.33",
+  "recalculated_energy_joules": "177.713694",
+  "recalculated_average_power_watts": "1.506048254237288135593220338983050847458",
+  "recalculated_coverage_percent": "98.33333333333333333333333333333333333333",
+  "consistency_errors": [],
+  "qualification_blockers": [
+    "whole_device_energy_not_measured",
+    "incomplete_observation_coverage",
+    "repeatability_not_established",
+    "independent_model_validation_not_completed",
+    "measurement_uncertainty_not_quantified"
+  ]
+}
