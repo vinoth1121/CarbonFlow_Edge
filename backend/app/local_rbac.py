@@ -53,6 +53,8 @@ READ_PATHS = {
     "/api/v1/research/decision-history",
     "/api/v1/research/fixed-work-results",
     "/api/v1/research/energy-advisory",
+    "/api/v1/research/cncie/status",
+    "/api/v1/research/cncie/dashboard",
     "/api/v1/research/scheduling-scenario",
 }
 
