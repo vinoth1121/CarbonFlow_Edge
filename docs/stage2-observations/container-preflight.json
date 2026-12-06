@@ -1,0 +1,37 @@
+{
+  "scope": "current host; checks do not demonstrate live execution",
+  "python": "3.13.5",
+  "battery_present": false,
+  "soc_percent": null,
+  "rapl_domains": [],
+  "idle_states": [],
+  "pinning_preview": {
+    "feasible": true,
+    "physical_core_groups": [
+      [
+        0
+      ]
+    ],
+    "logical_cpus": [
+      0
+    ],
+    "execution_authorized": false
+  },
+  "administrator_config_present": false,
+  "kubernetes": {
+    "status": "not_installed"
+  },
+  "webhook_permission": {
+    "status": "not_installed"
+  },
+  "nvidia": {
+    "status": "not_installed"
+  },
+  "openssl": {
+    "status": "ok",
+    "exit_code": 0
+  },
+  "docker": {
+    "status": "not_installed"
+  }
+}

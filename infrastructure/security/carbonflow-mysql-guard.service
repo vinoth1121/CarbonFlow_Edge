@@ -1,0 +1,13 @@
+
+[Unit]
+Description=CarbonFlow-Edge Private MySQL Firewall Guard
+Before=carbonflow-mysql-proxy.socket
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/nft -f /etc/nftables.d/carbonflow-mysql-guard.nft
+ExecReload=/usr/sbin/nft -f /etc/nftables.d/carbonflow-mysql-guard.nft
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CarbonFlow-Edge | Scheduling Intelligence</title>
+<style>
+:root{
+ color-scheme:dark;
+ --bg:#080e1c;
+ --panel:#132137;
+ --line:#293d56;
+ --text:#e5edf8;
+ --muted:#94a3b8;
+ --green:#34d399;
+ --blue:#60a5fa;
+ --amber:#fbbf24;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:radial-gradient(ellipse at top right,#17304c,var(--bg) 50%);
+ color:var(--text);
+ font:14px/1.6 system-ui,sans-serif;
+}
+main{max-width:1450px;margin:auto;padding:28px}
+h1,h2,h3,p{margin-top:0}
+a{color:var(--blue)}
+small,.muted{color:var(--muted)}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:14px;
+ margin-bottom:22px
+}
+.panel{
+ padding:22px;
+ background:linear-gradient(135deg,#172942,var(--panel));
+ border:1px solid var(--line);
+ border-radius:16px;
+ margin-bottom:18px
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:14px
+}
+label{display:block;margin-bottom:16px}
+input[type=number]{
+ width:100%;padding:10px;margin-top:6px;
+ background:#0b1425;border:1px solid var(--line);
+ border-radius:8px;font:inherit;color:var(--text)
+}
+input[type=range]{width:100%;accent-color:var(--green)}
+button{
+ border:1px solid var(--line);
+ border-radius:8px;
+ background:#192f47;color:var(--text);
+ padding:10px 15px;cursor:pointer;font:inherit
+}
+button.primary{
+ background:var(--green);color:#052e16;font-weight:bold
+}
+button:disabled{opacity:.5;cursor:wait}
+.value{font-size:30px;font-weight:750;color:var(--green)}
+.warning{color:var(--amber)}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+button[aria-pressed=true]{border-color:var(--green);color:var(--green)}
+.scene{
+ perspective:900px;
+ min-height:300px;
+ overflow:hidden;
+ background:#091524;
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:20px
+}
+.stage{
+ min-height:260px;
+ display:flex;
+ justify-content:center;
+ align-items:end;
+ gap:clamp(12px,4vw,40px);
+ transform-style:preserve-3d;
+ transition:transform .35s
+}
+.column{
+ width:clamp(55px,13vw,110px);
+ height:235px;
+ display:flex;flex-direction:column;
+ justify-content:flex-end;
+ align-items:center;gap:12px;
+ background:none;border:0;padding:0
+}
+.column .cuboid{
+ position:relative;
+ width:70%;
+ height:var(--height);
+ background:linear-gradient(90deg,#065f46,#34d399);
+ border:1px solid #86efac;
+ transform-style:preserve-3d;
+ min-height:2px
+}
+.column .cuboid:before{
+ content:"";
+ position:absolute;left:100%;top:0;
+ width:15px;height:100%;
+ background:#047857;
+ transform:skewY(-45deg);
+ transform-origin:left top
+}
+.column .cuboid:after{
+ content:"";
+ position:absolute;left:0;bottom:100%;
+ width:100%;height:15px;
+ background:#6ee7b7;
+ transform:skewX(-45deg);
+ transform-origin:left bottom
+}
+.column.rejected .cuboid{background:#a16207;border-color:#fbbf24}
+.column.rejected .cuboid:before{background:#854d0e}
+.column.rejected .cuboid:after{background:#fde68a}
+.column.selected{outline:2px solid #60a5fa;outline-offset:6px}
+.column small{white-space:nowrap}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap}
+th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted)}
+.good{color:var(--green)}
+#inspector{padding:12px;margin-top:12px;background:#0a1423;border-radius:8px}
+@media(max-width:700px){main{padding:14px}.panel{padding:16px}.scene{padding:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div>
+  <small>CARBONFLOW-EDGE / DECISION INTELLIGENCE</small>
+  <h1>Scheduling Command Centre</h1>
+  <span class="muted">Evidence-based WHERE, WHEN and WHICH analysis</span>
+ </div>
+ <nav>
+  <a href="./dashboard">Research</a> ·
+  <a href="./operations">Live operations</a> ·
+  <a href="../../docs">API</a>
+ </nav>
+</header>
+
+<section class="panel">
+ <h2>Workload constraints</h2>
+ <p class="muted">Fixed benchmark: 200 million iterations.</p>
+ <form id="scenario">
+  <div class="grid">
+   <label>Deadline (seconds)
+    <input name="deadline_seconds" type="number"
+      min="1" max="86400" value="300" required>
+   </label>
+   <label>Current intensity (gCO₂/kWh)
+    <input name="current_intensity" type="number"
+      min="0" max="5000" step="any" value="675" required>
+   </label>
+   <label>Future intensity (gCO₂/kWh)
+    <input name="future_intensity" type="number"
+      min="0" max="5000" step="any" value="350" required>
+   </label>
+   <label>Execution delay (seconds)
+    <input name="delay_seconds" type="number"
+      min="0" max="86400" value="60" required>
+   </label>
+  </div>
+  <label>
+   <input id="allow" type="checkbox" checked>
+   Allow delayed execution
+  </label>
+  <button class="primary" id="calculate" type="submit">
+   Evaluate scheduling decision
+  </button>
+ </form>
+ <p id="status" role="status">Loading...</p>
+</section>
+
+<section class="grid">
+ <article class="panel">
+  <small>WHERE · Historical verified node</small>
+  <h3 id="where">—</h3>
+  <small>Live availability not verified</small>
+ </article>
+ <article class="panel">
+  <small>WHEN · Recommended timing</small>
+  <div class="value" id="when">—</div>
+ </article>
+ <article class="panel">
+  <small>WHICH · Recommended profile</small>
+  <div class="value" id="which">—</div>
+ </article>
+ <article class="panel">
+  <small>Estimated carbon reduction</small>
+  <div class="value" id="saving">—</div>
+ </article>
+</section>
+
+<section class="panel">
+ <h2>Interactive 3D candidate comparison</h2>
+ <div class="controls">
+  <button data-metric="carbon" aria-pressed="true">Carbon</button>
+  <button data-metric="energy" aria-pressed="false">Energy</button>
+  <button data-metric="runtime" aria-pressed="false">Completion time</button>
+ </div>
+ <label>3D viewing angle
+  <input id="rotation" type="range" min="-35" max="35" value="0">
+ </label>
+ <div class="scene">
+  <div id="stage" class="stage"></div>
+ </div>
+ <p class="muted">Green: feasible under assumptions.
+ Amber: deadline exceeded. Click a candidate to inspect.</p>
+ <div id="inspector">Select a candidate.</div>
+</section>
+
+<section class="panel">
+ <h2>Scheduling policy comparison</h2>
+ <div class="scroll">
+  <table>
+   <thead><tr>
+    <th>Policy</th><th>CPU</th><th>Delay</th>
+    <th>Energy (J)</th><th>Estimated carbon (mg)</th>
+    <th>Completion (s)</th>
+   </tr></thead>
+   <tbody id="policies"></tbody>
+  </table>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>Candidate evaluation</h2>
+ <div class="scroll">
+  <table>
+   <thead><tr>
+    <th>Candidate</th><th>Completion</th>
+    <th>Deadline margin</th><th>Decision</th>
+   </tr></thead>
+   <tbody id="candidates"></tbody>
+  </table>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>Research safeguards</h2>
+ <ul id="limitations"></ul>
+ <p class="warning">
+  Advisory simulation only. No workloads submitted.
+  Deadlines are not guaranteed.
+  Carbon intensity is hypothetical, not live.
+ </p>
+</section>
+</main>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const put=(id,value)=>$(id).textContent=String(value);
+const fmt=(value,digits=2)=>{
+ if(!Number.isFinite(value))throw new Error("Invalid measurement");
+ return value.toFixed(digits);
+};
+
+let data=null;
+let metric="carbon";
+let selected=null;
+
+function label(c){
+ return "CPU"+c.cpu_limit_millicores+" / "+c.timing;
+}
+
+function metricValue(c){
+ if(metric==="carbon")return c.estimated_carbon_grams*1000;
+ if(metric==="energy")return c.mean_observed_energy_joules;
+ return c.planning_completion_seconds;
+}
+
+function unit(){
+ return metric==="carbon"?"mg":metric==="energy"?"J":"s";
+}
+
+function row(body,values){
+ const tr=document.createElement("tr");
+ for(const value of values){
+  const td=document.createElement("td");
+  td.textContent=value;
+  tr.appendChild(td);
+ }
+ body.appendChild(tr);
+}
+
+function inspect(index){
+ selected=index;
+ const c=data.candidates[index];
+
+ put("inspector",
+  label(c)+" | Energy: "+
+  fmt(c.mean_observed_energy_joules,3)+" J | "+
+  "Estimated carbon: "+fmt(c.estimated_carbon_grams*1000,3)+" mg | "+
+  "Completion: "+fmt(c.planning_completion_seconds)+" s | "+
+  "Deadline margin: "+fmt(c.deadline_margin_seconds)+" s | "+
+  c.reason
+ );
+
+ draw();
+}
+
+function draw(){
+ $("stage").replaceChildren();
+ if(!data)return;
+
+ const max=Math.max(0.000001,...data.candidates.map(metricValue));
+
+ data.candidates.forEach((c,i)=>{
+  const button=document.createElement("button");
+
+  button.className="column"+
+   (c.scenario_feasible?"":" rejected")+
+   (selected===i?" selected":"");
+
+  button.setAttribute("aria-label",label(c));
+  button.onclick=()=>inspect(i);
+
+  const value=document.createElement("strong");
+  value.textContent=fmt(metricValue(c),2)+" "+unit();
+
+  const cube=document.createElement("span");
+  cube.className="cuboid";
+  cube.style.setProperty(
+   "--height",Math.max(2,155*metricValue(c)/max)+"px"
+  );
+
+  const text=document.createElement("small");
+  text.textContent="CPU"+c.cpu_limit_millicores;
+
+  const timing=document.createElement("small");
+  timing.textContent=c.timing;
+
+  button.append(value,cube,text,timing);
+  $("stage").appendChild(button);
+ });
+}
+
+$("rotation").oninput=()=>{
+ $("stage").style.transform=
+  "rotateY("+$("rotation").value+"deg)";
+};
+
+document.querySelectorAll("[data-metric]").forEach(button=>{
+ button.onclick=()=>{
+  metric=button.dataset.metric;
+  document.querySelectorAll("[data-metric]").forEach(b=>{
+   b.setAttribute("aria-pressed",String(b===button));
+  });
+  draw();
+ };
+});
+
+function render(d){
+ if(
+  d.evidence_verified!==true||
+  d.execution_authorized!==false||
+  d.deadline_guaranteed!==false||
+  d.live_carbon_data!==false||
+  !Array.isArray(d.candidates)
+ )throw new Error("Invalid research contract");
+
+ data=d;
+ selected=null;
+
+ put("where",d.historical_execution_node);
+
+ const c=d.carbon_aware;
+
+ put("when",c?(c.delay_seconds===0
+  ?"Now":"+"+c.delay_seconds+"s"):"No candidate");
+
+ put("which",c?"CPU"+c.cpu_limit_millicores:"—");
+
+ put("saving",d.estimated_carbon_reduction_percent===null
+  ?"N/A":fmt(d.estimated_carbon_reduction_percent)+"%");
+
+ $("policies").replaceChildren();
+
+ for(const [name,key] of [
+  ["Conventional","conventional"],
+  ["Energy-aware","energy_aware"],
+  ["Carbon-aware","carbon_aware"]
+ ]){
+  const p=d[key];
+
+  row($("policies"),p?[
+   name,"CPU"+p.cpu_limit_millicores,
+   p.delay_seconds+" s",
+   fmt(p.mean_observed_energy_joules,3),
+   fmt(p.estimated_carbon_grams*1000,3),
+   fmt(p.planning_completion_seconds)
+  ]:[name,"Unavailable","—","—","—","—"]);
+ }
+
+ $("candidates").replaceChildren();
+
+ for(const p of d.candidates){
+  row($("candidates"),[
+   label(p),
+   fmt(p.planning_completion_seconds)+" s",
+   fmt(p.deadline_margin_seconds)+" s",
+   p.reason
+  ]);
+ }
+
+ $("limitations").replaceChildren();
+
+ for(const limitation of d.limitations){
+  const li=document.createElement("li");
+  li.textContent=limitation;
+  $("limitations").appendChild(li);
+ }
+
+ put("status",c
+  ?"Verified advisory scenario calculated."
+  :"No feasible candidate for this deadline.");
+
+ put("inspector","Select a candidate.");
+
+ draw();
+}
+
+async function refresh(){
+ $("calculate").disabled=true;
+
+ put("status","Verifying experimental evidence...");
+
+ try{
+  const params=new URLSearchParams(
+   new FormData($("scenario"))
+  );
+
+  params.set("allow_delay",String($("allow").checked));
+
+  const response=await fetch(
+   "./decision?"+params,{cache:"no-store"}
+  );
+
+  if(!response.ok)throw new Error("HTTP "+response.status);
+
+  render(await response.json());
+
+ }catch(error){
+  data=null;
+  selected=null;
+
+  for(const id of ["where","when","which","saving"])
+   put(id,"—");
+
+  for(const id of ["policies","candidates","limitations"])
+   $(id).replaceChildren();
+
+  put("inspector","Evidence unavailable");
+  put("status","Recommendation unavailable: "+error.message);
+  draw();
+
+ }finally{
+  $("calculate").disabled=false;
+ }
+}
+
+$("scenario").onsubmit=event=>{
+ event.preventDefault();
+ refresh();
+};
+
+refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+# ==========================================
+# CarbonFlow-Edge Kubernetes Safety Policy
+# ==========================================
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: carbonflow-jobs
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: latest
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted
+
+---
+# ==========================================
+# Namespace Resource Quota
+# ==========================================
+
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: carbonflow-resource-quota
+  namespace: carbonflow-jobs
+spec:
+  hard:
+    requests.cpu: "1000m"
+    requests.memory: "1Gi"
+
+    limits.cpu: "2"
+    limits.memory: "2Gi"
+
+    pods: "4"
+    count/jobs.batch: "3"
+
+---
+# ==========================================
+# Individual Container Resource Limits
+# ==========================================
+
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: carbonflow-container-limits
+  namespace: carbonflow-jobs
+spec:
+  limits:
+    - type: Container
+
+      min:
+        cpu: "10m"
+        memory: "32Mi"
+
+      max:
+        cpu: "1000m"
+        memory: "512Mi"
+
+      defaultRequest:
+        cpu: "100m"
+        memory: "64Mi"
+
+      default:
+        cpu: "500m"
+        memory: "256Mi"
+
+---
+# ==========================================
+# Workload Execution Identity
+# ==========================================
+
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: carbonflow-workload
+  namespace: carbonflow-jobs
+
+automountServiceAccountToken: false

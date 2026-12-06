@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080f1e">
+<title>CarbonFlow-Edge | Unified Control Centre</title>
+
+<style>
+:root{
+ color-scheme:dark;
+ --bg:#080f1e;
+ --panel:#111e31;
+ --line:#293b53;
+ --text:#e5edf8;
+ --muted:#94a3b8;
+ --green:#34d399;
+ --blue:#60a5fa;
+ --purple:#a78bfa;
+ --amber:#fbbf24;
+ --red:#fb7185;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ color:var(--text);
+ background:radial-gradient(
+  ellipse at top right,#19334c,var(--bg) 55%);
+ font:14px/1.6 system-ui,sans-serif;
+}
+button,a{font:inherit}
+button{cursor:pointer}
+a{color:var(--blue)}
+h1,h2,h3,p{margin-top:0}
+small,.muted{color:var(--muted)}
+[hidden]{display:none!important}
+.sidebar{
+ position:fixed;
+ inset:0 auto 0 0;
+ width:240px;
+ background:#0b1424;
+ border-right:1px solid var(--line);
+ padding:22px 14px;
+ z-index:10;
+ overflow:auto;
+}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin:5px 5px 32px;
+}
+.logo{
+ width:42px;height:42px;
+ display:grid;place-items:center;
+ color:var(--green);
+ border:2px solid var(--green);
+ border-radius:13px;
+ font-size:23px;
+ font-weight:bold;
+ box-shadow:0 0 25px #34d39925;
+}
+.brand strong{letter-spacing:.8px}
+.nav-title{
+ font-size:10px;
+ letter-spacing:2px;
+ color:var(--muted);
+ margin:20px 12px 10px;
+}
+nav button,nav a{
+ display:flex;align-items:center;gap:10px;
+ text-decoration:none;
+ width:100%;
+ background:none;
+ border:1px solid transparent;
+ border-radius:9px;
+ color:var(--muted);
+ padding:12px;
+ margin-bottom:5px;
+ text-align:left;
+}
+nav button:hover,nav a:hover{
+ background:#ffffff08;
+ color:var(--text);
+}
+nav button[aria-current=page]{
+ background:#34d39912;
+ border-color:#34d39930;
+ color:var(--green);
+}
+.mode{
+ padding:15px 10px;
+ margin-top:25px;
+ border-top:1px solid var(--line);
+}
+main{
+ margin-left:240px;
+ min-height:100vh;
+}
+header{
+ padding:16px 25px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:14px;
+ border-bottom:1px solid var(--line);
+ background:#0b1424;
+}
+header strong{font-size:17px}
+.content{padding:25px}
+.eyebrow{
+ color:var(--green);
+ letter-spacing:2px;
+ font-size:11px;
+}
+h1{
+ margin:8px 0;
+ font-size:clamp(25px,4vw,38px);
+ line-height:1.2;
+}
+.hero{
+ display:flex;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:14px;
+ margin-bottom:20px;
+}
+.control{
+ padding:9px 13px;
+ border:1px solid var(--line);
+ border-radius:8px;
+ color:var(--text);
+ background:#192b42;
+}
+.control:hover{border-color:var(--green)}
+.control:disabled{opacity:.5;cursor:wait}
+.metrics{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(185px,1fr));
+ gap:14px;
+ margin-bottom:18px;
+}
+.panel{
+ padding:20px;
+ border-radius:15px;
+ border:1px solid var(--line);
+ background:linear-gradient(140deg,#16273d,var(--panel));
+ margin-bottom:18px;
+}
+.metrics .panel{margin:0}
+.value{
+ font-size:clamp(25px,3vw,36px);
+ font-weight:750;
+ color:var(--green);
+ margin:5px 0;
+}
+.two{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:16px;
+}
+.label{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+}
+.track{
+ height:15px;
+ background:#293c54;
+ border-radius:6px;
+ overflow:hidden;
+ margin:7px 0 15px;
+}
+.fill{
+ width:0;
+ height:100%;
+ border-radius:6px;
+ transition:width .5s ease;
+}
+.green{background:linear-gradient(90deg,#047857,#34d399)}
+.blue{background:linear-gradient(90deg,#1d4ed8,#60a5fa)}
+.purple{background:linear-gradient(90deg,#6d28d9,#a78bfa)}
+.good{color:var(--green)}
+.warn{color:var(--amber)}
+.bad{color:var(--red)}
+.status-line{
+ padding:12px 0;
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ border-bottom:1px solid var(--line);
+}
+.modules{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:14px;
+}
+.module{
+ color:var(--text);
+ background:#122139;
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:18px;
+ text-align:left;
+}
+.module:hover{
+ border-color:var(--green);
+ background:#19364a;
+}
+.module strong{
+ display:block;
+ color:var(--green);
+ margin-bottom:8px;
+ font-size:17px;
+}
+.hash{
+ font:12px/1.8 monospace;
+ overflow-wrap:anywhere;
+ color:var(--muted);
+}
+.frame-toolbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ padding:12px 20px;
+ border-bottom:1px solid var(--line);
+}
+iframe{
+ display:block;
+ width:100%;
+ height:calc(100dvh - 130px);
+ min-height:500px;
+ border:0;
+ background:var(--bg);
+}
+footer{
+ text-align:center;
+ color:var(--muted);
+ padding:20px;
+}
+@media(max-width:900px){
+ .sidebar{
+  position:static;width:100%;
+  border-right:0;
+  border-bottom:1px solid var(--line);
+  padding:12px;
+ }
+ .brand{margin:0 0 10px}
+ nav{display:flex;flex-wrap:wrap;gap:4px}
+ nav button,nav a{width:auto;margin:0;padding:8px}
+ .nav-title,.mode{display:none}
+ main{margin:0}
+ .content{padding:14px}
+ .two{grid-template-columns:1fr;gap:0}
+}
+@media(prefers-reduced-motion:reduce){
+ *{transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+ <div class="brand">
+  <div class="logo">C</div>
+  <div>
+   <strong>CARBONFLOW</strong><br>
+   <small>EDGE CONTROL CENTRE</small>
+  </div>
+ </div>
+
+ <div class="nav-title">WORKSPACE</div>
+
+ <nav aria-label="Application modules">
+  <button data-page="overview">◈ Overview</button>
+  <button data-page="research">▧ 3D Research Analytics</button>
+  <button data-page="operations">⬡ Live Infrastructure</button>
+  <button data-page="scheduler">◎ Scheduling Intelligence</button>
+  <button data-page="workloads">▤ Workload Management</button>
+  <button data-page="carbon">◉ Carbon Intelligence</button>
+  <button data-page="edge">◈ Green Cores &amp; Power</button>
+  <button data-page="audit">▣ Decision Audit</button>
+ </nav>
+
+ <div class="nav-title">SYSTEM TOOLS</div>
+
+ <nav aria-label="System tools">
+  <a href="http://127.0.0.1:9091"
+     target="_blank" rel="noopener noreferrer">
+   ◉ Prometheus
+  </a>
+  <a href="/docs"
+     target="_blank" rel="noopener noreferrer">
+   ‹› API Documentation
+  </a>
+  <a href="/api/v1/health"
+     target="_blank" rel="noopener noreferrer">
+   ♡ Backend Health
+  </a>
+ </nav>
+
+ <div class="mode">
+  <small>OPERATING MODE</small>
+  <p class="good">Research and advisory</p>
+  <small>Execution controls unavailable in this interface</small>
+ </div>
+</aside>
+
+<main>
+
+<header>
+ <strong id="page-title">System Overview</strong>
+ <span id="global-status" role="status">Not yet checked</span>
+</header>
+
+<section class="content" id="overview">
+
+ <div class="hero">
+  <div>
+   <div class="eyebrow">INTELLIGENT RESOURCE ORCHESTRATION</div>
+   <h1>Research &amp; Operations</h1>
+   <span class="muted">
+    Scientific evidence, energy intelligence and live infrastructure
+   </span>
+  </div>
+  <button class="control" id="refresh">Refresh overview</button>
+ </div>
+
+ <div class="metrics">
+  <article class="panel">
+   <small>Observed energy reduction</small>
+   <div class="value" id="saving">—</div>
+   <small>Equal-work CPU-package measurement</small>
+  </article>
+  <article class="panel">
+   <small>Estimated carbon reduction</small>
+   <div class="value" id="carbon">—</div>
+   <small>Scenario: 675 → 350 gCO₂/kWh</small>
+  </article>
+  <article class="panel">
+   <small>Fixed-work experiments</small>
+   <div class="value" id="experiments">—</div>
+   <small>Verified scientific evidence</small>
+  </article>
+  <article class="panel">
+   <small>Energy model MAPE</small>
+   <div class="value" id="mape">—</div>
+   <small>Held-out evaluation</small>
+  </article>
+  <article class="panel">
+   <small>Observed ready nodes</small>
+   <div class="value" id="nodes">—</div>
+   <small>Prometheus infrastructure snapshot</small>
+  </article>
+  <article class="panel">
+   <small>Observed running pods</small>
+   <div class="value" id="pods">—</div>
+   <small>carbonflow-jobs namespace</small>
+  </article>
+ </div>
+
+ <div class="two">
+
+  <section class="panel">
+   <h2>Verified energy comparison</h2>
+
+   <div class="label">
+    <span>CPU1000</span><strong id="energy1000">—</strong>
+   </div>
+   <div class="track"><div class="fill blue" id="e1000"></div></div>
+
+   <div class="label">
+    <span>CPU500</span><strong id="energy500">—</strong>
+   </div>
+   <div class="track"><div class="fill green" id="e500"></div></div>
+
+   <h3>Completion time</h3>
+
+   <div class="label">
+    <span>CPU1000</span><strong id="runtime1000">—</strong>
+   </div>
+   <div class="track"><div class="fill blue" id="t1000"></div></div>
+
+   <div class="label">
+    <span>CPU500</span><strong id="runtime500">—</strong>
+   </div>
+   <div class="track"><div class="fill purple" id="t500"></div></div>
+
+   <small>200 million computation iterations per experiment.</small>
+  </section>
+
+  <section class="panel">
+   <h2>System availability</h2>
+
+   <div class="status-line">
+    <span>FastAPI backend</span><strong id="health">Checking</strong>
+   </div>
+   <div class="status-line">
+    <span>Research evidence</span><strong id="research-status">Checking</strong>
+   </div>
+   <div class="status-line">
+    <span>Live monitoring</span><strong id="monitor-status">Checking</strong>
+   </div>
+   <div class="status-line">
+    <span>Energy model</span><strong id="model-status">Checking</strong>
+   </div>
+   <div class="status-line">
+    <span>Autonomous execution UI</span><strong>Disabled</strong>
+   </div>
+   <div class="status-line">
+    <span>Live carbon intensity</span><strong>Not integrated here</strong>
+   </div>
+
+   <p class="muted" id="updated"></p>
+  </section>
+
+ </div>
+
+ <section class="panel">
+  <h2>Application modules</h2>
+
+  <div class="modules">
+   <button class="module" data-page="research">
+    <strong>3D Research Analytics</strong>
+    Explore experimental evidence using interactive 3D charts.
+   </button>
+   <button class="module" data-page="operations">
+    <strong>Live Infrastructure</strong>
+    Explore Kubernetes nodes and attributed pod power.
+   </button>
+   <button class="module" data-page="audit">
+    <strong>Decision Audit Explorer</strong>
+    Inspect historical recommendations and scheduling evidence.
+   </button>
+   <button class="module" data-page="carbon">
+    <strong>Carbon Intelligence</strong>
+    Inspect carbon sources and four-tier fallback provenance.
+   </button>
+   <button class="module" data-page="workloads">
+    <strong>Workload Management</strong>
+    Inspect workloads and validate registration drafts.
+   </button>
+   <button class="module" data-page="scheduler">
+    <strong>Scheduling Intelligence</strong>
+    Compare deadline-aware CPU and timing recommendations.
+   </button>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>Scientific provenance</h2>
+  <small>Verified fixed-work summary SHA-256</small>
+  <p class="hash" id="hash">—</p>
+  <p class="warn">
+   Energy measurements cover attributed CPU-package energy only.
+   Carbon values are hypothetical estimates.
+   Deadline recommendations are not guarantees.
+  </p>
+ </section>
+
+ <footer>
+  CarbonFlow-Edge · Scientific Research and Workload Orchestration
+ </footer>
+
+</section>
+
+<section id="module-view" hidden>
+ <div class="frame-toolbar">
+  <span id="module-name"></span>
+  <a id="direct-link" target="_blank"
+     rel="noopener noreferrer">Open standalone</a>
+ </div>
+ <iframe id="module-frame"
+         title="CarbonFlow application module"></iframe>
+</section>
+
+</main>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const put=(id,value)=>$(id).textContent=String(value);
+
+const pages={
+ overview:{title:"System Overview"},
+ research:{
+  title:"3D Research Analytics",
+  path:"/api/v1/research/dashboard"
+ },
+ operations:{
+  title:"Live Infrastructure",
+  path:"/api/v1/research/operations"
+ },
+ scheduler:{
+  title:"Scheduling Intelligence",
+  path:"/api/v1/research/scheduler"
+ },
+ workloads:{
+  title:"Workload Management",
+  path:"/api/v1/research/workload-centre"
+ },
+ carbon:{
+  title:"Carbon Intelligence",
+  path:"/api/v1/research/carbon-centre"
+ },
+ edge:{
+  title:"Green Cores & Power",
+  path:"/api/v1/research/edge"
+ },
+ audit:{
+  title:"Decision Audit",
+  path:"/api/v1/research/decision-history"
+ }
+};
+
+let busy=false;
+let active=null;
+
+function fmt(value,digits=2){
+ if(typeof value!=="number"||!Number.isFinite(value))
+  throw new Error("Invalid measurement");
+ return value.toFixed(digits);
+}
+
+function state(id,text,kind){
+ put(id,text);
+ $(id).className=kind;
+}
+
+function bar(id,value,maximum){
+ $(id).style.width=Math.max(0,Math.min(
+  100,maximum>0?100*value/maximum:0
+ ))+"%";
+}
+
+async function get(path){
+ const controller=new AbortController();
+
+ const timer=setTimeout(()=>controller.abort(),30000);
+
+ try{
+  const response=await fetch(path,{
+   cache:"no-store",
+   signal:controller.signal
+  });
+
+  if(!response.ok)
+   throw new Error("HTTP "+response.status);
+
+  return await response.json();
+ }finally{
+  clearTimeout(timer);
+ }
+}
+
+async function health(){
+ try{
+  const result=await get("/api/v1/health");
+
+  if(result.status!=="healthy")
+   throw new Error("Backend not healthy");
+
+  state("health","Healthy","good");
+  return true;
+ }catch(error){
+  state("health","Unavailable","bad");
+  return false;
+ }
+}
+
+async function research(){
+ try{
+  const result=await get(
+   "/api/v1/research/fixed-work-results"+
+   "?current_intensity=675&future_intensity=350"
+  );
+
+  if(
+   result.evidence_verified!==true||
+   result.execution_authorized!==false||
+   result.actual_equal_work_executed!==true||
+   result.actual_carbon_savings_measured!==false||
+   result.production_qualified!==false||
+   result.accepted_experiments!==6
+  )throw new Error("Invalid evidence");
+
+  const c=result.carbon_scenario;
+
+  if(!c||c.live_carbon_data!==false||
+     c.actual_carbon_savings_measured!==false)
+   throw new Error("Invalid carbon scenario");
+
+  put("saving",fmt(result.observed_energy_reduction_percent)+"%");
+  put("experiments",result.accepted_experiments+"/6");
+
+  put("carbon",c.estimated_carbon_reduction_percent===null
+   ?"N/A":fmt(c.estimated_carbon_reduction_percent)+"%");
+
+  const a=result.cpu1000_mean_observed_energy_joules;
+  const b=result.cpu500_mean_observed_energy_joules;
+  const t=result.cpu1000_mean_runtime_seconds;
+  const u=result.cpu500_mean_runtime_seconds;
+
+  put("energy1000",fmt(a,3)+" J");
+  put("energy500",fmt(b,3)+" J");
+  put("runtime1000",fmt(t)+" s");
+  put("runtime500",fmt(u)+" s");
+
+  bar("e1000",a,Math.max(a,b));
+  bar("e500",b,Math.max(a,b));
+  bar("t1000",t,Math.max(t,u));
+  bar("t500",u,Math.max(t,u));
+
+  put("hash",result.summary_sha256);
+  state("research-status","Verified","good");
+
+  return true;
+
+ }catch(error){
+  for(const id of [
+   "saving","carbon","experiments",
+   "energy1000","energy500",
+   "runtime1000","runtime500","hash"
+  ])put(id,"—");
+
+  for(const id of ["e1000","e500","t1000","t500"])
+   bar(id,0,1);
+
+  state("research-status","Unavailable","bad");
+  return false;
+ }
+}
+
+async function operations(){
+ try{
+  const result=await get(
+   "/api/v1/research/operations/snapshot"
+  );
+
+  if(!Array.isArray(result.nodes)||
+     !Array.isArray(result.pods)||
+     !Array.isArray(result.unavailable_queries)||
+     result.execution_authorized!==false)
+   throw new Error("Invalid monitoring response");
+
+  const missing=result.unavailable_queries;
+
+  const nodeUnknown=
+   !result.nodes.length||
+   missing.includes("nodes")||
+   missing.includes("readiness")||
+   result.nodes.some(n=>typeof n.ready!=="boolean");
+
+  put("nodes",nodeUnknown
+   ?"Unavailable"
+   :result.nodes.filter(n=>n.ready===true).length);
+
+  const podsUnknown=
+   missing.includes("pods")||
+   missing.includes("phases")||
+   result.pods.some(p=>p.phase==="Unknown");
+
+  put("pods",podsUnknown
+   ?"Unavailable"
+   :result.pods.filter(p=>p.phase==="Running").length);
+
+  const available=result.status==="available"
+   && !nodeUnknown && !podsUnknown;
+
+  state(
+   "monitor-status",
+   available?"Available":"Degraded",
+   available?"good":"warn"
+  );
+
+  return available;
+
+ }catch(error){
+  put("nodes","—");
+  put("pods","—");
+  state("monitor-status","Unavailable","bad");
+  return false;
+ }
+}
+
+async function model(){
+ try{
+  const result=await get(
+   "/api/v1/research/energy-advisory"+
+   "?cpu_limit_millicores=500&carbon_intensity=675"
+  );
+
+  if(result.research_evaluation_verified!==true)
+   throw new Error("Model evaluation not verified");
+
+  const metrics=result.overall_evaluation_metrics;
+
+  if(!metrics)
+   throw new Error("Model metrics unavailable");
+
+  const value=metrics.mape_percent;
+
+  put("mape",fmt(value)+"%");
+  state("model-status","Verified","good");
+
+  return true;
+
+ }catch(error){
+  put("mape","—");
+  state("model-status","Unavailable","warn");
+  return false;
+ }
+}
+
+async function refresh(){
+ if(busy)return;
+
+ busy=true;
+ $("refresh").disabled=true;
+
+ state("global-status","Checking services","muted");
+
+ try{
+  const results=await Promise.all([
+   health(),
+   research(),
+   operations(),
+   model()
+  ]);
+
+  state(
+   "global-status",
+   results.every(Boolean)
+    ?"All overview checks passed"
+    :"Some services or telemetry unavailable",
+   results.every(Boolean)?"good":"warn"
+  );
+
+  put("updated","Last check: "+new Date().toLocaleString());
+
+ }finally{
+  busy=false;
+  $("refresh").disabled=false;
+ }
+}
+
+function navigate(name){
+ if(!Object.prototype.hasOwnProperty.call(pages,name))
+  name="overview";
+
+ const page=pages[name];
+
+ if(active===name)return;
+ active=name;
+
+ put("page-title",page.title);
+
+ document.querySelectorAll("nav button[data-page]")
+  .forEach(button=>{
+   if(button.dataset.page===name)
+    button.setAttribute("aria-current","page");
+   else
+    button.removeAttribute("aria-current");
+  });
+
+ const overview=name==="overview";
+
+ $("overview").hidden=!overview;
+ $("module-view").hidden=overview;
+
+ if(overview){
+  $("module-frame").removeAttribute("src");
+  refresh();
+ }else{
+  put("module-name",page.title);
+  $("direct-link").href=page.path;
+  $("module-frame").src=page.path;
+ }
+}
+
+document.querySelectorAll("[data-page]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  location.hash=button.dataset.page;
+  navigate(button.dataset.page);
+ });
+});
+
+window.addEventListener("hashchange",()=>{
+ navigate(location.hash.slice(1)||"overview");
+});
+
+$("refresh").addEventListener("click",refresh);
+
+navigate(location.hash.slice(1)||"overview");
+</script>
+
+
+<script id="carbonflow-session-awareness">
+(() => {
+    "use strict";
+
+    const isWorkloadPage = location.pathname.endsWith(
+        "/workload-centre"
+    );
+
+    const notice = document.createElement("div");
+
+    notice.setAttribute("role", "status");
+
+    notice.style.cssText =
+        "position:fixed;bottom:12px;right:12px;" +
+        "z-index:1000;padding:9px 12px;" +
+        "background:#122234;color:#e2e8f0;" +
+        "border:1px solid #36536b;" +
+        "border-radius:8px;font:12px system-ui;" +
+        "max-width:260px;";
+
+    notice.textContent = "Verifying session...";
+
+    document.body.appendChild(notice);
+
+    let draftAllowed = false;
+
+    function updateDraftControls() {
+        if (!isWorkloadPage) return;
+
+        for (const button of
+            document.querySelectorAll(
+                "button,input[type=submit]"
+            )) {
+
+            const label = [
+                button.textContent,
+                button.value,
+                button.getAttribute("aria-label")
+            ].filter(Boolean).join(" ");
+
+            if (!/\bvalidat(e|ion|ing)\b/i.test(label)) {
+                continue;
+            }
+
+            if (!draftAllowed) {
+
+                if (!button.disabled) {
+                    button.dataset.roleDisabled = "yes";
+                    button.disabled = true;
+                }
+
+                button.title =
+                    "Administrator or Operator access required";
+
+            } else if (
+                button.dataset.roleDisabled === "yes"
+            ) {
+
+                button.disabled = false;
+                delete button.dataset.roleDisabled;
+                button.removeAttribute("title");
+            }
+        }
+    }
+
+    updateDraftControls();
+
+    fetch("/auth/me", {
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: {"Accept": "application/json"}
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Session unavailable");
+        }
+        return response.json();
+    })
+    .then(session => {
+
+        if (![
+            "administrator",
+            "operator",
+            "viewer"
+        ].includes(session.role)) {
+            throw new Error("Unknown role");
+        }
+
+        draftAllowed =
+            session.permissions?.validate_drafts === true
+            && session.role !== "viewer";
+
+        notice.textContent =
+            session.role.toUpperCase()
+            + " | Execution locked";
+
+        if (isWorkloadPage && !draftAllowed) {
+            notice.textContent += " | Read only";
+        }
+
+        const link = document.createElement("a");
+
+        link.href = "/auth/account";
+        link.target = "_top";
+        link.textContent = "My account";
+        link.style.cssText =
+            "display:block;margin-top:5px;color:#6ee7b7";
+
+        notice.appendChild(link);
+        const executionLink = document.createElement("a");
+        executionLink.href = "/api/v1/controlled-execution";
+        executionLink.target = "_top";
+        executionLink.textContent = "Controlled execution";
+        executionLink.style.cssText =
+            "display:block;margin-top:5px;color:#6ee7b7";
+        notice.appendChild(executionLink);
+
+
+        updateDraftControls();
+    })
+    .catch(() => {
+        notice.textContent = "Session unavailable — sign in again";
+
+        const link = document.createElement("a");
+
+        link.href = "/auth/login";
+        link.target = "_top";
+        link.textContent = "Sign in";
+        link.style.cssText =
+            "display:block;color:#6ee7b7";
+
+        notice.appendChild(link);
+
+        updateDraftControls();
+    });
+
+    if (isWorkloadPage) {
+
+        new MutationObserver(updateDraftControls)
+            .observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+    }
+})();
+</script>
+
+</body>
+</html>

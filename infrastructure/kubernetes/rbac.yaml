@@ -1,0 +1,52 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: carbonflow-controller
+  namespace: carbonflow-jobs
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: carbonflow-job-manager
+  namespace: carbonflow-jobs
+rules:
+  # Create and monitor Kubernetes Jobs
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs:
+      - create
+      - get
+      - list
+      - watch
+
+  # Read workload Pod status
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs:
+      - get
+      - list
+      - watch
+
+  # Read workload execution logs
+  - apiGroups: [""]
+    resources: ["pods/log"]
+    verbs:
+      - get
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: carbonflow-job-manager-binding
+  namespace: carbonflow-jobs
+
+subjects:
+  - kind: ServiceAccount
+    name: carbonflow-controller
+    namespace: carbonflow-jobs
+
+roleRef:
+  kind: Role
+  name: carbonflow-job-manager
+  apiGroup: rbac.authorization.k8s.io

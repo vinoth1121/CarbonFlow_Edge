@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width,initial-scale=1">
+<title>CarbonFlow-Edge | Decision Audit Explorer</title>
+
+<style>
+:root{
+ color-scheme:dark;
+ --bg:#080f1e;
+ --panel:#132137;
+ --line:#293d56;
+ --text:#e5edf8;
+ --muted:#94a3b8;
+ --green:#34d399;
+ --blue:#60a5fa;
+ --purple:#a78bfa;
+ --amber:#fbbf24;
+ --red:#fb7185;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ color:var(--text);
+ background:radial-gradient(
+  ellipse at top right,#213450,var(--bg) 55%);
+ font:14px/1.6 system-ui,sans-serif
+}
+main{max-width:1550px;margin:auto;padding:25px}
+h1,h2,h3,p{margin-top:0}
+h1{margin-bottom:5px}
+a{color:var(--blue)}
+small,.muted{color:var(--muted)}
+header{
+ display:flex;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:14px;
+ margin-bottom:22px
+}
+.panel{
+ padding:20px;
+ margin-bottom:18px;
+ background:linear-gradient(140deg,#172942,var(--panel));
+ border:1px solid var(--line);
+ border-radius:15px
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+ gap:14px
+}
+.value{
+ font-size:32px;
+ font-weight:750;
+ color:var(--green)
+}
+.controls{
+ display:flex;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:10px
+}
+button,input,select{
+ padding:10px 13px;
+ border:1px solid var(--line);
+ border-radius:8px;
+ color:var(--text);
+ background:#0d1a2d;
+ font:inherit
+}
+button{cursor:pointer}
+button:hover{border-color:var(--green)}
+button:disabled{opacity:.5;cursor:default}
+input[type=search]{flex:1;min-width:170px}
+.scroll{overflow-x:auto}
+table{
+ border-collapse:collapse;
+ width:100%;
+ white-space:nowrap
+}
+th,td{
+ padding:12px;
+ text-align:left;
+ border-bottom:1px solid var(--line)
+}
+th{color:var(--muted)}
+tr.selected{background:#34d39915}
+.good{color:var(--green)}
+.warn{color:var(--amber)}
+.bad{color:var(--red)}
+.detail{
+ display:flex;
+ justify-content:space-between;
+ gap:14px;
+ border-bottom:1px solid var(--line);
+ padding:10px 0;
+ overflow-wrap:anywhere
+}
+.detail span:first-child{color:var(--muted)}
+.two{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:16px
+}
+.scene{
+ perspective:950px;
+ background:#091525;
+ border:1px solid var(--line);
+ border-radius:12px;
+ overflow:auto;
+ padding:22px
+}
+.stage{
+ min-height:255px;
+ display:flex;
+ justify-content:center;
+ align-items:flex-end;
+ gap:28px;
+ transform-style:preserve-3d;
+ transition:transform .2s
+}
+.column{
+ flex:0 0 110px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:flex-end;
+ height:235px;
+ padding:8px;
+ border:1px solid transparent;
+ background:transparent;
+ gap:10px
+}
+.column.recommended{
+ border-color:var(--green);
+ background:#34d3990d
+}
+.column.inspected{
+ outline:2px solid var(--purple)
+}
+.cube{
+ position:relative;
+ width:45px;
+ height:var(--height);
+ min-height:2px;
+ background:linear-gradient(
+  90deg,#1d4ed8,#60a5fa);
+ border:1px solid #93c5fd
+}
+.recommended .cube{
+ background:linear-gradient(
+  90deg,#047857,#34d399);
+ border-color:#6ee7b7
+}
+.cube:before{
+ content:"";
+ position:absolute;
+ left:100%;
+ top:0;
+ width:12px;
+ height:100%;
+ background:#1e3a8a;
+ transform:skewY(-45deg);
+ transform-origin:left top
+}
+.cube:after{
+ content:"";
+ position:absolute;
+ bottom:100%;
+ left:0;
+ width:100%;
+ height:12px;
+ background:#93c5fd;
+ transform:skewX(-45deg);
+ transform-origin:left bottom
+}
+.recommended .cube:before{background:#065f46}
+.recommended .cube:after{background:#6ee7b7}
+.column small{
+ width:100%;
+ overflow-wrap:anywhere
+}
+pre{
+ padding:15px;
+ background:#091525;
+ border:1px solid var(--line);
+ border-radius:9px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere
+}
+#rotation{width:100%;accent-color:var(--green)}
+details{
+ border:1px solid var(--line);
+ border-radius:8px;
+ padding:12px;
+ margin-bottom:10px
+}
+summary{cursor:pointer;overflow-wrap:anywhere}
+@media(max-width:800px){
+ main{padding:14px}
+ .two{grid-template-columns:1fr;gap:0}
+ .panel{padding:15px}
+}
+@media(prefers-reduced-motion:reduce){
+ *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+ <div>
+  <small>CARBONFLOW-EDGE / DECISION AUDIT</small>
+  <h1>Decision Audit Explorer</h1>
+  <span class="muted">
+   Historical recommendations and explainable candidate evaluation
+  </span>
+ </div>
+ <nav>
+  <a href="./control-centre">Control centre</a> ·
+  <a href="./scheduler">Scheduler</a>
+ </nav>
+</header>
+
+<section class="grid">
+ <article class="panel">
+  <small>Records on current page</small>
+  <div class="value" id="count">—</div>
+ </article>
+ <article class="panel">
+  <small>Observe decisions</small>
+  <div class="value" id="observe">—</div>
+ </article>
+ <article class="panel">
+  <small>Advise decisions</small>
+  <div class="value" id="advise">—</div>
+ </article>
+ <article class="panel">
+  <small>Execution-authorized records</small>
+  <div class="value" id="authorized">—</div>
+ </article>
+</section>
+
+<section class="panel">
+ <h2>Persisted decision history</h2>
+
+ <div class="controls">
+  <input type="search" id="search"
+   placeholder="Search decision or workload ID"
+   aria-label="Search decisions">
+
+  <select id="mode" aria-label="Filter mode">
+   <option value="">All modes</option>
+   <option value="observe">Observe</option>
+   <option value="advise">Advise</option>
+  </select>
+
+  <button id="refresh">Refresh history</button>
+ </div>
+
+ <p id="status" role="status">Loading...</p>
+
+ <div class="scroll">
+  <table>
+   <thead><tr>
+    <th>Decision</th>
+    <th>Mode</th>
+    <th>Decision status</th>
+    <th>Eligible</th>
+    <th>Rejected</th>
+    <th>Execution authorized</th>
+   </tr></thead>
+   <tbody id="history"></tbody>
+  </table>
+ </div>
+
+ <div class="controls">
+  <button id="previous" disabled>Previous</button>
+  <span id="page">Page 1</span>
+  <button id="next" disabled>Next</button>
+ </div>
+
+ <small>Search and filtering apply to the current page.</small>
+</section>
+
+<section class="panel">
+ <h2 id="selected-title">Decision inspector</h2>
+
+ <p id="detail-status" role="status">
+  Select a saved decision.
+ </p>
+
+ <div class="two">
+  <div>
+   <h3>Recommendation and provenance</h3>
+   <div id="metadata"></div>
+  </div>
+  <div>
+   <h3>Execution safeguards</h3>
+   <div id="safeguards"></div>
+  </div>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>3D predicted emissions comparison</h2>
+
+ <p class="warn">
+  Historical candidate predictions are not actual
+  measured carbon savings.
+ </p>
+
+ <label>Viewing angle
+  <input id="rotation" type="range"
+         min="-30" max="30" value="0">
+ </label>
+
+ <div class="scene">
+  <div class="stage" id="stage"></div>
+ </div>
+
+ <p class="muted" id="chart-status">
+  Select a decision to inspect its candidate scores.
+ </p>
+
+ <pre id="candidate-detail">
+Select a candidate.
+ </pre>
+</section>
+
+<section class="panel">
+ <h2>Candidate evaluations and rejection evidence</h2>
+ <div id="evaluations"></div>
+</section>
+
+<section class="panel">
+ <h2>Complete persisted audit record</h2>
+
+ <div class="controls">
+  <button id="export" disabled>Export selected JSON</button>
+ </div>
+
+ <pre id="raw">No decision selected.</pre>
+</section>
+
+<section class="panel">
+ <h2>Scientific boundaries</h2>
+ <p class="warn">
+  Caller-supplied historical evaluation inputs
+  are not independently verified scientific measurements.
+ </p>
+ <p>
+  This interface does not create new decisions,
+  change workloads or submit Kubernetes Jobs.
+ </p>
+ <a href="./dashboard">Open verified experimental research results</a>
+</section>
+
+</main>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const put=(id,value)=>$(id).textContent=String(value);
+
+const API="/api/v1/decisions";
+const PAGE_SIZE=20;
+
+let offset=0;
+let records=[];
+let current=null;
+let selectedId=null;
+let inspected=null;
+let listBusy=false;
+let detailToken=0;
+
+function display(value){
+ if(value===null||value===undefined)return "Unavailable";
+ if(value===true)return "Yes";
+ if(value===false)return "No";
+ return String(value);
+}
+
+async function get(path){
+
+ const controller=new AbortController();
+
+ const timer=setTimeout(
+  ()=>controller.abort(),30000
+ );
+
+ try{
+
+  const response=await fetch(path,{
+   method:"GET",
+   cache:"no-store",
+   signal:controller.signal
+  });
+
+  if(!response.ok)
+   throw new Error("HTTP "+response.status);
+
+  return await response.json();
+
+ }finally{
+  clearTimeout(timer);
+ }
+}
+
+function cell(tr,value){
+ const td=document.createElement("td");
+ td.textContent=display(value);
+ tr.appendChild(td);
+ return td;
+}
+
+function detail(id,label,value){
+ const row=document.createElement("div");
+ row.className="detail";
+ const a=document.createElement("span");
+ const b=document.createElement("strong");
+ a.textContent=label;
+ b.textContent=display(value);
+ row.append(a,b);
+ $(id).appendChild(row);
+}
+
+function clearDetails(){
+ detailToken++;
+ current=null;
+ selectedId=null;
+ inspected=null;
+
+ for(const id of [
+  "metadata","safeguards","stage","evaluations"
+ ])$(id).replaceChildren();
+
+ put("selected-title","Decision inspector");
+ put("detail-status","Select a saved decision.");
+ put("candidate-detail","Select a candidate.");
+ put("chart-status","No candidate scores selected.");
+ put("raw","No decision selected.");
+
+ $("export").disabled=true;
+}
+
+function renderHistory(){
+
+ const search=$("search").value.trim().toLowerCase();
+ const mode=$("mode").value;
+
+ const visible=records.filter(d=>
+  (!mode||d.mode===mode)&&
+  (!search||
+   (String(d.id)+" "+String(d.workload_id))
+   .toLowerCase().includes(search))
+ );
+
+ $("history").replaceChildren();
+
+ for(const d of visible){
+
+  const tr=document.createElement("tr");
+
+  if(selectedId===d.id)tr.className="selected";
+
+  const td=document.createElement("td");
+  const button=document.createElement("button");
+
+  button.textContent=String(d.id).slice(0,12)+"…";
+  button.title=d.id;
+  button.onclick=()=>inspectDecision(d.id);
+
+  td.appendChild(button);
+  tr.appendChild(td);
+
+  cell(tr,d.mode);
+  cell(tr,d.decision_status);
+  cell(tr,d.eligible_count);
+  cell(tr,d.rejected_count);
+
+  cell(tr,d.execution_authorized).className=
+   d.execution_authorized===false?"good":"warn";
+
+  $("history").appendChild(tr);
+ }
+
+ put("status","Showing "+visible.length+
+  " of "+records.length+" records on this page.");
+}
+
+async function loadPage(nextOffset){
+
+ if(listBusy)return;
+
+ listBusy=true;
+ $("refresh").disabled=true;
+ $("previous").disabled=true;
+ $("next").disabled=true;
+
+ clearDetails();
+ put("status","Retrieving saved decisions...");
+
+ try{
+
+  const result=await get(
+   API+"?limit="+PAGE_SIZE+"&offset="+nextOffset
+  );
+
+  if(
+   !Array.isArray(result.items)||
+   result.count!==result.items.length||
+   typeof result.has_more!=="boolean"
+  )throw new Error("Unexpected decision history contract");
+
+  records=result.items;
+
+  offset=nextOffset;
+
+  put("count",records.length);
+
+  for(const mode of ["observe","advise"]){
+   put(mode,records.filter(d=>d.mode===mode).length);
+  }
+
+  const authorizationKnown=records.every(
+   d=>typeof d.execution_authorized==="boolean"
+  );
+
+  put("authorized",authorizationKnown
+   ?records.filter(d=>d.execution_authorized).length
+   :"Unavailable");
+
+  put("page","Page "+(offset/PAGE_SIZE+1));
+
+  $("previous").disabled=offset===0;
+  $("next").disabled=!result.has_more;
+
+  renderHistory();
+
+ }catch(error){
+
+  records=[];
+  $("history").replaceChildren();
+
+  for(const id of [
+   "count","observe","advise","authorized"
+  ])put(id,"—");
+
+  $("previous").disabled=offset===0;
+
+  put("status","Decision history unavailable: "+error.message);
+
+ }finally{
+
+  listBusy=false;
+  $("refresh").disabled=false;
+ }
+}
+
+function candidateRows(){
+
+ const rows=current?.evaluation_snapshot?.candidate_evaluations;
+
+ return Array.isArray(rows)?rows:[];
+}
+
+function predicted(item){
+
+ const raw=item?.summary?.predicted_emissions_gco2e;
+
+ if(
+  raw===null||
+  raw===undefined||
+  raw===""||
+  !["number","string"].includes(typeof raw)
+ )return null;
+
+ const value=Number(raw);
+
+ return Number.isFinite(value)&&value>=0
+  ?value
+  :null;
+}
+
+function candidateId(item,index){
+
+ return item?.summary?.candidate_id??"Candidate "+(index+1);
+}
+
+function inspectCandidate(index){
+
+ inspected=index;
+
+ put("candidate-detail",JSON.stringify(
+  candidateRows()[index],null,2
+ ));
+
+ draw();
+}
+
+function draw(){
+
+ $("stage").replaceChildren();
+
+ const rows=candidateRows();
+
+ const scored=rows.map((item,index)=>({
+  item,index,
+  value:predicted(item)
+ })).filter(row=>row.value!==null);
+
+ if(!scored.length){
+
+  put("chart-status",
+   "No eligible numeric predictions are reported.");
+
+  return;
+ }
+
+ const recommendation=
+  current?.evaluation_snapshot?.recommendation?.candidate_id;
+
+ const maximum=Math.max(
+  0.000001,...scored.map(row=>row.value)
+ );
+
+ $("stage").style.minWidth=
+  Math.max(0,scored.length*138)+"px";
+
+ for(const row of scored){
+
+  const id=candidateId(row.item,row.index);
+
+  const button=document.createElement("button");
+
+  button.className="column"+
+   (id===recommendation?" recommended":"")+
+   (row.index===inspected?" inspected":"");
+
+  button.onclick=()=>inspectCandidate(row.index);
+
+  const value=document.createElement("strong");
+
+  value.textContent=
+   (row.value*1000).toFixed(3)+" mg";
+
+  const cube=document.createElement("span");
+  cube.className="cube";
+
+  cube.style.setProperty(
+   "--height",
+   Math.max(2,row.value/maximum*135)+"px"
+  );
+
+  const label=document.createElement("small");
+  label.textContent=id;
+
+  button.append(value,cube,label);
+
+  $("stage").appendChild(button);
+ }
+
+ put("chart-status",
+  scored.length+" scored candidate(s). "+
+  "Green indicates the recorded recommendation. "+
+  "Values are predicted mgCO₂e.");
+}
+
+function renderDecision(record){
+
+ const s=record.evaluation_snapshot;
+
+ if(!s||typeof s!=="object")
+  throw new Error("Missing evaluation snapshot");
+
+ current=record;
+
+ put("selected-title",
+  "Decision: "+record.id);
+
+ put("detail-status",
+  "Historical audit record retrieved.");
+
+ detail("metadata","Mode",record.mode);
+ detail("metadata","Workload ID",record.workload_id);
+ detail("metadata","Decision status",record.decision_status);
+ detail("metadata","Evidence origin",record.evidence_origin);
+ detail("metadata","Carbon optimized",record.carbon_optimized);
+
+ detail(
+  "metadata",
+  "Recommended candidate",
+  s.recommendation?.candidate_id
+ );
+
+ detail(
+  "metadata",
+  "Predicted reduction (%)",
+  s.recommendation_predicted_reduction_percent
+ );
+
+ detail("safeguards","Execution authorized",
+  record.execution_authorized);
+
+ detail("safeguards","Workload mutation authorized",
+  s.workload_mutation_authorized);
+
+ detail("safeguards","Automatic actions enabled",
+  s.automatic_actions_enabled);
+
+ detail("safeguards","Review required",
+  s.review_required);
+
+ detail("safeguards","Historical analysis only",
+  s.historical_analysis_only);
+
+ detail("safeguards","Actual emissions reduction verified",
+  s.assumptions?.actual_emissions_reduction_verified);
+
+ const rows=candidateRows();
+
+ $("evaluations").replaceChildren();
+
+ for(const [index,item] of rows.entries()){
+
+  const section=document.createElement("details");
+  const title=document.createElement("summary");
+  const raw=document.createElement("pre");
+
+  title.textContent=candidateId(item,index);
+  raw.textContent=JSON.stringify(item,null,2);
+
+  section.append(title,raw);
+
+  $("evaluations").appendChild(section);
+ }
+
+ if(!rows.length){
+  put("evaluations","No candidate evaluations reported.");
+ }
+
+ put("raw",JSON.stringify(record,null,2));
+
+ $("export").disabled=false;
+
+ draw();
+}
+
+async function inspectDecision(id){
+
+ clearDetails();
+
+ const token=++detailToken;
+
+ selectedId=id;
+
+ renderHistory();
+
+ put("detail-status","Retrieving evaluation snapshot...");
+
+ try{
+
+  const record=await get(
+   API+"/"+encodeURIComponent(id)
+  );
+
+  if(token!==detailToken)return;
+
+  if(record.id!==id)
+   throw new Error("Decision identity mismatch");
+
+  renderDecision(record);
+
+ }catch(error){
+
+  if(token!==detailToken)return;
+
+  clearDetails();
+
+  put("detail-status",
+   "Decision unavailable: "+error.message);
+
+  renderHistory();
+ }
+}
+
+$("export").onclick=()=>{
+
+ if(!current)return;
+
+ const blob=new Blob(
+  [JSON.stringify(current,null,2)+"\n"],
+  {type:"application/json"}
+ );
+
+ const url=URL.createObjectURL(blob);
+
+ const anchor=document.createElement("a");
+
+ anchor.href=url;
+
+ anchor.download=
+  "carbonflow-decision-"+
+  String(current.id).replace(/[^a-zA-Z0-9-]/g,"")+
+  ".json";
+
+ document.body.appendChild(anchor);
+
+ anchor.click();
+
+ anchor.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
+$("rotation").oninput=()=>{
+ $("stage").style.transform=
+  "rotateY("+$("rotation").value+"deg)";
+};
+
+$("search").oninput=()=>{
+ if(!listBusy)renderHistory();
+};
+
+$("mode").onchange=()=>{
+ if(!listBusy)renderHistory();
+};
+
+$("refresh").onclick=()=>loadPage(offset);
+
+$("previous").onclick=()=>
+ loadPage(Math.max(0,offset-PAGE_SIZE));
+
+$("next").onclick=()=>
+ loadPage(offset+PAGE_SIZE);
+
+loadPage(0);
+</script>
+</body>
+</html>

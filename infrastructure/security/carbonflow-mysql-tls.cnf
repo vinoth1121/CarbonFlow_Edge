@@ -1,0 +1,5 @@
+
+[mysqld]
+ssl-ca=/var/lib/mysql/ca.pem
+ssl-cert=/etc/mysql/carbonflow-tls/server-cert.pem
+ssl-key=/etc/mysql/carbonflow-tls/server-key.pem

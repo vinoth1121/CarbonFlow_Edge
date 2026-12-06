@@ -1,0 +1,17 @@
+
+# CarbonFlow-Edge private MySQL proxy firewall
+# Dedicated table: does not flush Kubernetes or Docker rules.
+
+destroy table inet carbonflow_mysql_guard
+
+table inet carbonflow_mysql_guard {
+    chain input {
+        type filter hook input priority -50; policy accept;
+
+        # Permit local K3s bridge traffic to the proxy.
+        iifname "cni0" ip saddr 10.42.0.0/24 ip daddr 10.42.0.1 tcp dport 13306 accept
+
+        # Deny all other traffic to this private endpoint.
+        ip daddr 10.42.0.1 tcp dport 13306 drop
+    }
+}

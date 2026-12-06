@@ -1,0 +1,18 @@
+
+[Unit]
+Description=CarbonFlow-Edge Private MySQL TCP Proxy
+Requires=mysql.service
+After=mysql.service
+
+[Service]
+Type=simple
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd 127.0.0.1:3306
+
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+Restart=on-failure
+RestartSec=5

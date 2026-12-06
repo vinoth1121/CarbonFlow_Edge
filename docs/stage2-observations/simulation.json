@@ -1,0 +1,5952 @@
+{
+  "provenance": "simulated_scenario",
+  "seed": 42,
+  "cases": 200,
+  "comparisons": [
+    {
+      "strategy": "green_cores",
+      "reference": "performance",
+      "paired_cases": 189,
+      "lower_estimated_emissions": 28,
+      "same_estimated_emissions": 134,
+      "higher_estimated_emissions": 27
+    },
+    {
+      "strategy": "carbon",
+      "reference": "performance",
+      "paired_cases": 189,
+      "lower_estimated_emissions": 55,
+      "same_estimated_emissions": 134,
+      "higher_estimated_emissions": 0
+    }
+  ],
+  "battery_threshold_trace": [
+    {
+      "policy_state": "normal",
+      "soc_percent": 80,
+      "previous_policy_state": "normal",
+      "capacity_deficit_cores": 2,
+      "proposed_eviction_uids": [],
+      "protected_uids": [
+        "critical"
+      ],
+      "released_cores_if_approved": 0,
+      "unresolved_deficit": 2,
+      "execution_authorized": false,
+      "mode": "preview_only",
+      "recovery": "eligible_for_review",
+      "requires_fresh_eligibility_and_independent_approval": true,
+      "proposal_id": "ce81c056b7a9c2e9660cecc5369e629997d3d59312f76cec99a7b02245d3c755"
+    },
+    {
+      "policy_state": "normal",
+      "soc_percent": 30,
+      "previous_policy_state": "normal",
+      "capacity_deficit_cores": 2,
+      "proposed_eviction_uids": [],
+      "protected_uids": [
+        "critical"
+      ],
+      "released_cores_if_approved": 0,
+      "unresolved_deficit": 2,
+      "execution_authorized": false,
+      "mode": "preview_only",
+      "recovery": "eligible_for_review",
+      "requires_fresh_eligibility_and_independent_approval": true,
+      "proposal_id": "e99d6e71ca449221f88024c7e82be80e46f6bad4cea3e544e33a04d50209edf7"
+    },
+    {
+      "policy_state": "conserve",
+      "soc_percent": 29,
+      "previous_policy_state": "normal",
+      "capacity_deficit_cores": 2,
+      "proposed_eviction_uids": [
+        "batch"
+      ],
+      "protected_uids": [
+        "critical"
+      ],
+      "released_cores_if_approved": 2,
+      "unresolved_deficit": 0,
+      "execution_authorized": false,
+      "mode": "preview_only",
+      "recovery": "hold",
+      "requires_fresh_eligibility_and_independent_approval": true,
+      "proposal_id": "de6c3f1a6c7208808896b5e00562ca2f16550c2fc207e6c00311b1f1c64294e6"
+    },
+    {
+      "policy_state": "conserve",
+      "soc_percent": 35,
+      "previous_policy_state": "conserve",
+      "capacity_deficit_cores": 2,
+      "proposed_eviction_uids": [],
+      "protected_uids": [
+        "critical"
+      ],
+      "released_cores_if_approved": 0,
+      "unresolved_deficit": 2,
+      "execution_authorized": false,
+      "mode": "preview_only",
+      "recovery": "hold",
+      "requires_fresh_eligibility_and_independent_approval": true,
+      "proposal_id": "ecedaf19e65b3f73f41bd09dff758259e6a50ac7da59a47506a82a266caeaae9"
+    },
+    {
+      "policy_state": "conserve",
+      "soc_percent": 39,
+      "previous_policy_state": "conserve",
+      "capacity_deficit_cores": 2,
+      "proposed_eviction_uids": [],
+      "protected_uids": [
+        "critical"
+      ],
+      "released_cores_if_approved": 0,
+      "unresolved_deficit": 2,
+      "execution_authorized": false,
+      "mode": "preview_only",
+      "recovery": "hold",
+      "requires_fresh_eligibility_and_independent_approval": true,
+      "proposal_id": "8456ce9bd984e8d3fc93d9f552e0e8bcbe9fb3db39fdbb80aa04d46e774cf53e"
+    },
+    {
+      "policy_state": "normal",
+      "soc_percent": 40,
+      "previous_policy_state": "conserve",
+      "capacity_deficit_cores": 2,
+      "proposed_eviction_uids": [],
+      "protected_uids": [
+        "critical"
+      ],
+      "released_cores_if_approved": 0,
+      "unresolved_deficit": 2,
+      "execution_authorized": false,
+      "mode": "preview_only",
+      "recovery": "eligible_for_review",
+      "requires_fresh_eligibility_and_independent_approval": true,
+      "proposal_id": "e99716a555652866383e9cfa7cdd0f382da6de3b1c539124a964a8922860ab0f"
+    },
+    {
+      "policy_state": "normal",
+      "soc_percent": 35,
+      "previous_policy_state": "normal",
+      "capacity_deficit_cores": 2,
+      "proposed_eviction_uids": [],
+      "protected_uids": [
+        "critical"
+      ],
+      "released_cores_if_approved": 0,
+      "unresolved_deficit": 2,
+      "execution_authorized": false,
+      "mode": "preview_only",
+      "recovery": "eligible_for_review",
+      "requires_fresh_eligibility_and_independent_approval": true,
+      "proposal_id": "0c03f7d0f20236ea4de019668e69a2b4dff14127a79ecbd8ea36af0b5acbb5ae"
+    },
+    {
+      "policy_state": "unknown",
+      "soc_percent": null,
+      "previous_policy_state": "normal",
+      "capacity_deficit_cores": 2,
+      "proposed_eviction_uids": [],
+      "protected_uids": [
+        "critical"
+      ],
+      "released_cores_if_approved": 0,
+      "unresolved_deficit": 2,
+      "execution_authorized": false,
+      "mode": "preview_only",
+      "recovery": "hold",
+      "requires_fresh_eligibility_and_independent_approval": true,
+      "proposal_id": "0e2a12d8315cbc7dcd5064b99229d3508a03621bbf0ccc06b77fbe8cd6cc6dfa"
+    },
+    {
+      "policy_state": "normal",
+      "soc_percent": 45,
+      "previous_policy_state": "unknown",
+      "capacity_deficit_cores": 2,
+      "proposed_eviction_uids": [],
+      "protected_uids": [
+        "critical"
+      ],
+      "released_cores_if_approved": 0,
+      "unresolved_deficit": 2,
+      "execution_authorized": false,
+      "mode": "preview_only",
+      "recovery": "eligible_for_review",
+      "requires_fresh_eligibility_and_independent_approval": true,
+      "proposal_id": "cc5f64c300095f37bc9ca9129a4ee41af6215fb6162cb87de267ad4434d35e5d"
+    }
+  ],
+  "rows": [
+    {
+      "case": 0,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01286333333333333333333333333333333333333",
+          "energy_joules": "204",
+          "runtime_seconds": 33,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01286333333333333333333333333333333333333",
+          "energy_joules": "204",
+          "runtime_seconds": 33,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01286333333333333333333333333333333333333",
+          "energy_joules": "204",
+          "runtime_seconds": 33,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 1,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01220916666666666666666666666666666666667",
+          "energy_joules": "147",
+          "runtime_seconds": 57,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01220916666666666666666666666666666666667",
+          "energy_joules": "147",
+          "runtime_seconds": 57,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01220916666666666666666666666666666666667",
+          "energy_joules": "147",
+          "runtime_seconds": 57,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 2,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01979166666666666666666666666666666666667",
+          "energy_joules": "125",
+          "runtime_seconds": 98,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01979166666666666666666666666666666666667",
+          "energy_joules": "125",
+          "runtime_seconds": 98,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01979166666666666666666666666666666666667",
+          "energy_joules": "125",
+          "runtime_seconds": 98,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 3,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02642166666666666666666666666666666666667",
+          "energy_joules": "166",
+          "runtime_seconds": 40,
+          "green_score": 0.20943058495790523,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02642166666666666666666666666666666666667",
+          "energy_joules": "166",
+          "runtime_seconds": 40,
+          "green_score": 0.20943058495790523,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02642166666666666666666666666666666666667",
+          "energy_joules": "166",
+          "runtime_seconds": 40,
+          "green_score": 0.20943058495790523,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 4,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01891805555555555555555555555555555555556",
+          "energy_joules": "265",
+          "runtime_seconds": 64,
+          "green_score": 0.6700168354462779,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.007626666666666666666666666666666666666667",
+          "energy_joules": "66",
+          "runtime_seconds": 59,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.007626666666666666666666666666666666666667",
+          "energy_joules": "66",
+          "runtime_seconds": 59,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 5,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02436194444444444444444444444444444444444",
+          "energy_joules": "187",
+          "runtime_seconds": 48,
+          "green_score": 0.22459687903645886,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.008974166666666666666666666666666666666667",
+          "energy_joules": "89",
+          "runtime_seconds": 95,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02436194444444444444444444444444444444444",
+          "energy_joules": "187",
+          "runtime_seconds": 48,
+          "green_score": 0.22459687903645886,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 6,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": null,
+        "carbon": null,
+        "performance": null
+      }
+    },
+    {
+      "case": 7,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02421222222222222222222222222222222222222",
+          "energy_joules": "283",
+          "runtime_seconds": 88,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02421222222222222222222222222222222222222",
+          "energy_joules": "283",
+          "runtime_seconds": 88,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02421222222222222222222222222222222222222",
+          "energy_joules": "283",
+          "runtime_seconds": 88,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 8,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.007928888888888888888888888888888888888889",
+          "energy_joules": "64",
+          "runtime_seconds": 32,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.007928888888888888888888888888888888888889",
+          "energy_joules": "64",
+          "runtime_seconds": 32,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.007928888888888888888888888888888888888889",
+          "energy_joules": "64",
+          "runtime_seconds": 32,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 9,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.007876388888888888888888888888888888888889",
+          "energy_joules": "107",
+          "runtime_seconds": 86,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.007876388888888888888888888888888888888889",
+          "energy_joules": "107",
+          "runtime_seconds": 86,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.007876388888888888888888888888888888888889",
+          "energy_joules": "107",
+          "runtime_seconds": 86,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 10,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": null,
+        "carbon": null,
+        "performance": null
+      }
+    },
+    {
+      "case": 11,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.006146111111111111111111111111111111111111",
+          "energy_joules": "74",
+          "runtime_seconds": 61,
+          "green_score": 0.8197224362268005,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.006146111111111111111111111111111111111111",
+          "energy_joules": "74",
+          "runtime_seconds": 61,
+          "green_score": 0.8197224362268005,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.03743",
+          "energy_joules": "197",
+          "runtime_seconds": 57,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 12,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.008694722222222222222222222222222222222222",
+          "energy_joules": "113",
+          "runtime_seconds": 47,
+          "green_score": 0.6047152924789526,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.008694722222222222222222222222222222222222",
+          "energy_joules": "113",
+          "runtime_seconds": 47,
+          "green_score": 0.6047152924789526,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.008694722222222222222222222222222222222222",
+          "energy_joules": "113",
+          "runtime_seconds": 47,
+          "green_score": 0.6047152924789526,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 13,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.008248333333333333333333333333333333333333",
+          "energy_joules": "147",
+          "runtime_seconds": 91,
+          "green_score": 0.4073365204435151,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.008248333333333333333333333333333333333333",
+          "energy_joules": "147",
+          "runtime_seconds": 91,
+          "green_score": 0.4073365204435151,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.008248333333333333333333333333333333333333",
+          "energy_joules": "147",
+          "runtime_seconds": 91,
+          "green_score": 0.4073365204435151,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 14,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.04870333333333333333333333333333333333333",
+          "energy_joules": "228",
+          "runtime_seconds": 79,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.004462222222222222222222222222222222222222",
+          "energy_joules": "64",
+          "runtime_seconds": 37,
+          "green_score": 0.434314575050762,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.004462222222222222222222222222222222222222",
+          "energy_joules": "64",
+          "runtime_seconds": 37,
+          "green_score": 0.434314575050762,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 15,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.013685",
+          "energy_joules": "153",
+          "runtime_seconds": 40,
+          "green_score": 0.20943058495790523,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.013685",
+          "energy_joules": "153",
+          "runtime_seconds": 40,
+          "green_score": 0.20943058495790523,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.013685",
+          "energy_joules": "153",
+          "runtime_seconds": 40,
+          "green_score": 0.20943058495790523,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 16,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01476166666666666666666666666666666666667",
+          "energy_joules": "102",
+          "runtime_seconds": 114,
+          "green_score": 0.9057190958417937,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01476166666666666666666666666666666666667",
+          "energy_joules": "102",
+          "runtime_seconds": 114,
+          "green_score": 0.9057190958417937,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02426138888888888888888888888888888888889",
+          "energy_joules": "167",
+          "runtime_seconds": 60,
+          "green_score": 0.4073365204435151,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 17,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01284194444444444444444444444444444444444",
+          "energy_joules": "83",
+          "runtime_seconds": 39,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01284194444444444444444444444444444444444",
+          "energy_joules": "83",
+          "runtime_seconds": 39,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01284194444444444444444444444444444444444",
+          "energy_joules": "83",
+          "runtime_seconds": 39,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 18,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.006780833333333333333333333333333333333333",
+          "energy_joules": "79",
+          "runtime_seconds": 68,
+          "green_score": 0.5750817072006014,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.006780833333333333333333333333333333333333",
+          "energy_joules": "79",
+          "runtime_seconds": 68,
+          "green_score": 0.5750817072006014,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.006780833333333333333333333333333333333333",
+          "energy_joules": "79",
+          "runtime_seconds": 68,
+          "green_score": 0.5750817072006014,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 19,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.04328555555555555555555555555555555555556",
+          "energy_joules": "239",
+          "runtime_seconds": 72,
+          "green_score": 0.4288170170602069,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.006746666666666666666666666666666666666667",
+          "energy_joules": "69",
+          "runtime_seconds": 100,
+          "green_score": 0.4073365204435151,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.04328555555555555555555555555555555555556",
+          "energy_joules": "239",
+          "runtime_seconds": 72,
+          "green_score": 0.4288170170602069,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 20,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.005512222222222222222222222222222222222222",
+          "energy_joules": "82",
+          "runtime_seconds": 99,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.005512222222222222222222222222222222222222",
+          "energy_joules": "82",
+          "runtime_seconds": 99,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02831111111111111111111111111111111111111",
+          "energy_joules": "224",
+          "runtime_seconds": 69,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 21,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01425",
+          "energy_joules": "95",
+          "runtime_seconds": 60,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01425",
+          "energy_joules": "95",
+          "runtime_seconds": 60,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01425",
+          "energy_joules": "95",
+          "runtime_seconds": 60,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 22,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02783861111111111111111111111111111111111",
+          "energy_joules": "139",
+          "runtime_seconds": 81,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02783861111111111111111111111111111111111",
+          "energy_joules": "139",
+          "runtime_seconds": 81,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02783861111111111111111111111111111111111",
+          "energy_joules": "139",
+          "runtime_seconds": 81,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 23,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0159",
+          "energy_joules": "180",
+          "runtime_seconds": 74,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0159",
+          "energy_joules": "180",
+          "runtime_seconds": 74,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.03613555555555555555555555555555555555556",
+          "energy_joules": "202",
+          "runtime_seconds": 52,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 24,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.032955",
+          "energy_joules": "234",
+          "runtime_seconds": 38,
+          "green_score": 0.5285954792089683,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.032955",
+          "energy_joules": "234",
+          "runtime_seconds": 38,
+          "green_score": 0.5285954792089683,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.032955",
+          "energy_joules": "234",
+          "runtime_seconds": 38,
+          "green_score": 0.5285954792089683,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 25,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01461111111111111111111111111111111111111",
+          "energy_joules": "263",
+          "runtime_seconds": 108,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01461111111111111111111111111111111111111",
+          "energy_joules": "263",
+          "runtime_seconds": 108,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03012361111111111111111111111111111111111",
+          "energy_joules": "205",
+          "runtime_seconds": 68,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 26,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.0342",
+          "energy_joules": "180",
+          "runtime_seconds": 89,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02865777777777777777777777777777777777778",
+          "energy_joules": "256",
+          "runtime_seconds": 41,
+          "green_score": 0.4288170170602069,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02865777777777777777777777777777777777778",
+          "energy_joules": "256",
+          "runtime_seconds": 41,
+          "green_score": 0.4288170170602069,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 27,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01567888888888888888888888888888888888889",
+          "energy_joules": "206",
+          "runtime_seconds": 48,
+          "green_score": 0.20943058495790523,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01567888888888888888888888888888888888889",
+          "energy_joules": "206",
+          "runtime_seconds": 48,
+          "green_score": 0.20943058495790523,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01567888888888888888888888888888888888889",
+          "energy_joules": "206",
+          "runtime_seconds": 48,
+          "green_score": 0.20943058495790523,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 28,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.05131333333333333333333333333333333333333",
+          "energy_joules": "258",
+          "runtime_seconds": 101,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.05131333333333333333333333333333333333333",
+          "energy_joules": "258",
+          "runtime_seconds": 101,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.05131333333333333333333333333333333333333",
+          "energy_joules": "258",
+          "runtime_seconds": 101,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 29,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.0197625",
+          "energy_joules": "135",
+          "runtime_seconds": 86,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.0197625",
+          "energy_joules": "135",
+          "runtime_seconds": 86,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.0213125",
+          "energy_joules": "165",
+          "runtime_seconds": 84,
+          "green_score": 0.4073365204435151,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 30,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.046025",
+          "energy_joules": "263",
+          "runtime_seconds": 99,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.046025",
+          "energy_joules": "263",
+          "runtime_seconds": 99,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.046025",
+          "energy_joules": "263",
+          "runtime_seconds": 99,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 31,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.03942583333333333333333333333333333333333",
+          "energy_joules": "187",
+          "runtime_seconds": 30,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02809333333333333333333333333333333333333",
+          "energy_joules": "147",
+          "runtime_seconds": 79,
+          "green_score": 0.434314575050762,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.03942583333333333333333333333333333333333",
+          "energy_joules": "187",
+          "runtime_seconds": 30,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 32,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.0240875",
+          "energy_joules": "235",
+          "runtime_seconds": 92,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01568",
+          "energy_joules": "84",
+          "runtime_seconds": 105,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.0240875",
+          "energy_joules": "235",
+          "runtime_seconds": 92,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 33,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01921111111111111111111111111111111111111",
+          "energy_joules": "104",
+          "runtime_seconds": 53,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01921111111111111111111111111111111111111",
+          "energy_joules": "104",
+          "runtime_seconds": 53,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01921111111111111111111111111111111111111",
+          "energy_joules": "104",
+          "runtime_seconds": 53,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 34,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.008101111111111111111111111111111111111111",
+          "energy_joules": "92",
+          "runtime_seconds": 102,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.008101111111111111111111111111111111111111",
+          "energy_joules": "92",
+          "runtime_seconds": 102,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.008101111111111111111111111111111111111111",
+          "energy_joules": "92",
+          "runtime_seconds": 102,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 35,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.008586666666666666666666666666666666666667",
+          "energy_joules": "69",
+          "runtime_seconds": 103,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.008586666666666666666666666666666666666667",
+          "energy_joules": "69",
+          "runtime_seconds": 103,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01680555555555555555555555555555555555556",
+          "energy_joules": "250",
+          "runtime_seconds": 43,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 36,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01336277777777777777777777777777777777778",
+          "energy_joules": "67",
+          "runtime_seconds": 74,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01336277777777777777777777777777777777778",
+          "energy_joules": "67",
+          "runtime_seconds": 74,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01336277777777777777777777777777777777778",
+          "energy_joules": "67",
+          "runtime_seconds": 74,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 37,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.021",
+          "energy_joules": "112",
+          "runtime_seconds": 71,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.021",
+          "energy_joules": "112",
+          "runtime_seconds": 71,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.021",
+          "energy_joules": "112",
+          "runtime_seconds": 71,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 38,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03022888888888888888888888888888888888889",
+          "energy_joules": "244",
+          "runtime_seconds": 40,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.018495",
+          "energy_joules": "137",
+          "runtime_seconds": 53,
+          "green_score": 0.4288170170602069,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03022888888888888888888888888888888888889",
+          "energy_joules": "244",
+          "runtime_seconds": 40,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 39,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02736",
+          "energy_joules": "144",
+          "runtime_seconds": 58,
+          "green_score": 0.6047152924789526,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02736",
+          "energy_joules": "144",
+          "runtime_seconds": 58,
+          "green_score": 0.6047152924789526,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02736",
+          "energy_joules": "144",
+          "runtime_seconds": 58,
+          "green_score": 0.6047152924789526,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 40,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.06141666666666666666666666666666666666667",
+          "energy_joules": "300",
+          "runtime_seconds": 54,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.009779722222222222222222222222222222222222",
+          "energy_joules": "109",
+          "runtime_seconds": 119,
+          "green_score": 0.587689437438234,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.06141666666666666666666666666666666666667",
+          "energy_joules": "300",
+          "runtime_seconds": 54,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 41,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01607666666666666666666666666666666666667",
+          "energy_joules": "273",
+          "runtime_seconds": 100,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.004320833333333333333333333333333333333333",
+          "energy_joules": "61",
+          "runtime_seconds": 52,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.004320833333333333333333333333333333333333",
+          "energy_joules": "61",
+          "runtime_seconds": 52,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 42,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02968222222222222222222222222222222222222",
+          "energy_joules": "152",
+          "runtime_seconds": 36,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02968222222222222222222222222222222222222",
+          "energy_joules": "152",
+          "runtime_seconds": 36,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02968222222222222222222222222222222222222",
+          "energy_joules": "152",
+          "runtime_seconds": 36,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 43,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02699083333333333333333333333333333333333",
+          "energy_joules": "147",
+          "runtime_seconds": 107,
+          "green_score": 0.6700168354462779,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02699083333333333333333333333333333333333",
+          "energy_joules": "147",
+          "runtime_seconds": 107,
+          "green_score": 0.6700168354462779,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.04260277777777777777777777777777777777778",
+          "energy_joules": "245",
+          "runtime_seconds": 68,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 44,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02351666666666666666666666666666666666667",
+          "energy_joules": "170",
+          "runtime_seconds": 50,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01357777777777777777777777777777777777778",
+          "energy_joules": "104",
+          "runtime_seconds": 108,
+          "green_score": 0.21968667261869168,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02351666666666666666666666666666666666667",
+          "energy_joules": "170",
+          "runtime_seconds": 50,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 45,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.008292222222222222222222222222222222222222",
+          "energy_joules": "68",
+          "runtime_seconds": 34,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.008292222222222222222222222222222222222222",
+          "energy_joules": "68",
+          "runtime_seconds": 34,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.008292222222222222222222222222222222222222",
+          "energy_joules": "68",
+          "runtime_seconds": 34,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 46,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.03863833333333333333333333333333333333333",
+          "energy_joules": "291",
+          "runtime_seconds": 86,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01353333333333333333333333333333333333333",
+          "energy_joules": "203",
+          "runtime_seconds": 94,
+          "green_score": 0.7238659745703184,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.0391875",
+          "energy_joules": "285",
+          "runtime_seconds": 51,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 47,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01318805555555555555555555555555555555556",
+          "energy_joules": "197",
+          "runtime_seconds": 59,
+          "green_score": 0.434314575050762,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01318805555555555555555555555555555555556",
+          "energy_joules": "197",
+          "runtime_seconds": 59,
+          "green_score": 0.434314575050762,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01318805555555555555555555555555555555556",
+          "energy_joules": "197",
+          "runtime_seconds": 59,
+          "green_score": 0.434314575050762,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 48,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01884638888888888888888888888888888888889",
+          "energy_joules": "221",
+          "runtime_seconds": 90,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01884638888888888888888888888888888888889",
+          "energy_joules": "221",
+          "runtime_seconds": 90,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01884638888888888888888888888888888888889",
+          "energy_joules": "221",
+          "runtime_seconds": 90,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 49,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0145725",
+          "energy_joules": "261",
+          "runtime_seconds": 62,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0145725",
+          "energy_joules": "261",
+          "runtime_seconds": 62,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0145725",
+          "energy_joules": "261",
+          "runtime_seconds": 62,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 50,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0051525",
+          "energy_joules": "81",
+          "runtime_seconds": 100,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0051525",
+          "energy_joules": "81",
+          "runtime_seconds": 100,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0051525",
+          "energy_joules": "81",
+          "runtime_seconds": 100,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 51,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01846333333333333333333333333333333333333",
+          "energy_joules": "191",
+          "runtime_seconds": 83,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01846333333333333333333333333333333333333",
+          "energy_joules": "191",
+          "runtime_seconds": 83,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01846333333333333333333333333333333333333",
+          "energy_joules": "191",
+          "runtime_seconds": 83,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 52,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": null,
+        "carbon": null,
+        "performance": null
+      }
+    },
+    {
+      "case": 53,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02159583333333333333333333333333333333333",
+          "energy_joules": "219",
+          "runtime_seconds": 35,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02159583333333333333333333333333333333333",
+          "energy_joules": "219",
+          "runtime_seconds": 35,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02159583333333333333333333333333333333333",
+          "energy_joules": "219",
+          "runtime_seconds": 35,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 54,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03827472222222222222222222222222222222222",
+          "energy_joules": "227",
+          "runtime_seconds": 39,
+          "green_score": 0.6464466094067263,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03827472222222222222222222222222222222222",
+          "energy_joules": "227",
+          "runtime_seconds": 39,
+          "green_score": 0.6464466094067263,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03827472222222222222222222222222222222222",
+          "energy_joules": "227",
+          "runtime_seconds": 39,
+          "green_score": 0.6464466094067263,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 55,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.040775",
+          "energy_joules": "210",
+          "runtime_seconds": 113,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02046888888888888888888888888888888888889",
+          "energy_joules": "244",
+          "runtime_seconds": 59,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02046888888888888888888888888888888888889",
+          "energy_joules": "244",
+          "runtime_seconds": 59,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 56,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02311555555555555555555555555555555555556",
+          "energy_joules": "112",
+          "runtime_seconds": 67,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01149166666666666666666666666666666666667",
+          "energy_joules": "70",
+          "runtime_seconds": 82,
+          "green_score": 0.37538900995188307,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02311555555555555555555555555555555555556",
+          "energy_joules": "112",
+          "runtime_seconds": 67,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 57,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01277222222222222222222222222222222222222",
+          "energy_joules": "220",
+          "runtime_seconds": 89,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01277222222222222222222222222222222222222",
+          "energy_joules": "220",
+          "runtime_seconds": 89,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01277222222222222222222222222222222222222",
+          "energy_joules": "220",
+          "runtime_seconds": 89,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 58,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.009243055555555555555555555555555555555556",
+          "energy_joules": "55",
+          "runtime_seconds": 78,
+          "green_score": 0.6340916933316643,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.009243055555555555555555555555555555555556",
+          "energy_joules": "55",
+          "runtime_seconds": 78,
+          "green_score": 0.6340916933316643,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.009243055555555555555555555555555555555556",
+          "energy_joules": "55",
+          "runtime_seconds": 78,
+          "green_score": 0.6340916933316643,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 59,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01433333333333333333333333333333333333333",
+          "energy_joules": "215",
+          "runtime_seconds": 109,
+          "green_score": 0.22459687903645886,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01433333333333333333333333333333333333333",
+          "energy_joules": "215",
+          "runtime_seconds": 109,
+          "green_score": 0.22459687903645886,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01433333333333333333333333333333333333333",
+          "energy_joules": "215",
+          "runtime_seconds": 109,
+          "green_score": 0.22459687903645886,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 60,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.009398611111111111111111111111111111111111",
+          "energy_joules": "101",
+          "runtime_seconds": 41,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.009398611111111111111111111111111111111111",
+          "energy_joules": "101",
+          "runtime_seconds": 41,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.009398611111111111111111111111111111111111",
+          "energy_joules": "101",
+          "runtime_seconds": 41,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 61,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": null,
+        "carbon": null,
+        "performance": null
+      }
+    },
+    {
+      "case": 62,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01576666666666666666666666666666666666667",
+          "energy_joules": "215",
+          "runtime_seconds": 109,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.010625",
+          "energy_joules": "170",
+          "runtime_seconds": 104,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01872",
+          "energy_joules": "144",
+          "runtime_seconds": 31,
+          "green_score": 0.434314575050762,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 63,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.009044444444444444444444444444444444444444",
+          "energy_joules": "74",
+          "runtime_seconds": 35,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.009044444444444444444444444444444444444444",
+          "energy_joules": "74",
+          "runtime_seconds": 35,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.009044444444444444444444444444444444444444",
+          "energy_joules": "74",
+          "runtime_seconds": 35,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 64,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.05121194444444444444444444444444444444444",
+          "energy_joules": "263",
+          "runtime_seconds": 83,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.019075",
+          "energy_joules": "105",
+          "runtime_seconds": 108,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.05121194444444444444444444444444444444444",
+          "energy_joules": "263",
+          "runtime_seconds": 83,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 65,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.05393888888888888888888888888888888888889",
+          "energy_joules": "292",
+          "runtime_seconds": 37,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.05393888888888888888888888888888888888889",
+          "energy_joules": "292",
+          "runtime_seconds": 37,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.05393888888888888888888888888888888888889",
+          "energy_joules": "292",
+          "runtime_seconds": 37,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 66,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02418",
+          "energy_joules": "248",
+          "runtime_seconds": 56,
+          "green_score": 0.7053721745056052,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02418",
+          "energy_joules": "248",
+          "runtime_seconds": 56,
+          "green_score": 0.7053721745056052,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02418",
+          "energy_joules": "248",
+          "runtime_seconds": 56,
+          "green_score": 0.7053721745056052,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 67,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01415944444444444444444444444444444444444",
+          "energy_joules": "77",
+          "runtime_seconds": 90,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.00567",
+          "energy_joules": "54",
+          "runtime_seconds": 75,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.005815277777777777777777777777777777777778",
+          "energy_joules": "79",
+          "runtime_seconds": 63,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 68,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02360083333333333333333333333333333333333",
+          "energy_joules": "127",
+          "runtime_seconds": 94,
+          "green_score": 0.434314575050762,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01287",
+          "energy_joules": "132",
+          "runtime_seconds": 92,
+          "green_score": 0.4073365204435151,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01287",
+          "energy_joules": "132",
+          "runtime_seconds": 92,
+          "green_score": 0.4073365204435151,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 69,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.04169055555555555555555555555555555555556",
+          "energy_joules": "202",
+          "runtime_seconds": 38,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.04169055555555555555555555555555555555556",
+          "energy_joules": "202",
+          "runtime_seconds": 38,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.04169055555555555555555555555555555555556",
+          "energy_joules": "202",
+          "runtime_seconds": 38,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 70,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01947",
+          "energy_joules": "236",
+          "runtime_seconds": 82,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01301833333333333333333333333333333333333",
+          "energy_joules": "73",
+          "runtime_seconds": 117,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01433888888888888888888888888888888888889",
+          "energy_joules": "145",
+          "runtime_seconds": 70,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 71,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02419722222222222222222222222222222222222",
+          "energy_joules": "155",
+          "runtime_seconds": 101,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01444444444444444444444444444444444444444",
+          "energy_joules": "65",
+          "runtime_seconds": 42,
+          "green_score": 0.516379395715103,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01444444444444444444444444444444444444444",
+          "energy_joules": "65",
+          "runtime_seconds": 42,
+          "green_score": 0.516379395715103,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 72,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.03300694444444444444444444444444444444444",
+          "energy_joules": "245",
+          "runtime_seconds": 58,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.03300694444444444444444444444444444444444",
+          "energy_joules": "245",
+          "runtime_seconds": 58,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.03300694444444444444444444444444444444444",
+          "energy_joules": "245",
+          "runtime_seconds": 58,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 73,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02895777777777777777777777777777777777778",
+          "energy_joules": "157",
+          "runtime_seconds": 41,
+          "green_score": 0.6700168354462779,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.007953888888888888888888888888888888888889",
+          "energy_joules": "139",
+          "runtime_seconds": 33,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.007953888888888888888888888888888888888889",
+          "energy_joules": "139",
+          "runtime_seconds": 33,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 74,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03151333333333333333333333333333333333333",
+          "energy_joules": "174",
+          "runtime_seconds": 116,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.016875",
+          "energy_joules": "243",
+          "runtime_seconds": 106,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.05380222222222222222222222222222222222222",
+          "energy_joules": "248",
+          "runtime_seconds": 73,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 75,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01439333333333333333333333333333333333333",
+          "energy_joules": "102",
+          "runtime_seconds": 35,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01439333333333333333333333333333333333333",
+          "energy_joules": "102",
+          "runtime_seconds": 35,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01439333333333333333333333333333333333333",
+          "energy_joules": "102",
+          "runtime_seconds": 35,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 76,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01189611111111111111111111111111111111111",
+          "energy_joules": "133",
+          "runtime_seconds": 57,
+          "green_score": 0.4288170170602069,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01189611111111111111111111111111111111111",
+          "energy_joules": "133",
+          "runtime_seconds": 57,
+          "green_score": 0.4288170170602069,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.03042083333333333333333333333333333333333",
+          "energy_joules": "147",
+          "runtime_seconds": 30,
+          "green_score": 0.4073365204435151,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 77,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.0349675",
+          "energy_joules": "197",
+          "runtime_seconds": 85,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0093925",
+          "energy_joules": "153",
+          "runtime_seconds": 103,
+          "green_score": 0.7238659745703184,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.0349675",
+          "energy_joules": "197",
+          "runtime_seconds": 85,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 78,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01592944444444444444444444444444444444444",
+          "energy_joules": "106",
+          "runtime_seconds": 40,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01592944444444444444444444444444444444444",
+          "energy_joules": "106",
+          "runtime_seconds": 40,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01592944444444444444444444444444444444444",
+          "energy_joules": "106",
+          "runtime_seconds": 40,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 79,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.05374777777777777777777777777777777777778",
+          "energy_joules": "244",
+          "runtime_seconds": 52,
+          "green_score": 0.8197224362268005,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.006848055555555555555555555555555555555556",
+          "energy_joules": "89",
+          "runtime_seconds": 48,
+          "green_score": 0.22459687903645886,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.006848055555555555555555555555555555555556",
+          "energy_joules": "89",
+          "runtime_seconds": 48,
+          "green_score": 0.22459687903645886,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 80,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01278333333333333333333333333333333333333",
+          "energy_joules": "130",
+          "runtime_seconds": 87,
+          "green_score": 0.9057190958417937,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01278333333333333333333333333333333333333",
+          "energy_joules": "130",
+          "runtime_seconds": 87,
+          "green_score": 0.9057190958417937,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01696861111111111111111111111111111111111",
+          "energy_joules": "127",
+          "runtime_seconds": 86,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 81,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01743888888888888888888888888888888888889",
+          "energy_joules": "215",
+          "runtime_seconds": 34,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01743888888888888888888888888888888888889",
+          "energy_joules": "215",
+          "runtime_seconds": 34,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01743888888888888888888888888888888888889",
+          "energy_joules": "215",
+          "runtime_seconds": 34,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 82,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": null,
+        "carbon": null,
+        "performance": null
+      }
+    },
+    {
+      "case": 83,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.009485",
+          "energy_joules": "63",
+          "runtime_seconds": 66,
+          "green_score": 0.7238659745703184,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.009485",
+          "energy_joules": "63",
+          "runtime_seconds": 66,
+          "green_score": 0.7238659745703184,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01117833333333333333333333333333333333333",
+          "energy_joules": "114",
+          "runtime_seconds": 38,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 84,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02652472222222222222222222222222222222222",
+          "energy_joules": "137",
+          "runtime_seconds": 32,
+          "green_score": 1.0,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02652472222222222222222222222222222222222",
+          "energy_joules": "137",
+          "runtime_seconds": 32,
+          "green_score": 1.0,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02652472222222222222222222222222222222222",
+          "energy_joules": "137",
+          "runtime_seconds": 32,
+          "green_score": 1.0,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 85,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": null,
+        "carbon": null,
+        "performance": null
+      }
+    },
+    {
+      "case": 86,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02233277777777777777777777777777777777778",
+          "energy_joules": "122",
+          "runtime_seconds": 76,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02233277777777777777777777777777777777778",
+          "energy_joules": "122",
+          "runtime_seconds": 76,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03106611111111111111111111111111111111111",
+          "energy_joules": "281",
+          "runtime_seconds": 59,
+          "green_score": 0.4288170170602069,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 87,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": null,
+        "carbon": null,
+        "performance": null
+      }
+    },
+    {
+      "case": 88,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.05659027777777777777777777777777777777778",
+          "energy_joules": "281",
+          "runtime_seconds": 66,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.04270333333333333333333333333333333333333",
+          "energy_joules": "276",
+          "runtime_seconds": 48,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.04270333333333333333333333333333333333333",
+          "energy_joules": "276",
+          "runtime_seconds": 48,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 89,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.0177625",
+          "energy_joules": "145",
+          "runtime_seconds": 33,
+          "green_score": 0.26175884698832996,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.0177625",
+          "energy_joules": "145",
+          "runtime_seconds": 33,
+          "green_score": 0.26175884698832996,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.0177625",
+          "energy_joules": "145",
+          "runtime_seconds": 33,
+          "green_score": 0.26175884698832996,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 90,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": null,
+        "carbon": null,
+        "performance": null
+      }
+    },
+    {
+      "case": 91,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.03961888888888888888888888888888888888889",
+          "energy_joules": "181",
+          "runtime_seconds": 38,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.007791666666666666666666666666666666666667",
+          "energy_joules": "50",
+          "runtime_seconds": 60,
+          "green_score": 0.46135457962692306,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.03961888888888888888888888888888888888889",
+          "energy_joules": "181",
+          "runtime_seconds": 38,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 92,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02908222222222222222222222222222222222222",
+          "energy_joules": "184",
+          "runtime_seconds": 60,
+          "green_score": 0.6256487092463967,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.0184875",
+          "energy_joules": "145",
+          "runtime_seconds": 79,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02908222222222222222222222222222222222222",
+          "energy_joules": "184",
+          "runtime_seconds": 60,
+          "green_score": 0.6256487092463967,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 93,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02262388888888888888888888888888888888889",
+          "energy_joules": "211",
+          "runtime_seconds": 73,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02262388888888888888888888888888888888889",
+          "energy_joules": "211",
+          "runtime_seconds": 73,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02262388888888888888888888888888888888889",
+          "energy_joules": "211",
+          "runtime_seconds": 73,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 94,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.006473611111111111111111111111111111111111",
+          "energy_joules": "59",
+          "runtime_seconds": 95,
+          "green_score": 0.7878679656440357,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.006473611111111111111111111111111111111111",
+          "energy_joules": "59",
+          "runtime_seconds": 95,
+          "green_score": 0.7878679656440357,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.04136",
+          "energy_joules": "288",
+          "runtime_seconds": 35,
+          "green_score": 0.22459687903645886,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 95,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.009308888888888888888888888888888888888889",
+          "energy_joules": "118",
+          "runtime_seconds": 93,
+          "green_score": 0.7996530786638115,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.009308888888888888888888888888888888888889",
+          "energy_joules": "118",
+          "runtime_seconds": 93,
+          "green_score": 0.7996530786638115,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01296",
+          "energy_joules": "81",
+          "runtime_seconds": 66,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 96,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01854611111111111111111111111111111111111",
+          "energy_joules": "133",
+          "runtime_seconds": 99,
+          "green_score": 1.0,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01854611111111111111111111111111111111111",
+          "energy_joules": "133",
+          "runtime_seconds": 99,
+          "green_score": 1.0,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01854611111111111111111111111111111111111",
+          "energy_joules": "133",
+          "runtime_seconds": 99,
+          "green_score": 1.0,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 97,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.0370875",
+          "energy_joules": "207",
+          "runtime_seconds": 74,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02879861111111111111111111111111111111111",
+          "energy_joules": "143",
+          "runtime_seconds": 65,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02879861111111111111111111111111111111111",
+          "energy_joules": "143",
+          "runtime_seconds": 65,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 98,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02335111111111111111111111111111111111111",
+          "energy_joules": "142",
+          "runtime_seconds": 34,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02335111111111111111111111111111111111111",
+          "energy_joules": "142",
+          "runtime_seconds": 34,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02335111111111111111111111111111111111111",
+          "energy_joules": "142",
+          "runtime_seconds": 34,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 99,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.006066666666666666666666666666666666666667",
+          "energy_joules": "56",
+          "runtime_seconds": 80,
+          "green_score": 1.0,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.006066666666666666666666666666666666666667",
+          "energy_joules": "56",
+          "runtime_seconds": 80,
+          "green_score": 1.0,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.006066666666666666666666666666666666666667",
+          "energy_joules": "56",
+          "runtime_seconds": 80,
+          "green_score": 1.0,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 100,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01710277777777777777777777777777777777778",
+          "energy_joules": "94",
+          "runtime_seconds": 55,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01710277777777777777777777777777777777778",
+          "energy_joules": "94",
+          "runtime_seconds": 55,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01710277777777777777777777777777777777778",
+          "energy_joules": "94",
+          "runtime_seconds": 55,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 101,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02665138888888888888888888888888888888889",
+          "energy_joules": "155",
+          "runtime_seconds": 38,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.00664",
+          "energy_joules": "83",
+          "runtime_seconds": 100,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02665138888888888888888888888888888888889",
+          "energy_joules": "155",
+          "runtime_seconds": 38,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 102,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01265777777777777777777777777777777777778",
+          "energy_joules": "178",
+          "runtime_seconds": 111,
+          "green_score": 0.7053721745056052,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01265777777777777777777777777777777777778",
+          "energy_joules": "178",
+          "runtime_seconds": 111,
+          "green_score": 0.7053721745056052,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01265777777777777777777777777777777777778",
+          "energy_joules": "178",
+          "runtime_seconds": 111,
+          "green_score": 0.7053721745056052,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 103,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.037975",
+          "energy_joules": "279",
+          "runtime_seconds": 71,
+          "green_score": 0.46135457962692306,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.037975",
+          "energy_joules": "279",
+          "runtime_seconds": 71,
+          "green_score": 0.46135457962692306,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.037975",
+          "energy_joules": "279",
+          "runtime_seconds": 71,
+          "green_score": 0.46135457962692306,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 104,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02211333333333333333333333333333333333333",
+          "energy_joules": "214",
+          "runtime_seconds": 110,
+          "green_score": 0.434314575050762,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02211333333333333333333333333333333333333",
+          "energy_joules": "214",
+          "runtime_seconds": 110,
+          "green_score": 0.434314575050762,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.035425",
+          "energy_joules": "234",
+          "runtime_seconds": 105,
+          "green_score": 0.37538900995188307,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 105,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.0136675",
+          "energy_joules": "213",
+          "runtime_seconds": 63,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.0136675",
+          "energy_joules": "213",
+          "runtime_seconds": 63,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.0136675",
+          "energy_joules": "213",
+          "runtime_seconds": 63,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 106,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01552666666666666666666666666666666666667",
+          "energy_joules": "102",
+          "runtime_seconds": 50,
+          "green_score": 0.7238659745703184,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01125055555555555555555555555555555555556",
+          "energy_joules": "77",
+          "runtime_seconds": 46,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01125055555555555555555555555555555555556",
+          "energy_joules": "77",
+          "runtime_seconds": 46,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 107,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01979944444444444444444444444444444444444",
+          "energy_joules": "157",
+          "runtime_seconds": 42,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01079777777777777777777777777777777777778",
+          "energy_joules": "113",
+          "runtime_seconds": 60,
+          "green_score": 0.26175884698832996,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01979944444444444444444444444444444444444",
+          "energy_joules": "157",
+          "runtime_seconds": 42,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 108,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03821166666666666666666666666666666666667",
+          "energy_joules": "202",
+          "runtime_seconds": 75,
+          "green_score": 0.20943058495790523,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03821166666666666666666666666666666666667",
+          "energy_joules": "202",
+          "runtime_seconds": 75,
+          "green_score": 0.20943058495790523,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03821166666666666666666666666666666666667",
+          "energy_joules": "202",
+          "runtime_seconds": 75,
+          "green_score": 0.20943058495790523,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 109,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.009395833333333333333333333333333333333333",
+          "energy_joules": "123",
+          "runtime_seconds": 102,
+          "green_score": 0.4288170170602069,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.009395833333333333333333333333333333333333",
+          "energy_joules": "123",
+          "runtime_seconds": 102,
+          "green_score": 0.4288170170602069,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01096666666666666666666666666666666666667",
+          "energy_joules": "84",
+          "runtime_seconds": 66,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 110,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.0232725",
+          "energy_joules": "261",
+          "runtime_seconds": 79,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.0232725",
+          "energy_joules": "261",
+          "runtime_seconds": 79,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.03061333333333333333333333333333333333333",
+          "energy_joules": "192",
+          "runtime_seconds": 46,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 111,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01623111111111111111111111111111111111111",
+          "energy_joules": "166",
+          "runtime_seconds": 34,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01623111111111111111111111111111111111111",
+          "energy_joules": "166",
+          "runtime_seconds": 34,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01623111111111111111111111111111111111111",
+          "energy_joules": "166",
+          "runtime_seconds": 34,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 112,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01555166666666666666666666666666666666667",
+          "energy_joules": "258",
+          "runtime_seconds": 98,
+          "green_score": 0.7878679656440357,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.008071111111111111111111111111111111111111",
+          "energy_joules": "128",
+          "runtime_seconds": 77,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.008071111111111111111111111111111111111111",
+          "energy_joules": "128",
+          "runtime_seconds": 77,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 113,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01520444444444444444444444444444444444444",
+          "energy_joules": "88",
+          "runtime_seconds": 54,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01520444444444444444444444444444444444444",
+          "energy_joules": "88",
+          "runtime_seconds": 54,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02530666666666666666666666666666666666667",
+          "energy_joules": "292",
+          "runtime_seconds": 48,
+          "green_score": 0.22459687903645886,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 114,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01827777777777777777777777777777777777778",
+          "energy_joules": "140",
+          "runtime_seconds": 70,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01827777777777777777777777777777777777778",
+          "energy_joules": "140",
+          "runtime_seconds": 70,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01827777777777777777777777777777777777778",
+          "energy_joules": "140",
+          "runtime_seconds": 70,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 115,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.04116",
+          "energy_joules": "196",
+          "runtime_seconds": 74,
+          "green_score": 0.587689437438234,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02514472222222222222222222222222222222222",
+          "energy_joules": "131",
+          "runtime_seconds": 58,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02514472222222222222222222222222222222222",
+          "energy_joules": "131",
+          "runtime_seconds": 58,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 116,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.008233333333333333333333333333333333333333",
+          "energy_joules": "60",
+          "runtime_seconds": 78,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.008233333333333333333333333333333333333333",
+          "energy_joules": "60",
+          "runtime_seconds": 78,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.008233333333333333333333333333333333333333",
+          "energy_joules": "60",
+          "runtime_seconds": 78,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 117,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02316388888888888888888888888888888888889",
+          "energy_joules": "155",
+          "runtime_seconds": 58,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02316388888888888888888888888888888888889",
+          "energy_joules": "155",
+          "runtime_seconds": 58,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02316388888888888888888888888888888888889",
+          "energy_joules": "155",
+          "runtime_seconds": 58,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 118,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.033345",
+          "energy_joules": "243",
+          "runtime_seconds": 50,
+          "green_score": 0.7238659745703184,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0226175",
+          "energy_joules": "109",
+          "runtime_seconds": 71,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.033345",
+          "energy_joules": "243",
+          "runtime_seconds": 50,
+          "green_score": 0.7238659745703184,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 119,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.05310333333333333333333333333333333333333",
+          "energy_joules": "267",
+          "runtime_seconds": 112,
+          "green_score": 0.7878679656440357,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01811444444444444444444444444444444444444",
+          "energy_joules": "274",
+          "runtime_seconds": 34,
+          "green_score": 0.4073365204435151,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02253611111111111111111111111111111111111",
+          "energy_joules": "122",
+          "runtime_seconds": 31,
+          "green_score": 0.434314575050762,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 120,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01691083333333333333333333333333333333333",
+          "energy_joules": "91",
+          "runtime_seconds": 89,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01691083333333333333333333333333333333333",
+          "energy_joules": "91",
+          "runtime_seconds": 89,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01691083333333333333333333333333333333333",
+          "energy_joules": "91",
+          "runtime_seconds": 89,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 121,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.006615833333333333333333333333333333333333",
+          "energy_joules": "51",
+          "runtime_seconds": 53,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.006615833333333333333333333333333333333333",
+          "energy_joules": "51",
+          "runtime_seconds": 53,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.006615833333333333333333333333333333333333",
+          "energy_joules": "51",
+          "runtime_seconds": 53,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 122,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02970166666666666666666666666666666666667",
+          "energy_joules": "213",
+          "runtime_seconds": 117,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.015375",
+          "energy_joules": "90",
+          "runtime_seconds": 37,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.015375",
+          "energy_joules": "90",
+          "runtime_seconds": 37,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 123,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01700888888888888888888888888888888888889",
+          "energy_joules": "172",
+          "runtime_seconds": 77,
+          "green_score": 0.7053721745056052,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01700888888888888888888888888888888888889",
+          "energy_joules": "172",
+          "runtime_seconds": 77,
+          "green_score": 0.7053721745056052,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01700888888888888888888888888888888888889",
+          "energy_joules": "172",
+          "runtime_seconds": 77,
+          "green_score": 0.7053721745056052,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 124,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": null,
+        "carbon": null,
+        "performance": null
+      }
+    },
+    {
+      "case": 125,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": null,
+        "carbon": null,
+        "performance": null
+      }
+    },
+    {
+      "case": 126,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.04305",
+          "energy_joules": "246",
+          "runtime_seconds": 34,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.04305",
+          "energy_joules": "246",
+          "runtime_seconds": 34,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.04305",
+          "energy_joules": "246",
+          "runtime_seconds": 34,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 127,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01462222222222222222222222222222222222222",
+          "energy_joules": "70",
+          "runtime_seconds": 77,
+          "green_score": 0.7238659745703184,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01462222222222222222222222222222222222222",
+          "energy_joules": "70",
+          "runtime_seconds": 77,
+          "green_score": 0.7238659745703184,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.03127055555555555555555555555555555555556",
+          "energy_joules": "187",
+          "runtime_seconds": 47,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 128,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.008575",
+          "energy_joules": "98",
+          "runtime_seconds": 61,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.008575",
+          "energy_joules": "98",
+          "runtime_seconds": 61,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.008575",
+          "energy_joules": "98",
+          "runtime_seconds": 61,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 129,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01512111111111111111111111111111111111111",
+          "energy_joules": "124",
+          "runtime_seconds": 57,
+          "green_score": 0.6047152924789526,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01512111111111111111111111111111111111111",
+          "energy_joules": "124",
+          "runtime_seconds": 57,
+          "green_score": 0.6047152924789526,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01512111111111111111111111111111111111111",
+          "energy_joules": "124",
+          "runtime_seconds": 57,
+          "green_score": 0.6047152924789526,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 130,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.016835",
+          "energy_joules": "126",
+          "runtime_seconds": 60,
+          "green_score": 0.22459687903645886,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.016835",
+          "energy_joules": "126",
+          "runtime_seconds": 60,
+          "green_score": 0.22459687903645886,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.016835",
+          "energy_joules": "126",
+          "runtime_seconds": 60,
+          "green_score": 0.22459687903645886,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 131,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03189166666666666666666666666666666666667",
+          "energy_joules": "267",
+          "runtime_seconds": 53,
+          "green_score": 0.9646446609406726,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.020475",
+          "energy_joules": "126",
+          "runtime_seconds": 70,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03189166666666666666666666666666666666667",
+          "energy_joules": "267",
+          "runtime_seconds": 53,
+          "green_score": 0.9646446609406726,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 132,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01516777777777777777777777777777777777778",
+          "energy_joules": "73",
+          "runtime_seconds": 56,
+          "green_score": 0.20943058495790523,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01516777777777777777777777777777777777778",
+          "energy_joules": "73",
+          "runtime_seconds": 56,
+          "green_score": 0.20943058495790523,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01516777777777777777777777777777777777778",
+          "energy_joules": "73",
+          "runtime_seconds": 56,
+          "green_score": 0.20943058495790523,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 133,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.04619166666666666666666666666666666666667",
+          "energy_joules": "241",
+          "runtime_seconds": 68,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.04619166666666666666666666666666666666667",
+          "energy_joules": "241",
+          "runtime_seconds": 68,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.04619166666666666666666666666666666666667",
+          "energy_joules": "241",
+          "runtime_seconds": 68,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 134,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.03510555555555555555555555555555555555556",
+          "energy_joules": "284",
+          "runtime_seconds": 61,
+          "green_score": 0.6700168354462779,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01416666666666666666666666666666666666667",
+          "energy_joules": "75",
+          "runtime_seconds": 69,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.03510555555555555555555555555555555555556",
+          "energy_joules": "284",
+          "runtime_seconds": 61,
+          "green_score": 0.6700168354462779,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 135,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.04233833333333333333333333333333333333333",
+          "energy_joules": "191",
+          "runtime_seconds": 102,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.04233833333333333333333333333333333333333",
+          "energy_joules": "191",
+          "runtime_seconds": 102,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.04233833333333333333333333333333333333333",
+          "energy_joules": "191",
+          "runtime_seconds": 102,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 136,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01446666666666666666666666666666666666667",
+          "energy_joules": "93",
+          "runtime_seconds": 62,
+          "green_score": 0.8197224362268005,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01446666666666666666666666666666666666667",
+          "energy_joules": "93",
+          "runtime_seconds": 62,
+          "green_score": 0.8197224362268005,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02876388888888888888888888888888888888889",
+          "energy_joules": "190",
+          "runtime_seconds": 59,
+          "green_score": 0.434314575050762,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 137,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02683666666666666666666666666666666666667",
+          "energy_joules": "166",
+          "runtime_seconds": 120,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02683666666666666666666666666666666666667",
+          "energy_joules": "166",
+          "runtime_seconds": 120,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02683666666666666666666666666666666666667",
+          "energy_joules": "166",
+          "runtime_seconds": 120,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 138,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02471805555555555555555555555555555555556",
+          "energy_joules": "185",
+          "runtime_seconds": 98,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02471805555555555555555555555555555555556",
+          "energy_joules": "185",
+          "runtime_seconds": 98,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02471805555555555555555555555555555555556",
+          "energy_joules": "185",
+          "runtime_seconds": 98,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 139,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02340888888888888888888888888888888888889",
+          "energy_joules": "184",
+          "runtime_seconds": 97,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.017625",
+          "energy_joules": "225",
+          "runtime_seconds": 88,
+          "green_score": 0.37538900995188307,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.017625",
+          "energy_joules": "225",
+          "runtime_seconds": 88,
+          "green_score": 0.37538900995188307,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 140,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.016005",
+          "energy_joules": "194",
+          "runtime_seconds": 40,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.016005",
+          "energy_joules": "194",
+          "runtime_seconds": 40,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.016005",
+          "energy_joules": "194",
+          "runtime_seconds": 40,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 141,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0588",
+          "energy_joules": "280",
+          "runtime_seconds": 90,
+          "green_score": 0.6464466094067263,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0588",
+          "energy_joules": "280",
+          "runtime_seconds": 90,
+          "green_score": 0.6464466094067263,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0588",
+          "energy_joules": "280",
+          "runtime_seconds": 90,
+          "green_score": 0.6464466094067263,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 142,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0231525",
+          "energy_joules": "243",
+          "runtime_seconds": 60,
+          "green_score": 0.7996530786638115,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01964083333333333333333333333333333333333",
+          "energy_joules": "91",
+          "runtime_seconds": 105,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0231525",
+          "energy_joules": "243",
+          "runtime_seconds": 60,
+          "green_score": 0.7996530786638115,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 143,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.007584166666666666666666666666666666666667",
+          "energy_joules": "57",
+          "runtime_seconds": 59,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.007584166666666666666666666666666666666667",
+          "energy_joules": "57",
+          "runtime_seconds": 59,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.007584166666666666666666666666666666666667",
+          "energy_joules": "57",
+          "runtime_seconds": 59,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 144,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03226222222222222222222222222222222222222",
+          "energy_joules": "244",
+          "runtime_seconds": 41,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03226222222222222222222222222222222222222",
+          "energy_joules": "244",
+          "runtime_seconds": 41,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03226222222222222222222222222222222222222",
+          "energy_joules": "244",
+          "runtime_seconds": 41,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 145,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.03507777777777777777777777777777777777778",
+          "energy_joules": "164",
+          "runtime_seconds": 43,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.03507777777777777777777777777777777777778",
+          "energy_joules": "164",
+          "runtime_seconds": 43,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.03507777777777777777777777777777777777778",
+          "energy_joules": "164",
+          "runtime_seconds": 43,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 146,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.006801666666666666666666666666666666666667",
+          "energy_joules": "66",
+          "runtime_seconds": 64,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.006801666666666666666666666666666666666667",
+          "energy_joules": "66",
+          "runtime_seconds": 64,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.006801666666666666666666666666666666666667",
+          "energy_joules": "66",
+          "runtime_seconds": 64,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 147,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.023",
+          "energy_joules": "207",
+          "runtime_seconds": 76,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.023",
+          "energy_joules": "207",
+          "runtime_seconds": 76,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.023",
+          "energy_joules": "207",
+          "runtime_seconds": 76,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 148,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.024",
+          "energy_joules": "135",
+          "runtime_seconds": 72,
+          "green_score": 0.7996530786638115,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.024",
+          "energy_joules": "135",
+          "runtime_seconds": 72,
+          "green_score": 0.7996530786638115,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.024",
+          "energy_joules": "135",
+          "runtime_seconds": 72,
+          "green_score": 0.7996530786638115,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 149,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.033465",
+          "energy_joules": "291",
+          "runtime_seconds": 117,
+          "green_score": 0.434314575050762,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02023388888888888888888888888888888888889",
+          "energy_joules": "121",
+          "runtime_seconds": 103,
+          "green_score": 0.4288170170602069,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02023388888888888888888888888888888888889",
+          "energy_joules": "121",
+          "runtime_seconds": 103,
+          "green_score": 0.4288170170602069,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 150,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02161833333333333333333333333333333333333",
+          "energy_joules": "218",
+          "runtime_seconds": 47,
+          "green_score": 0.7642977396044841,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02161833333333333333333333333333333333333",
+          "energy_joules": "218",
+          "runtime_seconds": 47,
+          "green_score": 0.7642977396044841,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02161833333333333333333333333333333333333",
+          "energy_joules": "218",
+          "runtime_seconds": 47,
+          "green_score": 0.7642977396044841,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 151,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01314888888888888888888888888888888888889",
+          "energy_joules": "61",
+          "runtime_seconds": 114,
+          "green_score": 0.516379395715103,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01314888888888888888888888888888888888889",
+          "energy_joules": "61",
+          "runtime_seconds": 114,
+          "green_score": 0.516379395715103,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01314888888888888888888888888888888888889",
+          "energy_joules": "61",
+          "runtime_seconds": 114,
+          "green_score": 0.516379395715103,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 152,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.004491666666666666666666666666666666666667",
+          "energy_joules": "77",
+          "runtime_seconds": 112,
+          "green_score": 0.7996530786638115,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.004491666666666666666666666666666666666667",
+          "energy_joules": "77",
+          "runtime_seconds": 112,
+          "green_score": 0.7996530786638115,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02416666666666666666666666666666666666667",
+          "energy_joules": "145",
+          "runtime_seconds": 42,
+          "green_score": 0.22459687903645886,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 153,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.03527833333333333333333333333333333333333",
+          "energy_joules": "183",
+          "runtime_seconds": 74,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.03527833333333333333333333333333333333333",
+          "energy_joules": "183",
+          "runtime_seconds": 74,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.03527833333333333333333333333333333333333",
+          "energy_joules": "183",
+          "runtime_seconds": 74,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 154,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.019975",
+          "energy_joules": "94",
+          "runtime_seconds": 116,
+          "green_score": 0.34235267810170467,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01857361111111111111111111111111111111111",
+          "energy_joules": "215",
+          "runtime_seconds": 68,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01857361111111111111111111111111111111111",
+          "energy_joules": "215",
+          "runtime_seconds": 68,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 155,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.006365",
+          "energy_joules": "57",
+          "runtime_seconds": 110,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.006365",
+          "energy_joules": "57",
+          "runtime_seconds": 110,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01546611111111111111111111111111111111111",
+          "energy_joules": "97",
+          "runtime_seconds": 56,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 156,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.04303361111111111111111111111111111111111",
+          "energy_joules": "221",
+          "runtime_seconds": 71,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.04303361111111111111111111111111111111111",
+          "energy_joules": "221",
+          "runtime_seconds": 71,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.04303361111111111111111111111111111111111",
+          "energy_joules": "221",
+          "runtime_seconds": 71,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 157,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01134222222222222222222222222222222222222",
+          "energy_joules": "128",
+          "runtime_seconds": 116,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01134222222222222222222222222222222222222",
+          "energy_joules": "128",
+          "runtime_seconds": 116,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01913388888888888888888888888888888888889",
+          "energy_joules": "202",
+          "runtime_seconds": 53,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 158,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03510388888888888888888888888888888888889",
+          "energy_joules": "179",
+          "runtime_seconds": 92,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01171916666666666666666666666666666666667",
+          "energy_joules": "123",
+          "runtime_seconds": 118,
+          "green_score": 0.37538900995188307,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01701027777777777777777777777777777777778",
+          "energy_joules": "293",
+          "runtime_seconds": 53,
+          "green_score": 0.4073365204435151,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 159,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.007749444444444444444444444444444444444444",
+          "energy_joules": "58",
+          "runtime_seconds": 40,
+          "green_score": 0.5750817072006014,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.007749444444444444444444444444444444444444",
+          "energy_joules": "58",
+          "runtime_seconds": 40,
+          "green_score": 0.5750817072006014,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.007749444444444444444444444444444444444444",
+          "energy_joules": "58",
+          "runtime_seconds": 40,
+          "green_score": 0.5750817072006014,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 160,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02478",
+          "energy_joules": "118",
+          "runtime_seconds": 100,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02478",
+          "energy_joules": "118",
+          "runtime_seconds": 100,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02478",
+          "energy_joules": "118",
+          "runtime_seconds": 100,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 161,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01599361111111111111111111111111111111111",
+          "energy_joules": "103",
+          "runtime_seconds": 74,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01599361111111111111111111111111111111111",
+          "energy_joules": "103",
+          "runtime_seconds": 74,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01599361111111111111111111111111111111111",
+          "energy_joules": "103",
+          "runtime_seconds": 74,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 162,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01278416666666666666666666666666666666667",
+          "energy_joules": "87",
+          "runtime_seconds": 37,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01278416666666666666666666666666666666667",
+          "energy_joules": "87",
+          "runtime_seconds": 37,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01278416666666666666666666666666666666667",
+          "energy_joules": "87",
+          "runtime_seconds": 37,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 163,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03223166666666666666666666666666666666667",
+          "energy_joules": "166",
+          "runtime_seconds": 81,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03223166666666666666666666666666666666667",
+          "energy_joules": "166",
+          "runtime_seconds": 81,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03223166666666666666666666666666666666667",
+          "energy_joules": "166",
+          "runtime_seconds": 81,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 164,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.03333111111111111111111111111111111111111",
+          "energy_joules": "212",
+          "runtime_seconds": 71,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.03333111111111111111111111111111111111111",
+          "energy_joules": "212",
+          "runtime_seconds": 71,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.03333111111111111111111111111111111111111",
+          "energy_joules": "212",
+          "runtime_seconds": 71,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 165,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.008861111111111111111111111111111111111111",
+          "energy_joules": "50",
+          "runtime_seconds": 32,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.008861111111111111111111111111111111111111",
+          "energy_joules": "50",
+          "runtime_seconds": 32,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.008861111111111111111111111111111111111111",
+          "energy_joules": "50",
+          "runtime_seconds": 32,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 166,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0148625",
+          "energy_joules": "145",
+          "runtime_seconds": 41,
+          "green_score": 0.6340916933316643,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01294083333333333333333333333333333333333",
+          "energy_joules": "159",
+          "runtime_seconds": 36,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01294083333333333333333333333333333333333",
+          "energy_joules": "159",
+          "runtime_seconds": 36,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 167,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.006420833333333333333333333333333333333333",
+          "energy_joules": "69",
+          "runtime_seconds": 120,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.006420833333333333333333333333333333333333",
+          "energy_joules": "69",
+          "runtime_seconds": 120,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.006420833333333333333333333333333333333333",
+          "energy_joules": "69",
+          "runtime_seconds": 120,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 168,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01382805555555555555555555555555555555556",
+          "energy_joules": "67",
+          "runtime_seconds": 47,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01382805555555555555555555555555555555556",
+          "energy_joules": "67",
+          "runtime_seconds": 47,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01382805555555555555555555555555555555556",
+          "energy_joules": "67",
+          "runtime_seconds": 47,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 169,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01238611111111111111111111111111111111111",
+          "energy_joules": "130",
+          "runtime_seconds": 105,
+          "green_score": 0.7996530786638115,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01238611111111111111111111111111111111111",
+          "energy_joules": "130",
+          "runtime_seconds": 105,
+          "green_score": 0.7996530786638115,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01238611111111111111111111111111111111111",
+          "energy_joules": "130",
+          "runtime_seconds": 105,
+          "green_score": 0.7996530786638115,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 170,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02768694444444444444444444444444444444444",
+          "energy_joules": "203",
+          "runtime_seconds": 61,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02768694444444444444444444444444444444444",
+          "energy_joules": "203",
+          "runtime_seconds": 61,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02768694444444444444444444444444444444444",
+          "energy_joules": "203",
+          "runtime_seconds": 61,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 171,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01609333333333333333333333333333333333333",
+          "energy_joules": "213",
+          "runtime_seconds": 93,
+          "green_score": 0.6464466094067263,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01609333333333333333333333333333333333333",
+          "energy_joules": "213",
+          "runtime_seconds": 93,
+          "green_score": 0.6464466094067263,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01609333333333333333333333333333333333333",
+          "energy_joules": "213",
+          "runtime_seconds": 93,
+          "green_score": 0.6464466094067263,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 172,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.04159166666666666666666666666666666666667",
+          "energy_joules": "210",
+          "runtime_seconds": 37,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.007",
+          "energy_joules": "105",
+          "runtime_seconds": 32,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.007",
+          "energy_joules": "105",
+          "runtime_seconds": 32,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 173,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01003333333333333333333333333333333333333",
+          "energy_joules": "129",
+          "runtime_seconds": 98,
+          "green_score": 0.46135457962692306,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.01003333333333333333333333333333333333333",
+          "energy_joules": "129",
+          "runtime_seconds": 98,
+          "green_score": 0.46135457962692306,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01483333333333333333333333333333333333333",
+          "energy_joules": "200",
+          "runtime_seconds": 95,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 174,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0272875",
+          "energy_joules": "177",
+          "runtime_seconds": 45,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0272875",
+          "energy_joules": "177",
+          "runtime_seconds": 45,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0272875",
+          "energy_joules": "177",
+          "runtime_seconds": 45,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 175,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.011525",
+          "energy_joules": "90",
+          "runtime_seconds": 76,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.011525",
+          "energy_joules": "90",
+          "runtime_seconds": 76,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.03333833333333333333333333333333333333333",
+          "energy_joules": "166",
+          "runtime_seconds": 38,
+          "green_score": 0.434314575050762,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 176,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.04455416666666666666666666666666666666667",
+          "energy_joules": "255",
+          "runtime_seconds": 79,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.04455416666666666666666666666666666666667",
+          "energy_joules": "255",
+          "runtime_seconds": 79,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.04455416666666666666666666666666666666667",
+          "energy_joules": "255",
+          "runtime_seconds": 79,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 177,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03568444444444444444444444444444444444444",
+          "energy_joules": "248",
+          "runtime_seconds": 35,
+          "green_score": 0.5,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03568444444444444444444444444444444444444",
+          "energy_joules": "248",
+          "runtime_seconds": 35,
+          "green_score": 0.5,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03568444444444444444444444444444444444444",
+          "energy_joules": "248",
+          "runtime_seconds": 35,
+          "green_score": 0.5,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 178,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0282",
+          "energy_joules": "144",
+          "runtime_seconds": 67,
+          "green_score": 0.516379395715103,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0282",
+          "energy_joules": "144",
+          "runtime_seconds": 67,
+          "green_score": 0.516379395715103,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.0282",
+          "energy_joules": "144",
+          "runtime_seconds": 67,
+          "green_score": 0.516379395715103,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 179,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02102333333333333333333333333333333333333",
+          "energy_joules": "102",
+          "runtime_seconds": 30,
+          "green_score": 0.7238659745703184,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02102333333333333333333333333333333333333",
+          "energy_joules": "102",
+          "runtime_seconds": 30,
+          "green_score": 0.7238659745703184,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02102333333333333333333333333333333333333",
+          "energy_joules": "102",
+          "runtime_seconds": 30,
+          "green_score": 0.7238659745703184,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 180,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01682",
+          "energy_joules": "116",
+          "runtime_seconds": 37,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01682",
+          "energy_joules": "116",
+          "runtime_seconds": 37,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01682",
+          "energy_joules": "116",
+          "runtime_seconds": 37,
+          "green_score": 0.8232233047033631,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 181,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02940055555555555555555555555555555555556",
+          "energy_joules": "187",
+          "runtime_seconds": 87,
+          "green_score": 0.587689437438234,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.007871111111111111111111111111111111111111",
+          "energy_joules": "77",
+          "runtime_seconds": 39,
+          "green_score": 0.22459687903645886,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.007871111111111111111111111111111111111111",
+          "energy_joules": "77",
+          "runtime_seconds": 39,
+          "green_score": 0.22459687903645886,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 182,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.03908472222222222222222222222222222222222",
+          "energy_joules": "263",
+          "runtime_seconds": 41,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.01256944444444444444444444444444444444444",
+          "energy_joules": "181",
+          "runtime_seconds": 48,
+          "green_score": 0.4511375399974963,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.03908472222222222222222222222222222222222",
+          "energy_joules": "263",
+          "runtime_seconds": 41,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 183,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.007709722222222222222222222222222222222222",
+          "energy_joules": "65",
+          "runtime_seconds": 89,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.007709722222222222222222222222222222222222",
+          "energy_joules": "65",
+          "runtime_seconds": 89,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.007709722222222222222222222222222222222222",
+          "energy_joules": "65",
+          "runtime_seconds": 89,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 184,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02303888888888888888888888888888888888889",
+          "energy_joules": "290",
+          "runtime_seconds": 46,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02303888888888888888888888888888888888889",
+          "energy_joules": "290",
+          "runtime_seconds": 46,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02303888888888888888888888888888888888889",
+          "energy_joules": "290",
+          "runtime_seconds": 46,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 185,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.06252277777777777777777777777777777777778",
+          "energy_joules": "286",
+          "runtime_seconds": 45,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02204888888888888888888888888888888888889",
+          "energy_joules": "121",
+          "runtime_seconds": 52,
+          "green_score": 0.22459687903645886,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.06252277777777777777777777777777777777778",
+          "energy_joules": "286",
+          "runtime_seconds": 45,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 186,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02373",
+          "energy_joules": "113",
+          "runtime_seconds": 47,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02373",
+          "energy_joules": "113",
+          "runtime_seconds": 47,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02373",
+          "energy_joules": "113",
+          "runtime_seconds": 47,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 187,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01269333333333333333333333333333333333333",
+          "energy_joules": "119",
+          "runtime_seconds": 74,
+          "green_score": 0.9057190958417937,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01269333333333333333333333333333333333333",
+          "energy_joules": "119",
+          "runtime_seconds": 74,
+          "green_score": 0.9057190958417937,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01269333333333333333333333333333333333333",
+          "energy_joules": "119",
+          "runtime_seconds": 74,
+          "green_score": 0.9057190958417937,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 188,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.05453",
+          "energy_joules": "246",
+          "runtime_seconds": 37,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02445222222222222222222222222222222222222",
+          "energy_joules": "118",
+          "runtime_seconds": 59,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.05453",
+          "energy_joules": "246",
+          "runtime_seconds": 37,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 189,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.0206325",
+          "energy_joules": "131",
+          "runtime_seconds": 75,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.0206325",
+          "energy_joules": "131",
+          "runtime_seconds": 75,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.0206325",
+          "energy_joules": "131",
+          "runtime_seconds": 75,
+          "green_score": 0.2711310131443375,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 190,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.006477777777777777777777777777777777777778",
+          "energy_joules": "106",
+          "runtime_seconds": 34,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.006477777777777777777777777777777777777778",
+          "energy_joules": "106",
+          "runtime_seconds": 34,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.006477777777777777777777777777777777777778",
+          "energy_joules": "106",
+          "runtime_seconds": 34,
+          "green_score": 0.2788897449072022,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 191,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02023611111111111111111111111111111111111",
+          "energy_joules": "94",
+          "runtime_seconds": 47,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01869722222222222222222222222222222222222",
+          "energy_joules": "127",
+          "runtime_seconds": 39,
+          "green_score": 0.4073365204435151,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01869722222222222222222222222222222222222",
+          "energy_joules": "127",
+          "runtime_seconds": 39,
+          "green_score": 0.4073365204435151,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 192,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01317666666666666666666666666666666666667",
+          "energy_joules": "236",
+          "runtime_seconds": 78,
+          "green_score": 1.0,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01317666666666666666666666666666666666667",
+          "energy_joules": "236",
+          "runtime_seconds": 78,
+          "green_score": 1.0,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01317666666666666666666666666666666666667",
+          "energy_joules": "236",
+          "runtime_seconds": 78,
+          "green_score": 1.0,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 193,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": null,
+        "carbon": null,
+        "performance": null
+      }
+    },
+    {
+      "case": 194,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03066",
+          "energy_joules": "189",
+          "runtime_seconds": 51,
+          "green_score": 0.7238659745703184,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02161388888888888888888888888888888888889",
+          "energy_joules": "251",
+          "runtime_seconds": 61,
+          "green_score": 0.28663551469891024,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.03066",
+          "energy_joules": "189",
+          "runtime_seconds": 51,
+          "green_score": 0.7238659745703184,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 195,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01699361111111111111111111111111111111111",
+          "energy_joules": "131",
+          "runtime_seconds": 39,
+          "green_score": 0.5,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01699361111111111111111111111111111111111",
+          "energy_joules": "131",
+          "runtime_seconds": 39,
+          "green_score": 0.5,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01699361111111111111111111111111111111111",
+          "energy_joules": "131",
+          "runtime_seconds": 39,
+          "green_score": 0.5,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 196,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01526111111111111111111111111111111111111",
+          "energy_joules": "134",
+          "runtime_seconds": 107,
+          "green_score": 0.22459687903645886,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01526111111111111111111111111111111111111",
+          "energy_joules": "134",
+          "runtime_seconds": 107,
+          "green_score": 0.22459687903645886,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.01526111111111111111111111111111111111111",
+          "energy_joules": "134",
+          "runtime_seconds": 107,
+          "green_score": 0.22459687903645886,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 197,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.04148666666666666666666666666666666666667",
+          "energy_joules": "196",
+          "runtime_seconds": 68,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.04148666666666666666666666666666666666667",
+          "energy_joules": "196",
+          "runtime_seconds": 68,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.04148666666666666666666666666666666666667",
+          "energy_joules": "196",
+          "runtime_seconds": 68,
+          "green_score": 0.09446148618625838,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 198,
+      "criticality": "critical",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02349666666666666666666666666666666666667",
+          "energy_joules": "266",
+          "runtime_seconds": 56,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02349666666666666666666666666666666666667",
+          "energy_joules": "266",
+          "runtime_seconds": 56,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.02349666666666666666666666666666666666667",
+          "energy_joules": "266",
+          "runtime_seconds": 56,
+          "green_score": 0.29289321881345254,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "case": 199,
+      "criticality": "flexible",
+      "strategies": {
+        "green_cores": {
+          "node": "node-0",
+          "estimated_carbon_gco2e": "0.03042",
+          "energy_joules": "162",
+          "runtime_seconds": 77,
+          "green_score": 0.7736153715465646,
+          "eligible": true
+        },
+        "carbon": {
+          "node": "node-1",
+          "estimated_carbon_gco2e": "0.02009944444444444444444444444444444444444",
+          "energy_joules": "242",
+          "runtime_seconds": 63,
+          "green_score": 0.33291679679368325,
+          "eligible": true
+        },
+        "performance": {
+          "node": "node-2",
+          "estimated_carbon_gco2e": "0.02298",
+          "energy_joules": "108",
+          "runtime_seconds": 40,
+          "green_score": 0.6192113447068046,
+          "eligible": true
+        }
+      }
+    }
+  ],
+  "limitations": "Assumed capacity, renewable supply, intensity, energy and runtime; not physical measurements or proof of savings."
+}

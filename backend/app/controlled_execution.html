@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CarbonFlow-Edge | Controlled Execution</title>
+<style>
+:root {color-scheme:dark}
+* {box-sizing:border-box}
+body {
+    margin:0;
+    background:#091322;
+    color:#e2e8f0;
+    font:15px/1.6 system-ui,sans-serif;
+}
+main {max-width:1180px;margin:auto;padding:24px}
+h1 {font-size:27px;margin:8px 0}
+h2 {font-size:19px}
+.muted {color:#94a3b8}
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:12px;margin:20px 0;
+}
+.card,section {
+    background:#122136;
+    border:1px solid #30475e;
+    border-radius:13px;
+    padding:18px;
+}
+section {margin:18px 0}
+.metric {font-size:24px;font-weight:700}
+.good {color:#6ee7b7}
+.warn {color:#fbbf24}
+button,a.button {
+    display:inline-block;
+    padding:9px 14px;
+    margin:5px 6px 5px 0;
+    border:1px solid #36546b;
+    border-radius:8px;
+    background:#1a344b;
+    color:#e2e8f0;
+    font:inherit;
+    cursor:pointer;
+    text-decoration:none;
+}
+button:disabled {opacity:.4;cursor:not-allowed}
+button.primary {background:#34d399;color:#052e16}
+button.danger {background:#542830;color:#fecaca}
+.record {
+    padding:14px 0;
+    border-bottom:1px solid #30475e;
+    overflow-wrap:anywhere;
+}
+#message {min-height:26px;color:#fbbf24}
+[hidden] {display:none!important}
+</style>
+</head>
+<body>
+<main>
+<a class="button" href="/api/v1/research/control-centre">
+    Back to control centre
+</a>
+<a class="button" href="/auth/account">My account</a>
+
+<h1>Controlled Workload Execution</h1>
+<p class="muted">
+    Approval-based execution · No autonomous enforcement
+</p>
+
+<div class="grid">
+    <div class="card">
+        <div class="muted">Execution mode</div>
+        <div class="metric" id="mode">Loading</div>
+    </div>
+    <div class="card">
+        <div class="muted">Safety gate</div>
+        <div class="metric warn" id="gate">Locked</div>
+    </div>
+    <div class="card">
+        <div class="muted">Your role</div>
+        <div class="metric" id="role">Loading</div>
+    </div>
+    <div class="card">
+        <div class="muted">Resource limits</div>
+        <div class="metric">100m / 64 MiB</div>
+    </div>
+</div>
+
+<section>
+    <h2>Execution controls</h2>
+    <p id="scope" class="warn">Waiting for session.</p>
+    <p class="muted">
+        Fixed demonstration profile.
+        Maximum Job duration: 30 seconds.
+        Approval expires after 120 seconds.
+        The lock blocks new launches but does not
+        terminate Jobs already running.
+    </p>
+
+    <button id="request" class="primary" hidden>
+        Create execution request
+    </button>
+
+    <button id="unlock" hidden>Unlock execution gate</button>
+
+    <button id="lock" class="danger" hidden>
+        Emergency lock
+    </button>
+
+    <button id="reload">Refresh status</button>
+
+    <p id="message" role="status"></p>
+</section>
+
+<section>
+    <h2>Execution requests</h2>
+    <div id="records">Loading...</div>
+</section>
+
+<section>
+    <h2>Execution audit history</h2>
+    <div id="events">Loading...</div>
+</section>
+</main>
+
+<script>
+"use strict";
+
+const base = "/api/v1/controlled-execution";
+const el = id => document.getElementById(id);
+const tokens = new Map();
+
+let role = null;
+let state = null;
+let busy = false;
+
+async function api(path, body) {
+    const options = {
+        credentials:"same-origin",
+        cache:"no-store",
+        headers:{"Accept":"application/json"}
+    };
+
+    if (body !== undefined) {
+        options.method = "POST";
+        options.headers["Content-Type"] = "application/json";
+        options.body = JSON.stringify(body);
+    }
+
+    const response = await fetch(path, options);
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            typeof data.detail === "string"
+            ? data.detail
+            : "Request failed: " + response.status
+        );
+    }
+
+    return data;
+}
+
+function text(parent, value, css) {
+    const node = document.createElement("div");
+    node.textContent = value;
+    if (css) node.className = css;
+    parent.appendChild(node);
+}
+
+function action(parent, label, fn, enabled=true) {
+    const button = document.createElement("button");
+    button.textContent = label;
+    button.disabled = !enabled || busy;
+    button.addEventListener("click", fn);
+    parent.appendChild(button);
+}
+
+async function operate(fn) {
+    if (busy) return;
+
+    busy = true;
+    el("message").textContent = "Processing...";
+    render();
+
+    try {
+        await fn();
+    } catch (error) {
+        el("message").textContent = error.message;
+    } finally {
+        busy = false;
+
+        try {
+            await load();
+        } catch (error) {
+            el("message").textContent = error.message;
+        }
+    }
+}
+
+function render() {
+    if (!state || !role) return;
+
+    const admin = role === "administrator";
+
+    el("role").textContent = role.toUpperCase();
+    el("mode").textContent =
+        state.mode === "preview" ? "PREVIEW ONLY" : "LIVE";
+
+    el("gate").textContent =
+        state.locked ? "LOCKED" : "UNLOCKED";
+
+    el("scope").textContent =
+        state.mode === "preview"
+        ? "Preview mode: no Kubernetes Job will be created."
+        : "Live controlled execution.";
+
+    el("request").hidden =
+        !["administrator","operator"].includes(role);
+
+    el("unlock").hidden = !admin || !state.locked;
+    el("lock").hidden = !admin || state.locked;
+
+    for (const id of ["request","unlock","lock","reload"]) {
+        el(id).disabled = busy;
+    }
+
+    const records = el("records");
+    records.replaceChildren();
+
+    if (!state.requests.length) {
+        text(records,"No execution requests yet.","muted");
+    }
+
+    for (const row of state.requests) {
+        const box = document.createElement("div");
+        box.className = "record";
+
+        text(
+            box,
+            row.state.toUpperCase() + " | "
+            + row.mode.toUpperCase(),
+            ["previewed","completed"].includes(row.state)
+            ? "good" : "warn"
+        );
+
+        text(box,"Request: " + row.id,"muted");
+        text(box,"Requested by: " + row.requester);
+
+        if (row.approved_by) {
+            text(box,"Approved by: " + row.approved_by);
+        }
+
+        if (row.expires && row.state === "approved") {
+            text(
+                box,
+                "Approval expires: " +
+                new Date(row.expires*1000).toLocaleTimeString()
+            );
+        }
+
+        if (admin && row.state === "requested") {
+            action(box,"Approve",() => operate(async () => {
+
+                if (!confirm("Approve this fixed workload?")) {
+                    return;
+                }
+
+                const result = await api(
+                    base + "/approve",{id:row.id}
+                );
+
+                tokens.set(row.id,result.token);
+
+                el("message").textContent =
+                    "Approved. Launch within 120 seconds.";
+
+            }),!state.locked);
+        }
+
+        if (admin && row.state === "approved") {
+            action(
+                box,
+                "Launch approved request",
+                () => operate(async () => {
+
+                    if (!confirm(
+                        "Launch approved " + row.mode + " request?"
+                    )) return;
+
+                    const token = tokens.get(row.id);
+                    tokens.delete(row.id);
+
+                    const result = await api(
+                        base + "/launch",
+                        {id:row.id,token}
+                    );
+
+                    el("message").textContent =
+                        result.state === "previewed"
+                        ? "Preview completed. No Job created."
+                        : "Result: " + result.state;
+
+                }),
+                !state.locked
+                && tokens.has(row.id)
+                && Date.now()/1000 < row.expires
+            );
+        }
+
+        if (
+            admin &&
+            ["requested","approved"].includes(row.state)
+        ) {
+            action(box,"Cancel",() => operate(async () => {
+
+                if (!confirm("Cancel request?")) return;
+
+                await api(base + "/cancel",{id:row.id});
+
+                tokens.delete(row.id);
+
+                el("message").textContent = "Request cancelled.";
+            }));
+        }
+
+        if (
+            admin && row.mode === "live" &&
+            ["submitted","unknown"].includes(row.state)
+        ) {
+            action(box,"Verify Job status",() => operate(async () => {
+                const result = await api(
+                    base + "/refresh",{id:row.id}
+                );
+                el("message").textContent =
+                    "State: " + result.state
+                    + " | Verified: " + result.status_verified;
+            }));
+        }
+
+        records.appendChild(box);
+    }
+
+    const events = el("events");
+    events.replaceChildren();
+
+    for (const event of state.events) {
+        text(
+            events,
+            new Date(event.at*1000).toLocaleString()
+            + " | " + event.actor
+            + " | " + event.action,
+            "record"
+        );
+    }
+
+    if (!state.events.length) {
+        text(events,"No events recorded.","muted");
+    }
+}
+
+async function load() {
+    const session = await api("/auth/me");
+    role = session.role;
+    state = await api(base + "/state");
+    render();
+}
+
+el("request").onclick = () => operate(async () => {
+    const result = await api(base + "/request",{});
+    el("message").textContent =
+        "Request created: " + result.id;
+});
+
+el("unlock").onclick = () => operate(async () => {
+
+    if (!confirm("Unlock gate for approved requests?")) return;
+
+    await api(base + "/lock",{locked:false});
+
+    el("message").textContent = "Execution gate unlocked.";
+});
+
+el("lock").onclick = () => operate(async () => {
+    await api(base + "/lock",{locked:true});
+    tokens.clear();
+    el("message").textContent =
+        "New launches locked. Approvals revoked.";
+});
+
+el("reload").onclick = () => operate(async () => {});
+
+load().catch(error => {
+    el("message").textContent = error.message;
+});
+</script>
+</body>
+</html>

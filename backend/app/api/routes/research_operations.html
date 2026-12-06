@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CarbonFlow-Edge | Live Operations</title>
+<style>
+:root {
+    color-scheme: dark;
+    --bg:#080f1d;
+    --panel:#111e31;
+    --line:#263b54;
+    --text:#e5edf8;
+    --muted:#91a3bc;
+    --green:#34d399;
+    --blue:#60a5fa;
+}
+* { box-sizing:border-box; }
+body {
+    margin:0;
+    background:radial-gradient(
+        ellipse at top right,#17304c,var(--bg) 50%);
+    color:var(--text);
+    font:14px/1.6 system-ui,sans-serif;
+}
+main {
+    max-width:1500px;
+    margin:auto;
+    padding:28px;
+}
+h1,h2,p { margin-top:0; }
+h1 { margin-bottom:6px; }
+small,.muted { color:var(--muted); }
+a { color:var(--blue); }
+header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:18px;
+    margin-bottom:20px;
+}
+.panel,.metric {
+    border:1px solid var(--line);
+    background:var(--panel);
+    border-radius:15px;
+    padding:20px;
+}
+.metrics {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:14px;
+    margin-bottom:20px;
+}
+.value {
+    font-size:32px;
+    font-weight:750;
+    color:var(--green);
+}
+.layout {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 280px;
+    gap:16px;
+}
+.panel { margin-bottom:20px; }
+canvas {
+    display:block;
+    width:100%;
+    height:420px;
+    border-radius:12px;
+    background:#0a1526;
+    touch-action:none;
+    cursor:grab;
+}
+button {
+    padding:9px 14px;
+    color:var(--text);
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:#182b43;
+    cursor:pointer;
+    font:inherit;
+}
+button:hover { border-color:var(--green); }
+button:disabled { opacity:.5; }
+.controls {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin:12px 0;
+}
+.detail {
+    border-bottom:1px solid var(--line);
+    padding:12px 0;
+    overflow-wrap:anywhere;
+}
+.scroll { overflow-x:auto; }
+table {
+    width:100%;
+    border-collapse:collapse;
+    white-space:nowrap;
+}
+td,th {
+    padding:12px;
+    border-bottom:1px solid var(--line);
+    text-align:left;
+}
+th { color:var(--muted); }
+.good { color:#34d399; }
+.warn { color:#fbbf24; }
+@media(max-width:850px) {
+    main { padding:15px; }
+    .layout { grid-template-columns:1fr; }
+    canvas { height:350px; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+    <div>
+        <small>CARBONFLOW-EDGE / LIVE OPERATIONS</small>
+        <h1>Infrastructure Command Centre</h1>
+        <span class="muted">
+            Live cluster topology and attributed energy telemetry
+        </span>
+    </div>
+
+    <nav>
+        <a href="./dashboard">Research dashboard</a>
+        &nbsp; · &nbsp;
+        <a href="../../docs">API documentation</a>
+    </nav>
+</header>
+
+<div class="controls">
+    <button id="refresh">Refresh now</button>
+    <button id="pause">Pause auto-refresh</button>
+    <span id="status" role="status">Connecting...</span>
+</div>
+
+<p class="muted" id="updated"></p>
+
+<section class="metrics">
+    <div class="metric">
+        <small>Observed nodes</small>
+        <div class="value" id="nodes">—</div>
+    </div>
+    <div class="metric">
+        <small>Ready nodes</small>
+        <div class="value" id="ready">—</div>
+    </div>
+    <div class="metric">
+        <small>Observed running pods</small>
+        <div class="value" id="running">—</div>
+    </div>
+    <div class="metric">
+        <small>Pods with available power data</small>
+        <div class="value" id="power-count">—</div>
+    </div>
+</section>
+
+<div class="layout">
+    <section class="panel">
+        <h2>3D cluster topology</h2>
+
+        <canvas id="scene"
+                aria-label="Rotatable cluster topology">
+            Use the workload table for accessible details.
+        </canvas>
+
+        <div class="controls">
+            <button id="left">← Rotate</button>
+            <button id="right">Rotate →</button>
+            <button id="in">Zoom +</button>
+            <button id="out">Zoom −</button>
+            <button id="reset">Reset view</button>
+        </div>
+
+        <small>
+            Drag to rotate. Click a node or pod to inspect it.
+        </small>
+    </section>
+
+    <aside class="panel">
+        <h2>Resource inspector</h2>
+        <div id="inspector">Select a resource.</div>
+    </aside>
+</div>
+
+<section class="panel">
+    <h2>Live workload telemetry</h2>
+
+    <div class="scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Pod</th>
+                    <th>Node</th>
+                    <th>Phase</th>
+                    <th>Estimated CPU-package power</th>
+                </tr>
+            </thead>
+            <tbody id="pods"></tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Monitoring scope</h2>
+    <p>
+        Namespace: carbonflow-jobs.
+        Pod power is estimated from the recent one-minute
+        Kepler CPU-package energy counter rate.
+    </p>
+    <p class="warn">
+        Unavailable telemetry is not zero power.
+        These readings do not represent whole-device electricity
+        consumption. Live carbon intensity and autonomous
+        execution remain disabled.
+    </p>
+    <small id="warnings"></small>
+</section>
+
+</main>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+const canvas = $("scene");
+const ctx = canvas.getContext("2d");
+
+let snapshot = null;
+let busy = false;
+let paused = false;
+let yaw = -.5;
+let zoom = 1;
+let drag = null;
+let hits = [];
+
+function put(id, value) {
+    $(id).textContent = String(value);
+}
+
+function watts(value) {
+    return typeof value === "number"
+        && Number.isFinite(value)
+        ? value.toFixed(4) + " W"
+        : "Unavailable";
+}
+
+function detail(label, value) {
+    const el = document.createElement("div");
+    el.className = "detail";
+    el.textContent = label + ": " + String(value);
+    $("inspector").appendChild(el);
+}
+
+function inspect(item) {
+    $("inspector").replaceChildren();
+    detail("Resource", item.name);
+    detail("Type", item.kind);
+
+    if (item.kind === "Node") {
+        detail("Ready",
+            item.ready === null ? "Unknown" : item.ready);
+        detail("Observed pods", item.pod_count);
+        detail("Architecture", item.architecture || "Unknown");
+        detail("Kubernetes",
+            item.kubernetes_version || "Unknown");
+    } else {
+        detail("Phase", item.phase);
+        detail("Node", item.node || "Unscheduled");
+        detail("CPU-package power",
+            watts(item.estimated_cpu_package_power_watts));
+    }
+}
+
+function draw() {
+    if (!ctx) return;
+
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (!w || !h) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = Math.round(w*dpr);
+    canvas.height = Math.round(h*dpr);
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+    hits = [];
+
+    function project(x,y,z) {
+        const rx = x*Math.cos(yaw)-z*Math.sin(yaw);
+        const rz = x*Math.sin(yaw)+z*Math.cos(yaw);
+        const scale = Math.min(w/10,h/7)*zoom;
+        return {
+            x:w/2+rx*scale,
+            y:h*.62-y*scale-rz*scale*.32,
+            depth:rz
+        };
+    }
+
+    function line(a,b,color) {
+        ctx.beginPath();
+        ctx.moveTo(a.x,a.y);
+        ctx.lineTo(b.x,b.y);
+        ctx.strokeStyle = color;
+        ctx.stroke();
+    }
+
+    function polygon(points,color) {
+        ctx.beginPath();
+        points.forEach((p,i) => {
+            if (i === 0) ctx.moveTo(p.x,p.y);
+            else ctx.lineTo(p.x,p.y);
+        });
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.strokeStyle = "#3b526b";
+        ctx.stroke();
+    }
+
+    for (let i=-5;i<=5;i++) {
+        line(project(i,0,-4),
+             project(i,0,4),"#21364d");
+        line(project(-5,0,i),
+             project(5,0,i),"#21364d");
+    }
+
+    if (!snapshot || !snapshot.nodes.length) {
+        ctx.fillStyle="#91a3bc";
+        ctx.textAlign="center";
+        ctx.font="14px system-ui";
+        ctx.fillText(
+            "Live node telemetry unavailable",
+            w/2,h/2);
+        return;
+    }
+
+    const objects = [];
+    const nodePositions = new Map();
+
+    snapshot.nodes.forEach((node,i) => {
+        const x=(i-(snapshot.nodes.length-1)/2)*3;
+        nodePositions.set(node.name,{x,z:0});
+
+        objects.push({
+            ...node,kind:"Node",x,z:0,height:1.8,
+            size:.65,
+            color:node.ready===true?"#34d399":"#fbbf24"
+        });
+    });
+
+    snapshot.pods.forEach((pod,i) => {
+        const parent=nodePositions.get(pod.node);
+
+        if (!parent) return;
+
+        const angle=i*2.399963;
+        const radius=2+Math.floor(i/7)*.75;
+
+        const x=parent.x+Math.cos(angle)*radius;
+        const z=parent.z+Math.sin(angle)*radius;
+
+        line(
+            project(parent.x,.9,parent.z),
+            project(x,.35,z),
+            "#547c98"
+        );
+
+        objects.push({
+            ...pod,kind:"Pod",x,z,height:.7,size:.42,
+            color:pod.phase==="Running"
+                ?"#60a5fa":"#91a3bc"
+        });
+    });
+
+    objects.sort(
+        (a,b)=>project(b.x,0,b.z).depth
+             -project(a.x,0,a.z).depth
+    );
+
+    for (const obj of objects) {
+        const {x,z,height,size,color}=obj;
+        const points=[
+            [x-size,0,z-size],[x+size,0,z-size],
+            [x+size,0,z+size],[x-size,0,z+size],
+            [x-size,height,z-size],[x+size,height,z-size],
+            [x+size,height,z+size],[x-size,height,z+size]
+        ].map(p=>project(...p));
+
+        const surfaces=[
+            {ids:[0,1,5,4],color:color+"70"},
+            {ids:[1,2,6,5],color:color+"50"},
+            {ids:[2,3,7,6],color:color+"80"},
+            {ids:[3,0,4,7],color:color+"50"},
+            {ids:[4,5,6,7],color:color+"cc"}
+        ];
+
+        surfaces.sort((a,b)=>{
+            const depth=s=>s.ids.reduce(
+                (sum,i)=>sum+points[i].depth,0)/4;
+            return depth(b)-depth(a);
+        });
+
+        for (const surface of surfaces) {
+            polygon(
+                surface.ids.map(i=>points[i]),
+                surface.color
+            );
+        }
+
+        const p=project(x,height,z);
+
+        ctx.fillStyle="#e2e8f0";
+        ctx.font="600 11px system-ui";
+        ctx.textAlign="center";
+
+        const label=obj.kind==="Node"
+            ?obj.name
+            :obj.name.slice(0,24);
+
+        ctx.fillText(label,p.x,p.y-10);
+
+        hits.push({
+            item:obj,
+            minX:Math.min(...points.map(p=>p.x)),
+            maxX:Math.max(...points.map(p=>p.x)),
+            minY:Math.min(...points.map(p=>p.y)),
+            maxY:Math.max(...points.map(p=>p.y))
+        });
+    }
+}
+
+canvas.addEventListener("pointerdown",e=>{
+    drag={x:e.clientX,moved:false};
+    canvas.setPointerCapture(e.pointerId);
+});
+
+canvas.addEventListener("pointermove",e=>{
+    if (!drag) return;
+
+    const dx=e.clientX-drag.x;
+
+    if (Math.abs(dx)>1) drag.moved=true;
+
+    yaw+=dx*.01;
+    drag.x=e.clientX;
+    draw();
+});
+
+canvas.addEventListener("pointerup",e=>{
+    if (drag&&!drag.moved) {
+        const r=canvas.getBoundingClientRect();
+        const x=e.clientX-r.left;
+        const y=e.clientY-r.top;
+
+        const hit=[...hits].reverse().find(p=>
+            x>=p.minX&&x<=p.maxX&&
+            y>=p.minY&&y<=p.maxY
+        );
+
+        if (hit) inspect(hit.item);
+    }
+
+    drag=null;
+});
+
+canvas.addEventListener("pointercancel",()=>drag=null);
+canvas.addEventListener("lostpointercapture",()=>drag=null);
+
+function changeZoom(factor) {
+    zoom=Math.max(.4,Math.min(2,zoom*factor));
+    draw();
+}
+
+$("left").onclick=()=>{yaw-=.25;draw();};
+$("right").onclick=()=>{yaw+=.25;draw();};
+$("in").onclick=()=>changeZoom(1.15);
+$("out").onclick=()=>changeZoom(.87);
+$("reset").onclick=()=>{yaw=-.5;zoom=1;draw();};
+
+canvas.addEventListener("wheel",e=>{
+    e.preventDefault();
+    changeZoom(e.deltaY>0?.9:1.1);
+},{passive:false});
+
+function render(data) {
+    if (
+        !Array.isArray(data.nodes)||
+        !Array.isArray(data.pods)||
+        data.execution_authorized!==false
+    ) {
+        throw new Error("Invalid telemetry contract");
+    }
+
+    snapshot=data;
+
+    $("inspector").replaceChildren();
+    $("inspector").textContent="Select a current resource.";
+
+    put("nodes",data.nodes.length);
+    put("ready",data.nodes.length
+        ?data.nodes.filter(n=>n.ready===true).length
+        :"Unavailable");
+
+    put("running",
+        data.unavailable_queries.includes("pods")||
+        data.unavailable_queries.includes("phases")
+        ?"Unavailable"
+        :data.pods.filter(p=>p.phase==="Running").length);
+
+    put("power-count",
+        data.unavailable_queries.includes("power")
+        ?"Unavailable"
+        :data.pods.filter(
+            p=>p.estimated_cpu_package_power_watts!==null
+        ).length
+    );
+
+    put("status",
+        data.status==="available"
+        ?"Monitoring available"
+        :"Monitoring degraded"
+    );
+
+    put("updated","Snapshot: "+
+        new Date(data.timestamp).toLocaleString());
+
+    put("warnings",
+        data.unavailable_queries.length
+        ?"Unavailable queries: "+
+            data.unavailable_queries.join(", ")
+        :"No monitoring query errors reported."
+    );
+
+    $("pods").replaceChildren();
+
+    for (const pod of data.pods) {
+        const tr=document.createElement("tr");
+        const td=document.createElement("td");
+        const button=document.createElement("button");
+
+        button.textContent=pod.name;
+        button.onclick=()=>inspect({...pod,kind:"Pod"});
+
+        td.appendChild(button);
+        tr.appendChild(td);
+
+        for (const value of [
+            pod.node||"Unscheduled",
+            pod.phase,
+            watts(pod.estimated_cpu_package_power_watts)
+        ]) {
+            const cell=document.createElement("td");
+            cell.textContent=value;
+            tr.appendChild(cell);
+        }
+
+        $("pods").appendChild(tr);
+    }
+
+    draw();
+}
+
+async function refresh() {
+    if (busy) return;
+
+    busy=true;
+    $("refresh").disabled=true;
+
+    try {
+        const response=await fetch(
+            "./operations/snapshot",{cache:"no-store"}
+        );
+
+        if (!response.ok) {
+            throw new Error("HTTP "+response.status);
+        }
+
+        render(await response.json());
+
+    } catch(error) {
+        snapshot=null;
+        $("pods").replaceChildren();
+        $("inspector").textContent="Telemetry unavailable";
+
+        for (const id of [
+            "nodes","ready","running","power-count"
+        ]) put(id,"—");
+
+        put("status","Monitoring unavailable");
+        put("updated","");
+        put("warnings",error.message);
+        draw();
+
+    } finally {
+        busy=false;
+        $("refresh").disabled=false;
+    }
+}
+
+$("refresh").onclick=refresh;
+
+$("pause").onclick=()=>{
+    paused=!paused;
+    put("pause",paused
+        ?"Resume auto-refresh"
+        :"Pause auto-refresh");
+
+    if (!paused) refresh();
+};
+
+if (typeof ResizeObserver!=="undefined") {
+    new ResizeObserver(draw).observe(canvas);
+} else {
+    window.addEventListener("resize",draw);
+}
+
+setInterval(()=>{if(!paused)refresh();},15000);
+
+refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CarbonFlow-Edge | Workload Management</title>
+<style>
+:root {
+ color-scheme:dark;
+ --bg:#080f1e;
+ --panel:#132137;
+ --line:#293d56;
+ --text:#e5edf8;
+ --muted:#94a3b8;
+ --green:#34d399;
+ --blue:#60a5fa;
+ --amber:#fbbf24;
+ --red:#fb7185;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ color:var(--text);
+ background:radial-gradient(ellipse at top right,#16314d,var(--bg) 55%);
+ font:14px/1.6 system-ui,sans-serif;
+}
+main{max-width:1550px;margin:auto;padding:25px}
+h1,h2,h3,p{margin-top:0}
+h1{margin-bottom:5px}
+small,.muted{color:var(--muted)}
+a{color:var(--blue)}
+header{
+ display:flex;justify-content:space-between;
+ flex-wrap:wrap;align-items:center;gap:14px;
+ margin-bottom:22px
+}
+.panel{
+ padding:20px;margin-bottom:18px;
+ background:linear-gradient(140deg,#172942,var(--panel));
+ border:1px solid var(--line);border-radius:15px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+ gap:14px
+}
+.value{font-size:32px;font-weight:750;color:var(--green)}
+.controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+button,input,select{
+ font:inherit;
+ color:var(--text);
+ background:#0e1b2e;
+ border:1px solid var(--line);
+ border-radius:8px;
+ padding:9px 12px
+}
+button{cursor:pointer}
+button:hover{border-color:var(--green)}
+button:disabled{opacity:.5;cursor:default}
+button.primary{background:var(--green);color:#052e16;font-weight:bold}
+input[type=search]{flex:1;min-width:180px}
+label{display:block;margin-bottom:12px}
+label input:not([type=checkbox]),label select{
+ display:block;width:100%;margin-top:5px
+}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap}
+th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:12px}
+tr:hover{background:#ffffff05}
+tr.selected{background:#34d39918}
+.good{color:var(--green)}
+.warn{color:var(--amber)}
+.bad{color:var(--red)}
+.lifecycle{
+ perspective:900px;
+ display:flex;flex-wrap:wrap;
+ justify-content:center;gap:20px;
+ padding:22px 12px
+}
+.stage{
+ min-width:110px;padding:18px 12px;
+ border:1px solid #526881;
+ background:#182b43;
+ text-align:center;border-radius:7px;
+ box-shadow:6px -6px 0 #273c56;
+ transform:rotateY(-12deg);
+ transition:transform .2s
+}
+.stage.active{
+ color:var(--green);border-color:var(--green);
+ background:#124739;box-shadow:6px -6px 0 #176550;
+ transform:translateY(-5px) rotateY(-12deg)
+}
+.stage.active.failed{
+ color:var(--red);border-color:var(--red);
+ background:#4c2030;box-shadow:6px -6px 0 #682f43
+}
+.detail{
+ display:flex;justify-content:space-between;
+ gap:15px;padding:10px 0;border-bottom:1px solid var(--line);
+ overflow-wrap:anywhere
+}
+.detail span:first-child{color:var(--muted)}
+pre{
+ white-space:pre-wrap;overflow-wrap:anywhere;
+ padding:14px;background:#081321;
+ border:1px solid var(--line);border-radius:10px
+}
+@media(max-width:700px){
+ main{padding:14px}
+ .panel{padding:15px}
+ .stage{min-width:95px}
+}
+@media(prefers-reduced-motion:reduce){
+ *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div>
+  <small>CARBONFLOW-EDGE / WORKLOAD OPERATIONS</small>
+  <h1>Workload Command Centre</h1>
+  <span class="muted">
+   MySQL workload inventory and durable execution history
+  </span>
+ </div>
+ <nav>
+  <a href="./control-centre">Control centre</a> ·
+  <a href="./scheduler">Scheduler</a>
+ </nav>
+</header>
+
+<section class="grid">
+ <article class="panel">
+  <small>Workloads on current page</small>
+  <div class="value" id="count">—</div>
+ </article>
+ <article class="panel">
+  <small>Running on current page</small>
+  <div class="value" id="running">—</div>
+ </article>
+ <article class="panel">
+  <small>Succeeded on current page</small>
+  <div class="value" id="succeeded">—</div>
+ </article>
+ <article class="panel">
+  <small>Failed on current page</small>
+  <div class="value" id="failed">—</div>
+ </article>
+</section>
+
+<section class="panel">
+ <h2>Registered workload inventory</h2>
+ <div class="controls">
+  <input id="search" type="search"
+   placeholder="Search current page by name or ID"
+   aria-label="Search current page">
+  <select id="filter" aria-label="Filter status">
+   <option value="">All statuses</option>
+   <option>submitted</option>
+   <option>queued</option>
+   <option>running</option>
+   <option>succeeded</option>
+   <option>failed</option>
+   <option>cancelled</option>
+  </select>
+  <button id="refresh">Refresh</button>
+ </div>
+ <p id="status" role="status">Loading...</p>
+ <div class="scroll">
+  <table>
+   <thead><tr>
+    <th>Workload</th><th>Status</th><th>Criticality</th>
+    <th>CPU</th><th>Memory</th><th>Delay allowed</th>
+   </tr></thead>
+   <tbody id="workloads"></tbody>
+  </table>
+ </div>
+ <div class="controls">
+  <button id="previous" disabled>Previous</button>
+  <span id="page">Page 1</span>
+  <button id="next" disabled>Next</button>
+ </div>
+ <small>
+  Search and filtering apply to the currently loaded page.
+ </small>
+</section>
+
+<section class="panel" id="details">
+ <h2 id="selected-title">Workload inspector</h2>
+ <p class="muted" id="selected-status">Select a workload.</p>
+
+ <div id="lifecycle" class="lifecycle" aria-label="Recorded workload state"></div>
+
+ <div id="constraints"></div>
+
+ <h3>Saved execution history</h3>
+ <p class="muted">
+  The latest 100 attempts, as recorded in MySQL.
+  This is not an independent live Kubernetes observation.
+ </p>
+
+ <p id="runs-status" role="status"></p>
+ <div class="scroll">
+  <table>
+   <thead><tr>
+    <th>Attempt</th><th>Profile</th><th>Status</th>
+    <th>Job name</th><th>Started</th><th>Finished</th>
+   </tr></thead>
+   <tbody id="runs"></tbody>
+  </table>
+ </div>
+
+ <h3>Selected execution record</h3>
+ <pre id="run-detail">Select an execution attempt.</pre>
+</section>
+
+<section class="panel">
+ <h2>Validate a new workload draft</h2>
+ <p class="warn">
+  Validation only. This form does not register a workload,
+  write to MySQL or submit a Kubernetes Job.
+ </p>
+
+ <form id="draft">
+  <div class="grid">
+   <label>Workload name
+    <input name="name" maxlength="120" required>
+   </label>
+   <label>Criticality
+    <select name="criticality">
+     <option>flexible</option>
+     <option>standard</option>
+     <option>critical</option>
+    </select>
+   </label>
+   <label>CPU request (millicores)
+    <input name="cpu_millicores" type="number"
+     min="1" step="1" value="250" required>
+   </label>
+   <label>Memory request (MiB)
+    <input name="memory_mib" type="number"
+     min="1" step="1" value="256" required>
+   </label>
+   <label>Deadline (local time, optional)
+    <input name="deadline_at" type="datetime-local">
+   </label>
+  </div>
+  <label>
+   <input name="allow_delay" type="checkbox">
+   Allow delayed execution
+  </label>
+  <button class="primary" id="validate" type="submit">
+   Validate workload draft
+  </button>
+ </form>
+ <pre id="draft-result">No draft validated.</pre>
+ <small>
+  Schema validation does not establish cluster capacity,
+  deadline feasibility or execution authorization.
+ </small>
+</section>
+
+</main>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const put=(id,value)=>$(id).textContent=String(value);
+
+const PAGE_SIZE=20;
+let offset=0;
+let records=[];
+let selected=null;
+let listRequest=0;
+let detailRequest=0;
+let listBusy=false;
+
+async function request(path,options={}){
+ const response=await fetch(path,{
+  cache:"no-store",
+  ...options
+ });
+ const payload=await response.json();
+
+ if(!response.ok){
+  throw new Error(
+   "HTTP "+response.status+": "+
+   JSON.stringify(payload.detail??"Request failed")
+  );
+ }
+ return payload;
+}
+
+function cell(tr,value){
+ const td=document.createElement("td");
+ td.textContent=value??"—";
+ tr.appendChild(td);
+ return td;
+}
+
+function formatDate(value){
+ if(!value)return "—";
+ const date=new Date(value);
+ return Number.isFinite(date.getTime())
+  ?date.toLocaleString()
+  :String(value);
+}
+
+function detail(label,value){
+ const row=document.createElement("div");
+ row.className="detail";
+ const a=document.createElement("span");
+ const b=document.createElement("strong");
+ a.textContent=label;
+ b.textContent=value??"—";
+ row.append(a,b);
+ $("constraints").appendChild(row);
+}
+
+function statusClass(value){
+ if(value==="succeeded")return "good";
+ if(value==="failed")return "bad";
+ if(["running","queued"].includes(value))return "warn";
+ return "";
+}
+
+function clearDetails(){
+ detailRequest++;
+ selected=null;
+ put("selected-title","Workload inspector");
+ put("selected-status","Select a workload.");
+ put("runs-status","");
+ put("run-detail","Select an execution attempt.");
+ for(const id of ["constraints","lifecycle","runs"])
+  $(id).replaceChildren();
+}
+
+function renderLifecycle(status){
+ const target=$("lifecycle");
+ target.replaceChildren();
+
+ for(const name of ["submitted","queued","running","succeeded"]){
+  const stage=document.createElement("div");
+  stage.className="stage"+(name===status?" active":"");
+  stage.textContent=name;
+  target.appendChild(stage);
+ }
+
+ if(!["submitted","queued","running","succeeded"].includes(status)){
+  const stage=document.createElement("div");
+  stage.className="stage active failed";
+  stage.textContent=status??"Unknown";
+  target.appendChild(stage);
+ }
+}
+
+function renderInventory(){
+ const query=$("search").value.trim().toLowerCase();
+ const filter=$("filter").value;
+ $("workloads").replaceChildren();
+
+ const visible=records.filter(w=>
+  (!filter||w.status===filter)&&
+  (!query||(String(w.name)+" "+String(w.id))
+   .toLowerCase().includes(query))
+ );
+
+ for(const w of visible){
+  const tr=document.createElement("tr");
+  if(w.id===selected)tr.className="selected";
+
+  const td=document.createElement("td");
+  const button=document.createElement("button");
+  button.textContent=w.name;
+  button.onclick=()=>inspect(w);
+  td.appendChild(button);
+  tr.appendChild(td);
+
+  cell(tr,w.status).className=statusClass(w.status);
+  cell(tr,w.criticality);
+  cell(tr,w.cpu_millicores+"m");
+  cell(tr,w.memory_mib+" MiB");
+  cell(tr,w.allow_delay?"Yes":"No");
+
+  $("workloads").appendChild(tr);
+ }
+
+ put("status","Showing "+visible.length+
+  " of "+records.length+" workloads on this page.");
+}
+
+async function loadPage(nextOffset){
+ if(listBusy)return;
+ listBusy=true;
+ const token=++listRequest;
+
+ $("refresh").disabled=true;
+ $("previous").disabled=true;
+ $("next").disabled=true;
+ put("status","Loading workload inventory...");
+ clearDetails();
+
+ try{
+  const result=await request(
+   "/api/v1/workloads?limit="+(PAGE_SIZE+1)+
+   "&offset="+nextOffset
+  );
+
+  if(token!==listRequest)return;
+
+  if(!Array.isArray(result))
+   throw new Error("Invalid workload list");
+
+  offset=nextOffset;
+  records=result.slice(0,PAGE_SIZE);
+
+  put("count",records.length);
+  for(const state of ["running","succeeded","failed"]){
+   put(state,records.filter(w=>w.status===state).length);
+  }
+
+  put("page","Page "+(offset/PAGE_SIZE+1));
+
+  $("previous").disabled=offset===0;
+  $("next").disabled=result.length<=PAGE_SIZE;
+
+  renderInventory();
+
+ }catch(error){
+  records=[];
+  $("workloads").replaceChildren();
+
+  for(const id of ["count","running","succeeded","failed"])
+   put(id,"—");
+
+  put("status","Inventory unavailable: "+error.message);
+  $("previous").disabled=offset===0;
+
+ }finally{
+  listBusy=false;
+  $("refresh").disabled=false;
+ }
+}
+
+async function inspect(w){
+ const token=++detailRequest;
+ selected=w.id;
+
+ renderInventory();
+
+ put("selected-title",w.name);
+ put("selected-status","Recorded status: "+w.status);
+
+ renderLifecycle(w.status);
+
+ $("constraints").replaceChildren();
+
+ detail("Workload ID",w.id);
+ detail("Criticality",w.criticality);
+ detail("CPU request",w.cpu_millicores+"m");
+ detail("Memory request",w.memory_mib+" MiB");
+ detail("Allow delay",w.allow_delay?"Yes":"No");
+ detail("Deadline",formatDate(w.deadline_at));
+ detail("Created",formatDate(w.created_at));
+
+ $("runs").replaceChildren();
+ put("run-detail","Select an execution attempt.");
+ put("runs-status","Loading saved execution history...");
+
+ try{
+  const result=await request(
+   "/api/v1/workloads/"+encodeURIComponent(w.id)+
+   "/runs?limit=100&offset=0"
+  );
+
+  if(token!==detailRequest)return;
+
+  if(!Array.isArray(result))
+   throw new Error("Invalid execution history");
+
+  for(const run of result){
+   const tr=document.createElement("tr");
+   const td=document.createElement("td");
+   const button=document.createElement("button");
+
+   button.textContent="Attempt "+run.attempt;
+   button.onclick=()=>{
+    put("run-detail",JSON.stringify(run,null,2));
+   };
+
+   td.appendChild(button);
+   tr.appendChild(td);
+
+   cell(tr,run.execution_profile);
+   cell(tr,run.status).className=statusClass(run.status);
+   cell(tr,run.job_name);
+   cell(tr,formatDate(run.started_at));
+   cell(tr,formatDate(run.finished_at));
+
+   $("runs").appendChild(tr);
+  }
+
+  put("runs-status",result.length
+   ?result.length+" execution records loaded."
+   :"No saved execution attempts.");
+
+ }catch(error){
+  if(token!==detailRequest)return;
+  put("runs-status","History unavailable: "+error.message);
+ }
+}
+
+$("search").oninput=()=>{if(!listBusy)renderInventory()};
+$("filter").onchange=()=>{if(!listBusy)renderInventory()};
+$("refresh").onclick=()=>loadPage(offset);
+$("previous").onclick=()=>loadPage(Math.max(0,offset-PAGE_SIZE));
+$("next").onclick=()=>loadPage(offset+PAGE_SIZE);
+
+$("draft").addEventListener("submit",async event=>{
+ event.preventDefault();
+
+ $("validate").disabled=true;
+
+ try{
+  const form=new FormData($("draft"));
+  const deadline=form.get("deadline_at");
+
+  const draft={
+   name:String(form.get("name")).trim(),
+   criticality:form.get("criticality"),
+   cpu_millicores:Number(form.get("cpu_millicores")),
+   memory_mib:Number(form.get("memory_mib")),
+   allow_delay:form.has("allow_delay"),
+   deadline_at:deadline?new Date(deadline).toISOString():null
+  };
+
+  const result=await request(
+   "/api/v1/research/workload-draft/validate",
+   {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(draft)
+   }
+  );
+
+  if(
+   result.status!=="draft_validated"||
+   result.registered!==false||
+   result.database_modified!==false||
+   result.execution_authorized!==false||
+   result.workload_submitted!==false
+  )throw new Error("Invalid draft safety response");
+
+  put("draft-result",JSON.stringify(result,null,2));
+
+ }catch(error){
+  put("draft-result","Validation failed: "+error.message);
+ }finally{
+  $("validate").disabled=false;
+ }
+});
+
+loadPage(0);
+</script>
+
+<script id="carbonflow-session-awareness">
+(() => {
+    "use strict";
+
+    const isWorkloadPage = location.pathname.endsWith(
+        "/workload-centre"
+    );
+
+    const notice = document.createElement("div");
+
+    notice.setAttribute("role", "status");
+
+    notice.style.cssText =
+        "position:fixed;bottom:12px;right:12px;" +
+        "z-index:1000;padding:9px 12px;" +
+        "background:#122234;color:#e2e8f0;" +
+        "border:1px solid #36536b;" +
+        "border-radius:8px;font:12px system-ui;" +
+        "max-width:260px;";
+
+    notice.textContent = "Verifying session...";
+
+    document.body.appendChild(notice);
+
+    let draftAllowed = false;
+
+    function updateDraftControls() {
+        if (!isWorkloadPage) return;
+
+        for (const button of
+            document.querySelectorAll(
+                "button,input[type=submit]"
+            )) {
+
+            const label = [
+                button.textContent,
+                button.value,
+                button.getAttribute("aria-label")
+            ].filter(Boolean).join(" ");
+
+            if (!/\bvalidat(e|ion|ing)\b/i.test(label)) {
+                continue;
+            }
+
+            if (!draftAllowed) {
+
+                if (!button.disabled) {
+                    button.dataset.roleDisabled = "yes";
+                    button.disabled = true;
+                }
+
+                button.title =
+                    "Administrator or Operator access required";
+
+            } else if (
+                button.dataset.roleDisabled === "yes"
+            ) {
+
+                button.disabled = false;
+                delete button.dataset.roleDisabled;
+                button.removeAttribute("title");
+            }
+        }
+    }
+
+    updateDraftControls();
+
+    fetch("/auth/me", {
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: {"Accept": "application/json"}
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Session unavailable");
+        }
+        return response.json();
+    })
+    .then(session => {
+
+        if (![
+            "administrator",
+            "operator",
+            "viewer"
+        ].includes(session.role)) {
+            throw new Error("Unknown role");
+        }
+
+        draftAllowed =
+            session.permissions?.validate_drafts === true
+            && session.role !== "viewer";
+
+        notice.textContent =
+            session.role.toUpperCase()
+            + " | Execution locked";
+
+        if (isWorkloadPage && !draftAllowed) {
+            notice.textContent += " | Read only";
+        }
+
+        const link = document.createElement("a");
+
+        link.href = "/auth/account";
+        link.target = "_top";
+        link.textContent = "My account";
+        link.style.cssText =
+            "display:block;margin-top:5px;color:#6ee7b7";
+
+        notice.appendChild(link);
+
+        updateDraftControls();
+    })
+    .catch(() => {
+        notice.textContent = "Session unavailable — sign in again";
+
+        const link = document.createElement("a");
+
+        link.href = "/auth/login";
+        link.target = "_top";
+        link.textContent = "Sign in";
+        link.style.cssText =
+            "display:block;color:#6ee7b7";
+
+        notice.appendChild(link);
+
+        updateDraftControls();
+    });
+
+    if (isWorkloadPage) {
+
+        new MutationObserver(updateDraftControls)
+            .observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+    }
+})();
+</script>
+
+</body>
+</html>

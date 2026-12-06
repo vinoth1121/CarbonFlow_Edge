@@ -1,0 +1,88 @@
+# Python environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Build outputs
+build/
+dist/
+release/
+releases/
+*.whl
+*.tar
+*.tar.gz
+*.zip
+
+# JavaScript dependencies and caches
+node_modules/
+.npm/
+.next/
+
+# Local environment configuration
+.env
+.env.*
+!.env.example
+
+# Private credentials and configuration
+admin.json
+users.json
+credentials.json
+kubeconfig
+.kube/
+.config/
+secrets/
+credentials/
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Private database and execution state
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.sql
+*.sql.gz
+
+# Historical backups
+*backup*
+*.bak
+*.old
+*.orig
+*.swp
+*~
+
+# Private logs and evidence
+*.log
+*.jsonl
+/evidence/
+/private/
+/local-data/
+
+# Local IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Exclude virtual environment links
+.venv

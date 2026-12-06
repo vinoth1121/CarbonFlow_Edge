@@ -1,0 +1,42 @@
+
+FROM python:3.14-slim
+
+LABEL org.opencontainers.image.title="CarbonFlow-Edge Controller"
+LABEL org.opencontainers.image.description="Kubernetes workload reconciliation worker"
+LABEL org.opencontainers.image.version="0.6.0"
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+ENV PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+# Install controller dependencies
+COPY requirements-controller.txt /app/
+
+RUN python -m pip install --no-cache-dir -r requirements-controller.txt
+
+# Copy CarbonFlow backend source
+COPY backend /app/backend
+
+# Create the restricted controller identity
+RUN groupadd --gid 10001 carbonflow \
+    && useradd \
+       --uid 10001 \
+       --gid 10001 \
+       --create-home \
+       --shell /usr/sbin/nologin \
+       carbonflow
+
+# Normalize source permissions inside the image.
+# Root owns the application source.
+# The controller group can read and traverse it.
+# The controller cannot modify application source.
+RUN chown -R 0:10001 /app/backend \
+    && chmod -R u=rwX,g=rX,o= /app/backend
+
+# Run exclusively as a non-root user
+USER 10001:10001
+
+# Start continuous workload reconciliation
+CMD ["python", "-m", "backend.app.services.workload_reconciler", "--interval", "3", "--duration", "0"]

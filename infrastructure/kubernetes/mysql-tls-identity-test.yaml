@@ -1,0 +1,71 @@
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: carbonflow-mysql-tls-test
+  namespace: carbonflow-jobs
+  labels:
+    app: carbonflow-controller
+
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    fsGroup: 10001
+    seccompProfile:
+      type: RuntimeDefault
+
+  containers:
+    - name: mysql-client
+      image: mysql:8.4
+      imagePullPolicy: IfNotPresent
+
+      command:
+        - /bin/sh
+        - -c
+
+      args:
+        - |
+          mysql \
+            --defaults-extra-file=/run/secrets/carbonflow/client.cnf \
+            --batch \
+            --skip-column-names \
+            -e "SELECT CURRENT_USER(), COUNT(*) FROM carbonflow.workloads; SHOW SESSION STATUS LIKE 'Ssl_cipher';"
+
+      resources:
+        requests:
+          cpu: 100m
+          memory: 64Mi
+        limits:
+          cpu: 250m
+          memory: 128Mi
+
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+            - ALL
+
+      volumeMounts:
+        - name: mysql-credentials
+          mountPath: /run/secrets/carbonflow
+          readOnly: true
+        - name: mysql-ca
+          mountPath: /run/mysql-ca
+          readOnly: true
+
+  volumes:
+    - name: mysql-credentials
+      secret:
+        secretName: carbonflow-mysql-test-credentials
+        defaultMode: 0440
+
+    - name: mysql-ca
+      configMap:
+        name: carbonflow-mysql-test-ca
+        defaultMode: 0444

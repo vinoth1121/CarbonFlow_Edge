@@ -1,0 +1,14 @@
+
+[Unit]
+Description=CarbonFlow-Edge Private MySQL Proxy Socket
+BindsTo=carbonflow-mysql-guard.service
+After=carbonflow-mysql-guard.service
+
+[Socket]
+ListenStream=10.42.0.1:13306
+Accept=no
+FreeBind=yes
+NoDelay=true
+
+[Install]
+WantedBy=sockets.target

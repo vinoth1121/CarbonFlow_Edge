@@ -1,0 +1,42 @@
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: carbonflow-controller-isolation
+  namespace: carbonflow-jobs
+
+spec:
+  podSelector:
+    matchLabels:
+      app: carbonflow-controller
+
+  policyTypes:
+    - Ingress
+    - Egress
+
+  ingress: []
+
+  egress:
+    # Kubernetes API Service
+    - to:
+        - ipBlock:
+            cidr: 10.43.0.1/32
+      ports:
+        - protocol: TCP
+          port: 443
+
+    # Actual K3s API endpoint
+    - to:
+        - ipBlock:
+            cidr: 192.168.29.18/32
+      ports:
+        - protocol: TCP
+          port: 6443
+
+    # Private CarbonFlow MySQL proxy
+    - to:
+        - ipBlock:
+            cidr: 10.42.0.1/32
+      ports:
+        - protocol: TCP
+          port: 13306

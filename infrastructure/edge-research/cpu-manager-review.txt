@@ -1,0 +1,12 @@
+Kubelet CPU Manager static policy — proposed configuration only, NOT an apply script
+
+cpuManagerPolicy: static
+# reservedSystemCPUs: <review actual topology and existing node reservation>
+# cpuManagerPolicyOptions: {full-pcpus-only: "true"} # only if supported by installed version
+
+Do not paste blindly into K3s. Verify kubelet version, CPU manager feature support,
+reserved CPU groups, cgroup configuration, current state and maintenance plan. A
+policy change can require node drain, stopping kubelet/K3s, state-file migration,
+restart and workload recreation. No automatic command is supplied to delete the
+existing state or drain the node. Compare actual Pod cpuset and QoS on a dedicated
+research node. Guaranteed QoS is a prerequisite, not a proof of exclusive cores.

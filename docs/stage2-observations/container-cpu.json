@@ -1,0 +1,158 @@
+{
+  "provenance": "measured_local_benchmark",
+  "scope": "synthetic equal-work CPU kernel latency; not Kubernetes workload SLA",
+  "pinning_available": true,
+  "same_work_digest": true,
+  "trials": [
+    {
+      "trial": 0,
+      "condition": "shared",
+      "duration_seconds": 0.016164836000370997,
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "background_load_requested_cpu": null,
+      "work_digest": "2a608098526171648109bce59c2cd97641e4d652643b891034defda8d0889130",
+      "iterations_per_sample": 20000,
+      "latency": {
+        "samples": 8,
+        "mean_ms": 2.011489625,
+        "max_ms": 2.450173,
+        "p95_ms": 2.450173,
+        "p99_ms": 2.450173,
+        "jitter_stddev_ms": 0.268019479097573,
+        "deadline_misses": 0,
+        "all_samples_below_target": true,
+        "target_ms": 20.0
+      },
+      "samples_ms": [
+        1.84632,
+        1.781522,
+        2.277431,
+        1.815974,
+        2.327998,
+        1.784397,
+        2.450173,
+        1.808102
+      ],
+      "rapl_domains": [],
+      "idle_residency": []
+    },
+    {
+      "trial": 0,
+      "condition": "shared_with_background",
+      "duration_seconds": 0.0228845819997332,
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "background_load_requested_cpu": 0,
+      "work_digest": "2a608098526171648109bce59c2cd97641e4d652643b891034defda8d0889130",
+      "iterations_per_sample": 20000,
+      "latency": {
+        "samples": 8,
+        "mean_ms": 2.8530275,
+        "max_ms": 4.324004,
+        "p95_ms": 4.324004,
+        "p99_ms": 4.324004,
+        "jitter_stddev_ms": 0.6519862426249884,
+        "deadline_misses": 0,
+        "all_samples_below_target": true,
+        "target_ms": 20.0
+      },
+      "samples_ms": [
+        1.982726,
+        3.007405,
+        2.187776,
+        4.324004,
+        2.893773,
+        2.871329,
+        2.774933,
+        2.782274
+      ],
+      "rapl_domains": [],
+      "idle_residency": []
+    },
+    {
+      "trial": 0,
+      "condition": "pinned",
+      "duration_seconds": 0.015760986999794113,
+      "affinity": [
+        0
+      ],
+      "background_load_requested_cpu": null,
+      "work_digest": "2a608098526171648109bce59c2cd97641e4d652643b891034defda8d0889130",
+      "iterations_per_sample": 20000,
+      "latency": {
+        "samples": 8,
+        "mean_ms": 1.9649993749999999,
+        "max_ms": 2.448931,
+        "p95_ms": 2.448931,
+        "p99_ms": 2.448931,
+        "jitter_stddev_ms": 0.2070616617954284,
+        "deadline_misses": 0,
+        "all_samples_below_target": true,
+        "target_ms": 20.0
+      },
+      "samples_ms": [
+        2.448931,
+        1.871217,
+        1.811257,
+        1.942435,
+        1.785097,
+        2.061105,
+        1.78638,
+        2.013573
+      ],
+      "rapl_domains": [],
+      "idle_residency": []
+    },
+    {
+      "trial": 0,
+      "condition": "pinned_with_background_on_other_core",
+      "duration_seconds": 0.03193833300019833,
+      "affinity": [
+        0
+      ],
+      "background_load_requested_cpu": 1,
+      "work_digest": "2a608098526171648109bce59c2cd97641e4d652643b891034defda8d0889130",
+      "iterations_per_sample": 20000,
+      "latency": {
+        "samples": 8,
+        "mean_ms": 3.98603325,
+        "max_ms": 9.950196,
+        "p95_ms": 9.950196,
+        "p99_ms": 9.950196,
+        "jitter_stddev_ms": 2.8092297804263784,
+        "deadline_misses": 0,
+        "all_samples_below_target": true,
+        "target_ms": 20.0
+      },
+      "samples_ms": [
+        1.913611,
+        2.120264,
+        9.950196,
+        2.125672,
+        5.900326,
+        1.861203,
+        6.026607,
+        1.990387
+      ],
+      "rapl_domains": [],
+      "idle_residency": []
+    }
+  ],
+  "gpu_comparison": null,
+  "notes": [
+    "No exclusive cores: affinity does not prevent unrelated processes.",
+    "RAPL and C-state intervals may be unavailable or too short.",
+    "No real AI inference or GPU comparison is claimed."
+  ]
+}

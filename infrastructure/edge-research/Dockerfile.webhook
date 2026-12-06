@@ -1,0 +1,12 @@
+# Build locally after reviewing pinned package versions. No credentials copied.
+FROM python:3.14-slim
+WORKDIR /app
+COPY requirements.txt requirements-controller.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+COPY backend/app/edge_webhook.py backend/app/edge_webhook.py
+COPY backend/app/services/edge_admission.py backend/app/services/edge_admission.py
+RUN touch backend/__init__.py backend/app/__init__.py backend/app/services/__init__.py
+RUN chmod 0755 /app /app/backend /app/backend/app /app/backend/app/services && chmod 0644 /app/backend/__init__.py /app/backend/app/__init__.py /app/backend/app/services/__init__.py /app/backend/app/edge_webhook.py /app/backend/app/services/edge_admission.py
+USER 10001:10001
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+CMD ["python","-m","uvicorn","backend.app.edge_webhook:app","--host","0.0.0.0","--port","8443","--ssl-keyfile","/tls/tls.key","--ssl-certfile","/tls/tls.crt","--no-proxy-headers","--limit-concurrency","16"]

@@ -1,0 +1,34 @@
+# Template for server-side dry run only. Replace image with your inspected immutable image.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cf-edge-critical-dryrun
+  namespace: carbonflow-edge-research
+  labels:
+    carbonflow.io/edge-preview: "true"
+    carbonflow.io/criticality: critical
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65534
+    runAsGroup: 65534
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: test
+      image: REPLACE_WITH_VERIFIED_IMAGE_DIGEST
+      command: ["/bin/sh", "-c", "sleep 1"]
+      resources:
+        requests:
+          cpu: "1"
+          memory: 128Mi
+        limits:
+          cpu: "1"
+          memory: 128Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: [ALL]

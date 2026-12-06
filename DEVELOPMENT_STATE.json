@@ -1,0 +1,92 @@
+{
+  "release": "CarbonFlow-Edge-Validation-Release",
+  "mode": "offline_verified_and_scoped_local_validation",
+  "parent_zip_sha256": "363cd993d63025dfde727aa60f4076a67b9a5a473b95a1e8f7afe4ba6c8a08dd",
+  "parent_tests": {
+    "passed": 1348,
+    "failed": 2,
+    "reason": "Missing external laptop telemetry preview fixture; replaced with validated preserved C01 fixture for portable tests"
+  },
+  "evidence_files_unchanged": 570,
+  "offline_http_demo": "passed",
+  "cnsi_checkpoint": "R0.7",
+  "cnsi_checkpoint_sha256": "5ad58626d289320e4a4a5cd1871372a3bf122321246842fc7388a3aa55668e13",
+  "cnsi_internal_file_hashes_verified": 182,
+  "live_execution_authorized": false,
+  "modified_original_files": [
+    "README.md",
+    "backend/app/__init__.py",
+    "backend/app/api/routes/control_centre.html",
+    "backend/app/local_rbac.py",
+    "backend/app/local_security.py",
+    "backend/app/main.py",
+    "tests/test_campaign_end_to_end.py"
+  ],
+  "new_files": [
+    "backend/app/api/routes/edge_intelligence.html",
+    "backend/app/api/routes/edge_intelligence.py",
+    "backend/app/edge_demo.py",
+    "backend/app/edge_webhook.py",
+    "backend/app/services/cnsi_advisory.py",
+    "backend/app/services/edge_admission.py",
+    "backend/app/services/edge_eviction.py",
+    "backend/app/services/edge_power.py",
+    "backend/app/services/green_cores.py",
+    "docs/COMPLETION_REPORT.md",
+    "docs/OFFLINE_TEST_RESULTS.txt",
+    "docs/PARENT_TEST_RESULTS.txt",
+    "docs/QUICK_START.md",
+    "infrastructure/edge-research/README.md",
+    "infrastructure/edge-research/admission-review.example.json",
+    "research/CNSI-R0.7-Research.zip",
+    "scripts/start-edge-demo.sh",
+    "scripts/test-offline.sh",
+    "scripts/use-existing-venv.sh",
+    "tests/test_edge_completion.py",
+    "tools/edge_admission_preview.py",
+    "tools/edge_hardware_probe.py",
+    "tools/electricity_maps_v5.py",
+    "DEVELOPMENT_STATE.json",
+    "SHA256SUMS"
+  ],
+  "remaining": [
+    "Real Electricity Maps API token, forecast entitlement and provider outage verification",
+    "Laptop battery and sensor validation; calibrated physical solar and wall instrumentation, actual GPU/DRAM attribution",
+    "Trustworthy per-node stable/renewable core inventory and Green Cores approved live integration",
+    "Webhook image build and scoped deployment, ingress and real admission",
+    "Kubernetes static CPU Manager and true critical workload SLA",
+    "Live scoped restartable Job suspension, termination/recovery and reconciliation; generic Pod eviction not implemented",
+    "Actual C6, CPU/GPU and multi-node experiments",
+    "Grafana/node-exporter integration, MySQL backup/recovery, K3s restart, live security qualification",
+    "CNSI R0.8 and beyond separate research"
+  ],
+  "next_local_action": "Extract new release alongside original, link existing venv, run scripts/validate-edge-local.sh and inspect actual reports. Authenticate V5 only with local token. Keep existing web gate preview-only.",
+  "previous_release_tests": {
+    "passed": 1402,
+    "failed": 0,
+    "new_tests": 52,
+    "seconds": 15.48,
+    "runtime": "Python 3.13.5 compatibility environment, not original pinned 3.14.4"
+  },
+  "release_tests": {
+    "passed": 1439,
+    "failed": 0,
+    "new_stage2_tests": 37,
+    "runtime": "Python 3.13.5 compatibility environment",
+    "seconds": 17.27
+  },
+  "restored_original_nested_manifests": 29,
+  "parent_updated_archive_sha256": "3c3a8911bb74853b799c475fc07836d58d4dac2b1cbe49c4206ecef90b56a934",
+  "stage2_validation": {
+    "tls_loopback_http": "passed",
+    "provider_mocked_outage": "passed",
+    "provider_authenticated": "not_run_no_token",
+    "simulated_cases": 200,
+    "cpu_equal_work_build_host": "passed",
+    "gpu": "unavailable",
+    "cstates": "unavailable",
+    "research_history_backup": "passed",
+    "cluster": "unavailable",
+    "original_pinned_runtime": "not_verified"
+  }
+}

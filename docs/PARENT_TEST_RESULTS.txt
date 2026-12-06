@@ -1,0 +1,354 @@
+........................................................................ [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 16%]
+........................................FF.............................. [ 21%]
+........................................................................ [ 26%]
+........................................................................ [ 32%]
+........................................................................ [ 37%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+........................................................................ [ 64%]
+........................................................................ [ 69%]
+........................................................................ [ 74%]
+........................................................................ [ 80%]
+........................................................................ [ 85%]
+........................................................................ [ 90%]
+........................................................................ [ 96%]
+......................................................                   [100%]
+=================================== FAILURES ===================================
+____________________ test_campaign_execution_replay[False] _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7bcdb2d010>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_campaign_execution_replay0')
+invalid_gap = False
+
+    @pytest.mark.parametrize("invalid_gap", [False, True])
+    def test_campaign_execution_replay(
+        monkeypatch, tmp_path, invalid_gap
+    ):
+    
+        # All writes stay inside pytest's temporary directory.
+        directory = tmp_path / "runs" / "C01"
+    
+        cc.verify_manifest(F02)
+    
+        execution = read("execution-evidence.json")
+        computation = read("computation.json")
+        measurement = read("energy-measurement.json")
+        raw = read("prometheus-raw-energy.json")
+        original = read("raw-energy-recalculation.json")
+    
+        before = runner.baseline()["database"]
+    
+        runtime = runner.baseline()["runtime_identity"]
+    
+        sample = {
+            "timestamp": runner.now(),
+            "external_power_online": True,
+            "power_profile": "balanced",
+            "cpu_package_temperature_c": 50,
+            "system_load": ["1", "1", "1"],
+        }
+    
+        monitoring = {
+            "health": "up",
+            "interval": "2s",
+            "timeout": "2s",
+            "availability": 1.0,
+            "telemetry_age_seconds": 1.0,
+        }
+    
+        calls = []
+    
+        for attribute in (
+            "PROFILE",
+            "EXPECTED_PROFILE",
+            "EXPECTED_RESOURCES",
+        ):
+            monkeypatch.setattr(
+                runner,
+                attribute,
+                getattr(runner, attribute),
+            )
+    
+        runner.configure_profile(1)
+    
+        monkeypatch.setattr(runner, "EXECUTE", True)
+    
+        monkeypatch.setattr(
+            runner,
+            "output_directory",
+            lambda number: directory,
+        )
+    
+        monkeypatch.setattr(
+            runner,
+            "preflight",
+            lambda number: {
+                "database": before,
+                "reference": execution,
+                "environment": sample,
+                "runtime_identity": runtime,
+                "plan_sha256": cc.PLAN_HASH,
+                "baseline_sha256": cc.BASELINE_HASH,
+            },
+        )
+    
+        monkeypatch.setattr(
+            runner,
+            "observe_idle",
+            lambda *args: [sample],
+        )
+    
+        monkeypatch.setattr(
+            runner,
+            "environment",
+            lambda: sample,
+        )
+    
+        monkeypatch.setattr(
+            runner,
+            "runtime_identity",
+            lambda: runtime,
+        )
+    
+        monkeypatch.setattr(
+            runner,
+            "verify_execution_gate",
+            lambda: None,
+        )
+    
+        monkeypatch.setattr(
+            runner,
+            "verify_monitoring",
+            lambda: monitoring,
+        )
+    
+        def database_state():
+    
+            return {
+                "workloads":
+                    before["workloads"] + calls.count("register"),
+                "workload_runs":
+                    before["workload_runs"] + calls.count("submit"),
+                "workload_energy_measurements":
+                    before["workload_energy_measurements"]
+                    + calls.count("collect"),
+                "scheduling_decisions":
+                    before["scheduling_decisions"],
+            }
+    
+        monkeypatch.setattr(
+            runner,
+            "database_state",
+            database_state,
+        )
+    
+        # Reuse validated feature structure for offline testing.
+        # This is not a new experimental observation.
+        preview = (
+            Path.home()
+            / "carbonflow-campaign-telemetry-r84nyjmq"
+            / "telemetry-preview.json"
+        )
+    
+>       telemetry = json.loads(preview.read_text())
+                               ^^^^^^^^^^^^^^^^^^^
+
+tests/test_campaign_end_to_end.py:158: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.13/pathlib/_local.py:548: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/cf-test-home/carbonflow-campaign-telemetry-r84nyjmq/telemetry-preview.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/cf-test-home/carbonflow-campaign-telemetry-r84nyjmq/telemetry-preview.json'
+
+/usr/lib/python3.13/pathlib/_local.py:539: FileNotFoundError
+_____________________ test_campaign_execution_replay[True] _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7bcc441390>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_campaign_execution_replay1')
+invalid_gap = True
+
+    @pytest.mark.parametrize("invalid_gap", [False, True])
+    def test_campaign_execution_replay(
+        monkeypatch, tmp_path, invalid_gap
+    ):
+    
+        # All writes stay inside pytest's temporary directory.
+        directory = tmp_path / "runs" / "C01"
+    
+        cc.verify_manifest(F02)
+    
+        execution = read("execution-evidence.json")
+        computation = read("computation.json")
+        measurement = read("energy-measurement.json")
+        raw = read("prometheus-raw-energy.json")
+        original = read("raw-energy-recalculation.json")
+    
+        before = runner.baseline()["database"]
+    
+        runtime = runner.baseline()["runtime_identity"]
+    
+        sample = {
+            "timestamp": runner.now(),
+            "external_power_online": True,
+            "power_profile": "balanced",
+            "cpu_package_temperature_c": 50,
+            "system_load": ["1", "1", "1"],
+        }
+    
+        monitoring = {
+            "health": "up",
+            "interval": "2s",
+            "timeout": "2s",
+            "availability": 1.0,
+            "telemetry_age_seconds": 1.0,
+        }
+    
+        calls = []
+    
+        for attribute in (
+            "PROFILE",
+            "EXPECTED_PROFILE",
+            "EXPECTED_RESOURCES",
+        ):
+            monkeypatch.setattr(
+                runner,
+                attribute,
+                getattr(runner, attribute),
+            )
+    
+        runner.configure_profile(1)
+    
+        monkeypatch.setattr(runner, "EXECUTE", True)
+    
+        monkeypatch.setattr(
+            runner,
+            "output_directory",
+            lambda number: directory,
+        )
+    
+        monkeypatch.setattr(
+            runner,
+            "preflight",
+            lambda number: {
+                "database": before,
+                "reference": execution,
+                "environment": sample,
+                "runtime_identity": runtime,
+                "plan_sha256": cc.PLAN_HASH,
+                "baseline_sha256": cc.BASELINE_HASH,
+            },
+        )
+    
+        monkeypatch.setattr(
+            runner,
+            "observe_idle",
+            lambda *args: [sample],
+        )
+    
+        monkeypatch.setattr(
+            runner,
+            "environment",
+            lambda: sample,
+        )
+    
+        monkeypatch.setattr(
+            runner,
+            "runtime_identity",
+            lambda: runtime,
+        )
+    
+        monkeypatch.setattr(
+            runner,
+            "verify_execution_gate",
+            lambda: None,
+        )
+    
+        monkeypatch.setattr(
+            runner,
+            "verify_monitoring",
+            lambda: monitoring,
+        )
+    
+        def database_state():
+    
+            return {
+                "workloads":
+                    before["workloads"] + calls.count("register"),
+                "workload_runs":
+                    before["workload_runs"] + calls.count("submit"),
+                "workload_energy_measurements":
+                    before["workload_energy_measurements"]
+                    + calls.count("collect"),
+                "scheduling_decisions":
+                    before["scheduling_decisions"],
+            }
+    
+        monkeypatch.setattr(
+            runner,
+            "database_state",
+            database_state,
+        )
+    
+        # Reuse validated feature structure for offline testing.
+        # This is not a new experimental observation.
+        preview = (
+            Path.home()
+            / "carbonflow-campaign-telemetry-r84nyjmq"
+            / "telemetry-preview.json"
+        )
+    
+>       telemetry = json.loads(preview.read_text())
+                               ^^^^^^^^^^^^^^^^^^^
+
+tests/test_campaign_end_to_end.py:158: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.13/pathlib/_local.py:548: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/cf-test-home/carbonflow-campaign-telemetry-r84nyjmq/telemetry-preview.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/cf-test-home/carbonflow-campaign-telemetry-r84nyjmq/telemetry-preview.json'
+
+/usr/lib/python3.13/pathlib/_local.py:539: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_campaign_end_to_end.py::test_campaign_execution_replay[False] - FileNotFoundError: [Errno 2] No such file or directory: '/tmp/cf-test-home/carbonflow-campaign-telemetry-r84nyjmq/telemetry-preview.json'
+FAILED tests/test_campaign_end_to_end.py::test_campaign_execution_replay[True] - FileNotFoundError: [Errno 2] No such file or directory: '/tmp/cf-test-home/carbonflow-campaign-telemetry-r84nyjmq/telemetry-preview.json'
+2 failed, 1348 passed in 14.59s

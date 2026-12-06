@@ -1,0 +1,63 @@
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: carbonflow-controller-api-test
+  namespace: carbonflow-jobs
+  labels:
+    app: carbonflow-controller
+
+spec:
+  serviceAccountName: carbonflow-controller
+  automountServiceAccountToken: true
+  restartPolicy: Never
+
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    seccompProfile:
+      type: RuntimeDefault
+
+  containers:
+    - name: controller-test
+      image: docker.io/library/carbonflow-controller:dev
+      imagePullPolicy: Never
+
+      command:
+        - python
+        - -c
+
+      args:
+        - |
+          from backend.app.services.kubernetes_jobs import get_kubernetes_client
+
+          api = get_kubernetes_client()
+
+          jobs = api.list_namespaced_job(
+              namespace="carbonflow-jobs",
+              limit=10,
+          )
+
+          print("Kubernetes authentication: SUCCESS")
+          print("Controller API: BatchV1Api")
+          print("Jobs returned:", len(jobs.items))
+
+      env:
+        - name: CARBONFLOW_RUNTIME_MODE
+          value: kubernetes
+
+      resources:
+        requests:
+          cpu: 100m
+          memory: 64Mi
+        limits:
+          cpu: 250m
+          memory: 128Mi
+
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+            - ALL

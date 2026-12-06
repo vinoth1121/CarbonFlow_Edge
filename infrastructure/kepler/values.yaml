@@ -1,0 +1,34 @@
+# CarbonFlow-Edge - Kepler Energy Monitoring
+# Kepler Helm chart: 0.12.0
+
+daemonset:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+config:
+  log:
+    level: info
+
+  monitor:
+    interval: 5s
+
+  cpu:
+    preferredMeters:
+      - rapl
+      - hwmon
+
+  experimental:
+    gpu:
+      enabled: false
+
+serviceMonitor:
+  enabled: true
+  interval: 15s
+  path: /metrics
+  labels:
+    release: carbonflow-monitoring

@@ -1,0 +1,5 @@
+{
+  "status": "unavailable",
+  "trials": [],
+  "reason": "No readable C-state or RAPL counters"
+}

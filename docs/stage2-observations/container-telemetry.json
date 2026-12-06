@@ -1,0 +1,51 @@
+{
+  "provenance": "local_host_observation",
+  "observed_at": "2026-12-06T00:58:58.414222+00:00",
+  "duration_seconds": 1.000400577000164,
+  "samples": [
+    {
+      "t": 0.0006088300001465541,
+      "gpu": {},
+      "battery": {
+        "source": "linux_sysfs",
+        "batteries": [],
+        "soc_percent": null,
+        "ac_online": null
+      }
+    },
+    {
+      "t": 0.5003817980000349,
+      "gpu": {},
+      "battery": {
+        "source": "linux_sysfs",
+        "batteries": [],
+        "soc_percent": null,
+        "ac_online": null
+      }
+    },
+    {
+      "t": 1.0001350759998786,
+      "gpu": {},
+      "battery": {
+        "source": "linux_sysfs",
+        "batteries": [],
+        "soc_percent": null,
+        "ac_online": null
+      }
+    }
+  ],
+  "gpu_device_energy": {},
+  "rapl_domains": [],
+  "dram_domains": [],
+  "battery_discharge_energy": {},
+  "wall_energy_joules": null,
+  "workload_gpu_energy_joules": null,
+  "idle_residency": [],
+  "temperatures": [],
+  "renewable_meter": null,
+  "notes": [
+    "GPU energy estimated from device power; not per-process energy.",
+    "RAPL domains are not additive without verified topology.",
+    "Battery discharge is not wall energy; unavailable readings remain null."
+  ]
+}

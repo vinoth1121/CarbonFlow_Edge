@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width,initial-scale=1">
+<title>CarbonFlow-Edge | Carbon Intelligence</title>
+
+<style>
+:root{
+ color-scheme:dark;
+ --bg:#080f1e;
+ --panel:#132137;
+ --line:#293d56;
+ --text:#e5edf8;
+ --muted:#94a3b8;
+ --green:#34d399;
+ --blue:#60a5fa;
+ --purple:#a78bfa;
+ --amber:#fbbf24;
+ --red:#fb7185;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ color:var(--text);
+ background:radial-gradient(
+  ellipse at top right,#143b36,var(--bg) 55%);
+ font:14px/1.6 system-ui,sans-serif
+}
+main{max-width:1500px;margin:auto;padding:25px}
+h1,h2,h3,p{margin-top:0}
+h1{margin-bottom:5px}
+a{color:var(--blue)}
+small,.muted{color:var(--muted)}
+header{
+ display:flex;justify-content:space-between;
+ flex-wrap:wrap;align-items:center;
+ gap:14px;margin-bottom:22px
+}
+.panel{
+ padding:22px;
+ margin-bottom:18px;
+ border:1px solid var(--line);
+ border-radius:16px;
+ background:linear-gradient(145deg,#182d3f,var(--panel))
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:14px
+}
+.value{
+ font-size:clamp(23px,3vw,36px);
+ font-weight:750;color:var(--green);
+ overflow-wrap:anywhere
+}
+.controls{
+ display:flex;align-items:center;
+ flex-wrap:wrap;gap:12px
+}
+button,select,input{
+ font:inherit
+}
+button,select{
+ padding:10px 14px;
+ color:var(--text);
+ background:#0e1b2e;
+ border:1px solid var(--line);
+ border-radius:8px
+}
+button{cursor:pointer}
+button:hover{border-color:var(--green)}
+button:disabled{opacity:.5;cursor:wait}
+.primary{
+ background:var(--green);
+ color:#052e16;
+ font-weight:bold
+}
+.good{color:var(--green)}
+.warning{color:var(--amber)}
+.error{color:var(--red)}
+.scene{
+ perspective:1100px;
+ background:#091625;
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:30px 24px;
+ overflow:hidden
+}
+.stage{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:20px;
+ transform-style:preserve-3d;
+ transition:transform .25s
+}
+.tier{
+ position:relative;
+ min-height:155px;
+ background:linear-gradient(135deg,#233850,#122239);
+ border:1px solid #526881;
+ box-shadow:8px -8px 0 #293e57;
+ text-align:left;
+ padding:16px;
+ transform:translateZ(8px);
+ overflow-wrap:anywhere
+}
+.tier strong{display:block;font-size:16px}
+.tier.selected{
+ border-color:var(--green);
+ background:linear-gradient(135deg,#164e40,#10362e);
+ box-shadow:8px -8px 0 #176550;
+}
+.tier.unavailable{
+ border-color:#64748b
+}
+.tier.inspected{
+ outline:2px solid var(--blue);
+ outline-offset:4px
+}
+.tier-state{
+ display:block;
+ margin-top:12px;
+ font-size:12px;
+ color:var(--muted)
+}
+#rotation{
+ width:100%;
+ accent-color:var(--green)
+}
+.detail{
+ display:flex;
+ justify-content:space-between;
+ gap:16px;
+ border-bottom:1px solid var(--line);
+ padding:11px 0;
+ overflow-wrap:anywhere
+}
+.detail span:first-child{color:var(--muted)}
+pre{
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ background:#091525;
+ border:1px solid var(--line);
+ border-radius:9px;
+ padding:15px;
+}
+.two{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:16px
+}
+@media(max-width:850px){
+ .stage{grid-template-columns:1fr 1fr}
+ .two{grid-template-columns:1fr;gap:0}
+ main{padding:14px}
+}
+@media(max-width:450px){
+ .stage{gap:14px}
+ .scene{padding:22px 15px}
+ .tier{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ *{transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+ <div>
+  <small>CARBONFLOW-EDGE / CARBON INTELLIGENCE</small>
+  <h1>Carbon Intelligence Command Centre</h1>
+  <span class="muted">
+   Regional carbon sources, fallback resolution and provenance
+  </span>
+ </div>
+ <nav>
+  <a href="./control-centre">Control centre</a> ·
+  <a href="./scheduler">Scheduling intelligence</a>
+ </nav>
+</header>
+
+<section class="panel">
+ <h2>Carbon signal configuration</h2>
+
+ <div class="controls">
+  <label>
+   Region
+   <select id="region">
+    <option value="IN-SO">Southern India · IN-SO</option>
+    <option value="IN">India · IN</option>
+   </select>
+  </label>
+
+  <label>
+   <input type="checkbox" id="proxy">
+   Allow national fallback proxy
+  </label>
+
+  <button class="primary" id="refresh">
+   Resolve carbon signal
+  </button>
+ </div>
+
+ <p id="status" role="status" aria-live="polite">
+  Retrieving provider status...
+ </p>
+
+ <small id="updated"></small>
+</section>
+
+<section class="grid">
+ <article class="panel">
+  <small>Resolved carbon intensity</small>
+  <div class="value" id="intensity">—</div>
+  <small id="unit">—</small>
+ </article>
+
+ <article class="panel">
+  <small>Selected source tier</small>
+  <div class="value" id="tier">—</div>
+  <small id="selection-kind">—</small>
+ </article>
+
+ <article class="panel">
+  <small>Live provider configured</small>
+  <div class="value" id="live">—</div>
+  <small>Configuration is not proof of connectivity</small>
+ </article>
+
+ <article class="panel">
+  <small>Forecast provider configured</small>
+  <div class="value" id="forecast">—</div>
+  <small>Configuration is not proof of availability</small>
+ </article>
+</section>
+
+<section class="panel">
+ <h2>Interactive 3D fallback hierarchy</h2>
+
+ <label>
+  Viewing angle
+  <input id="rotation" type="range"
+         min="-25" max="25" value="0">
+ </label>
+
+ <div class="scene">
+  <div class="stage" id="stage"></div>
+ </div>
+
+ <p class="muted">
+  Click any tier to inspect its reported selection status.
+ </p>
+
+ <pre id="tier-detail">Select a source tier.</pre>
+</section>
+
+<div class="two">
+
+ <section class="panel">
+  <h2>Signal provenance</h2>
+  <div id="provenance"></div>
+ </section>
+
+ <section class="panel">
+  <h2>Scheduling safeguards</h2>
+  <div id="safeguards"></div>
+  <p class="warning">
+   This interface does not authorize workload execution.
+   A national proxy is not live regional telemetry.
+  </p>
+ </section>
+
+</div>
+
+<section class="panel">
+ <h2>Provider and cache metadata</h2>
+ <div id="provider-details"></div>
+</section>
+
+<section class="panel">
+ <h2>Selected carbon signal details</h2>
+ <pre id="raw">No verified response received.</pre>
+</section>
+
+<section class="panel">
+ <h2>Scientific accounting boundaries</h2>
+
+ <p class="warning">
+  CO₂ and lifecycle CO₂e are distinct accounting scopes.
+  Do not mix them without a compatible methodology.
+ </p>
+
+ <p>
+  Static national baseline values must not be described
+  as real-time Southern India measurements.
+  Cached and forecast signals retain their source
+  timestamps and quality classification.
+ </p>
+
+ <p>
+  Missing carbon data is reported as unavailable,
+  never as zero emissions.
+ </p>
+</section>
+
+</main>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+
+const put=(id,value)=>$(id).textContent=String(value);
+
+const definitions=[
+ {tier:1,title:"Live provider",
+  description:"Fresh regional signal"},
+ {tier:2,title:"Cache",
+  description:"Previously retrieved signal"},
+ {tier:3,title:"Forecast",
+  description:"Eligible predicted signal"},
+ {tier:4,title:"Static baseline",
+  description:"Documented reference value"}
+];
+
+let selection=null;
+let inspected=null;
+let busy=false;
+
+function display(value){
+ if(value===null||value===undefined)return "Unavailable";
+ if(value===true)return "Yes";
+ if(value===false)return "No";
+ return String(value);
+}
+
+function detail(container,label,value){
+ const row=document.createElement("div");
+ row.className="detail";
+
+ const a=document.createElement("span");
+ const b=document.createElement("strong");
+
+ a.textContent=label;
+ b.textContent=display(value);
+
+ row.append(a,b);
+ $(container).appendChild(row);
+}
+
+function attemptFor(tier){
+ if(!selection||!Array.isArray(selection.attempts))
+  return null;
+
+ return selection.attempts.find(a=>a.tier===tier)||null;
+}
+
+function inspectTier(tier){
+ inspected=tier;
+
+ const definition=definitions.find(d=>d.tier===tier);
+ const attempt=attemptFor(tier);
+
+ put("tier-detail",JSON.stringify({
+  tier:definition.tier,
+  title:definition.title,
+  selected:selection?selection.tier===tier:false,
+  status:attempt?attempt.status:"Not reported",
+  reason:attempt?attempt.reason:"Unavailable"
+ },null,2));
+
+ draw();
+}
+
+function draw(){
+ $("stage").replaceChildren();
+
+ for(const definition of definitions){
+
+  const attempt=attemptFor(definition.tier);
+
+  const active=selection
+   &&selection.available===true
+   &&selection.tier===definition.tier;
+
+  const button=document.createElement("button");
+
+  button.className="tier"+
+   (active?" selected":"")+
+   (attempt&&attempt.status==="unavailable"
+    ?" unavailable":"")+
+   (inspected===definition.tier?" inspected":"");
+
+  button.setAttribute("aria-pressed",
+   String(inspected===definition.tier));
+
+  const caption=document.createElement("small");
+  caption.textContent="TIER "+definition.tier;
+
+  const title=document.createElement("strong");
+  title.textContent=definition.title;
+
+  const description=document.createElement("span");
+  description.textContent=definition.description;
+
+  const state=document.createElement("span");
+  state.className="tier-state";
+
+  state.textContent=active?"SELECTED":
+   attempt?String(attempt.status).toUpperCase():
+   "NOT REPORTED";
+
+  button.append(caption,title,description,state);
+
+  button.onclick=()=>inspectTier(definition.tier);
+
+  $("stage").appendChild(button);
+ }
+}
+
+function validate(data,region,proxy){
+
+ if(
+  !data||
+  typeof data.live_provider_configured!=="boolean"||
+  typeof data.forecast_provider_configured!=="boolean"||
+  data.scheduling_actions_enabled!==false||
+  !data.selection||
+  typeof data.selection.available!=="boolean"
+ )throw new Error("Invalid provider status contract");
+
+ const s=data.selection;
+
+ if(s.requested_region!==region)
+  throw new Error("Requested region mismatch");
+
+ if(s.available){
+
+  if(![1,2,3,4].includes(s.tier))
+   throw new Error("Invalid selected tier");
+
+  if(
+   s.carbon_intensity===null||
+   s.carbon_intensity===undefined||
+   s.carbon_intensity===""||
+   !Number.isFinite(Number(s.carbon_intensity))||
+   Number(s.carbon_intensity)<0
+  )throw new Error("Invalid carbon intensity");
+
+  if(!["gCO2/kWh","gCO2e/kWh"].includes(s.unit))
+   throw new Error("Unsupported carbon accounting unit");
+
+  if(s.tier===4){
+
+   if(s.scheduling_eligible!==false)
+    throw new Error("Static baseline scheduling protection failed");
+
+   if(s.source_region!==region&&!proxy)
+    throw new Error("Unauthorized geographical proxy");
+  }
+
+ }else if(s.carbon_intensity!==null){
+  throw new Error("Unavailable signal contains an intensity");
+ }
+}
+
+function render(data,region,proxy){
+
+ validate(data,region,proxy);
+
+ selection=data.selection;
+
+ const s=selection;
+
+ put("intensity",s.available
+  ?Number(s.carbon_intensity).toFixed(2)
+  :"Unavailable");
+
+ put("unit",display(s.unit));
+
+ put("tier",s.available?"Tier "+s.tier:"None");
+ put("selection-kind",display(s.selection_kind));
+
+ put("live",data.live_provider_configured
+  ?"Configured":"Not configured");
+
+ put("forecast",data.forecast_provider_configured
+  ?"Configured":"Not configured");
+
+ put("status",s.available
+  ?"Carbon signal resolved: "+display(s.selection_kind)
+  :"No eligible carbon signal available.");
+
+ $("status").className=s.available
+  ?"good":"warning";
+
+ $("provenance").replaceChildren();
+
+ detail("provenance","Requested region",s.requested_region);
+ detail("provenance","Source region",s.source_region);
+ detail("provenance","Source",s.source);
+ detail("provenance","Data quality",s.data_quality);
+ detail("provenance","Estimated",s.is_estimated);
+
+ detail("provenance","National proxy",
+  s.provenance?.uses_national_proxy);
+
+ detail("provenance","Geographical match",
+  s.provenance?.geographical_match);
+
+ $("safeguards").replaceChildren();
+
+ detail("safeguards","Advisory eligible",
+  s.advisory_eligible);
+
+ detail("safeguards","Signal scheduling eligible",
+  s.scheduling_eligible);
+
+ detail("safeguards","Lifecycle CO₂e compatible",
+  s.lifecycle_co2e_compatible);
+
+ detail("safeguards","Scheduling actions enabled",
+  data.scheduling_actions_enabled);
+
+ $("provider-details").replaceChildren();
+
+ detail("provider-details","Live provider configured",
+  data.live_provider_configured);
+
+ detail("provider-details","Forecast provider configured",
+  data.forecast_provider_configured);
+
+ detail("provider-details","Cache scope",data.cache_scope);
+
+ detail("provider-details","National proxy allowed",
+  data.national_proxy_allowed);
+
+ put("raw",JSON.stringify(s,null,2));
+
+ put("updated","Status checked: "+
+  new Date().toLocaleString()+
+  " (not the source measurement timestamp)");
+
+ if(s.available){
+  inspectTier(s.tier);
+ }else{
+  inspected=null;
+  put("tier-detail","No tier selected.");
+  draw();
+ }
+}
+
+function clear(){
+ selection=null;
+ inspected=null;
+
+ for(const id of [
+  "intensity","unit","tier","selection-kind",
+  "live","forecast","updated"
+ ])put(id,"—");
+
+ for(const id of [
+  "provenance","safeguards","provider-details"
+ ])$(id).replaceChildren();
+
+ put("raw","No current verified response.");
+ put("tier-detail","No current tier selected.");
+
+ draw();
+}
+
+async function refresh(){
+
+ if(busy)return;
+
+ busy=true;
+
+ $("refresh").disabled=true;
+ $("region").disabled=true;
+ $("proxy").disabled=true;
+
+ clear();
+
+ put("status","Resolving carbon signal...");
+ $("status").className="muted";
+
+ const region=$("region").value;
+ const proxy=$("proxy").checked;
+
+ const controller=new AbortController();
+
+ const timeout=setTimeout(
+  ()=>controller.abort(),30000
+ );
+
+ try{
+
+  const response=await fetch(
+   "/api/v1/carbon/intensity/"+
+   encodeURIComponent(region)+
+   "/status?allow_national_proxy="+String(proxy),
+   {
+    cache:"no-store",
+    signal:controller.signal
+   }
+  );
+
+  if(!response.ok)
+   throw new Error("HTTP "+response.status);
+
+  render(await response.json(),region,proxy);
+
+ }catch(error){
+
+  clear();
+
+  put("status",
+   "Provider status unavailable: "+error.message);
+
+  $("status").className="error";
+
+ }finally{
+
+  clearTimeout(timeout);
+
+  busy=false;
+
+  $("refresh").disabled=false;
+  $("region").disabled=false;
+  $("proxy").disabled=false;
+ }
+}
+
+$("rotation").oninput=()=>{
+ $("stage").style.transform=
+  "rotateY("+$("rotation").value+"deg)";
+};
+
+$("refresh").onclick=refresh;
+$("region").onchange=refresh;
+$("proxy").onchange=refresh;
+
+draw();
+refresh();
+</script>
+</body>
+</html>

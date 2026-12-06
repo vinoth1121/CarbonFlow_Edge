@@ -1,0 +1,99 @@
+
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: carbonflow-controller-db-test
+  namespace: carbonflow-jobs
+  labels:
+    app: carbonflow-controller
+
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    fsGroup: 10001
+    seccompProfile:
+      type: RuntimeDefault
+
+  containers:
+    - name: controller-db-test
+      image: docker.io/library/carbonflow-controller:dev
+      imagePullPolicy: Never
+
+      command:
+        - python
+        - -c
+
+      args:
+        - |
+          from sqlalchemy import text
+          from backend.app.core.database import SessionLocal
+
+          with SessionLocal() as db:
+              result = db.execute(
+                  text(
+                      "SELECT CURRENT_USER(), "
+                      "(SELECT COUNT(*) FROM workloads)"
+                  )
+              ).one()
+
+              print("Python MySQL authentication: SUCCESS")
+              print("Database user:", result[0])
+              print("Workload count:", result[1])
+              print("TLS identity verification: SUCCESS")
+
+      env:
+        - name: CARBONFLOW_RUNTIME_MODE
+          value: "kubernetes"
+
+        - name: CARBONFLOW_DB_HOST
+          value: "10.42.0.1"
+
+        - name: CARBONFLOW_DB_PORT
+          value: "13306"
+
+        - name: CARBONFLOW_DB_PASSWORD_FILE
+          value: "/run/secrets/carbonflow/mysql-password"
+
+        - name: CARBONFLOW_DB_CA_FILE
+          value: "/run/mysql-ca/ca.pem"
+
+      resources:
+        requests:
+          cpu: 100m
+          memory: 64Mi
+        limits:
+          cpu: 250m
+          memory: 128Mi
+
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+            - ALL
+
+      volumeMounts:
+        - name: database-password
+          mountPath: /run/secrets/carbonflow
+          readOnly: true
+
+        - name: database-ca
+          mountPath: /run/mysql-ca
+          readOnly: true
+
+  volumes:
+    - name: database-password
+      secret:
+        secretName: carbonflow-controller-db
+        defaultMode: 0440
+
+    - name: database-ca
+      configMap:
+        name: carbonflow-controller-mysql-ca
+        defaultMode: 0444

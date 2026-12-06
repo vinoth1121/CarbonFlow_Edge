@@ -1,0 +1,740 @@
+
+==================================== ERRORS ====================================
+_________ ERROR collecting tests/test_benchmark_builder_integration.py _________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_benchmark_builder_integration.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_benchmark_builder_integration.py:8: in <module>
+    from kubernetes.client.rest import ApiException
+E   ModuleNotFoundError: No module named 'kubernetes'
+_______ ERROR collecting tests/test_benchmark_energy_carbon_profiles.py ________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_benchmark_energy_carbon_profiles.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_benchmark_energy_carbon_profiles.py:9: in <module>
+    from backend.app.services import energy_persistence
+backend/app/services/energy_persistence.py:24: in <module>
+    from backend.app.core.database import SessionLocal
+backend/app/core/database.py:81: in <module>
+    engine = create_engine(
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/engine/create.py:617: in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/dialects/mysql/pymysql.py:116: in import_dbapi
+    return __import__("pymysql")
+           ^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pymysql'
+__________ ERROR collecting tests/test_benchmark_resource_profiles.py __________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_benchmark_resource_profiles.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_benchmark_resource_profiles.py:16: in <module>
+    from backend.app.services.kubernetes_jobs import (
+backend/app/services/kubernetes_jobs.py:19: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+_________ ERROR collecting tests/test_benchmark_submission_profiles.py _________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_benchmark_submission_profiles.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_benchmark_submission_profiles.py:12: in <module>
+    from backend.app.services import submission_intent
+backend/app/services/submission_intent.py:22: in <module>
+    from backend.app.services.kubernetes_jobs import (
+backend/app/services/kubernetes_jobs.py:19: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+__________ ERROR collecting tests/test_benchmark_variant_identity.py ___________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_benchmark_variant_identity.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_benchmark_variant_identity.py:19: in <module>
+    from backend.app.services import execution_lookup
+backend/app/services/execution_lookup.py:12: in <module>
+    from kubernetes import client
+E   ModuleNotFoundError: No module named 'kubernetes'
+______________ ERROR collecting tests/test_campaign_end_to_end.py ______________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_campaign_end_to_end.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_campaign_end_to_end.py:13: in <module>
+    from tools import campaign_runner as runner
+tools/campaign_runner.py:26: in <module>
+    from backend.app.core.database import SessionLocal
+backend/app/core/database.py:81: in <module>
+    engine = create_engine(
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/engine/create.py:617: in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/dialects/mysql/pymysql.py:116: in import_dbapi
+    return __import__("pymysql")
+           ^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pymysql'
+______________ ERROR collecting tests/test_campaign_execution.py _______________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_campaign_execution.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_campaign_execution.py:5: in <module>
+    from tools import campaign_runner as runner
+tools/campaign_runner.py:26: in <module>
+    from backend.app.core.database import SessionLocal
+backend/app/core/database.py:81: in <module>
+    engine = create_engine(
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/engine/create.py:617: in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/dialects/mysql/pymysql.py:116: in import_dbapi
+    return __import__("pymysql")
+           ^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pymysql'
+________________ ERROR collecting tests/test_campaign_runner.py ________________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_campaign_runner.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_campaign_runner.py:3: in <module>
+    from tools import campaign_runner as runner
+tools/campaign_runner.py:26: in <module>
+    from backend.app.core.database import SessionLocal
+backend/app/core/database.py:81: in <module>
+    engine = create_engine(
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/engine/create.py:617: in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/dialects/mysql/pymysql.py:116: in import_dbapi
+    return __import__("pymysql")
+           ^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pymysql'
+__________________ ERROR collecting tests/test_carbon_api.py ___________________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_carbon_api.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_carbon_api.py:29: in <module>
+    from backend.app.main import app
+backend/app/main.py:6: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+_________________ ERROR collecting tests/test_carbon_centre.py _________________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_carbon_centre.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_carbon_centre.py:3: in <module>
+    from backend.app.main import app
+backend/app/main.py:6: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+____________ ERROR collecting tests/test_carbon_intelligence_api.py ____________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_carbon_intelligence_api.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_carbon_intelligence_api.py:22: in <module>
+    from backend.app.main import app
+backend/app/main.py:6: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+________________ ERROR collecting tests/test_control_centre.py _________________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_control_centre.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_control_centre.py:5: in <module>
+    from backend.app.main import app
+backend/app/main.py:6: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+___________ ERROR collecting tests/test_controlled_benchmark_api.py ____________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_controlled_benchmark_api.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_controlled_benchmark_api.py:11: in <module>
+    from backend.app.api.routes import workloads
+backend/app/api/routes/workloads.py:20: in <module>
+    from kubernetes.client.rest import ApiException
+E   ModuleNotFoundError: No module named 'kubernetes'
+_________________ ERROR collecting tests/test_decision_api.py __________________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_decision_api.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_decision_api.py:24: in <module>
+    from backend.app.api.routes import decisions as routes
+backend/app/api/routes/decisions.py:39: in <module>
+    from backend.app.services.decision_persistence import (
+backend/app/services/decision_persistence.py:21: in <module>
+    from backend.app.core.database import SessionLocal
+backend/app/core/database.py:81: in <module>
+    engine = create_engine(
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/engine/create.py:617: in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/dialects/mysql/pymysql.py:116: in import_dbapi
+    return __import__("pymysql")
+           ^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pymysql'
+________________ ERROR collecting tests/test_decision_centre.py ________________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_decision_centre.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_decision_centre.py:5: in <module>
+    from backend.app.main import app
+backend/app/main.py:6: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+_____________ ERROR collecting tests/test_decision_persistence.py ______________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_decision_persistence.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_decision_persistence.py:42: in <module>
+    from backend.app.services import decision_persistence as service
+backend/app/services/decision_persistence.py:21: in <module>
+    from backend.app.core.database import SessionLocal
+backend/app/core/database.py:81: in <module>
+    engine = create_engine(
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/engine/create.py:617: in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/dialects/mysql/pymysql.py:116: in import_dbapi
+    return __import__("pymysql")
+           ^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pymysql'
+__________________ ERROR collecting tests/test_energy_api.py ___________________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_energy_api.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_energy_api.py:24: in <module>
+    from backend.app.main import app
+backend/app/main.py:6: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+______________ ERROR collecting tests/test_energy_persistence.py _______________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_energy_persistence.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_energy_persistence.py:28: in <module>
+    from backend.app.services import energy_persistence
+backend/app/services/energy_persistence.py:24: in <module>
+    from backend.app.core.database import SessionLocal
+backend/app/core/database.py:81: in <module>
+    engine = create_engine(
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/engine/create.py:617: in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/dialects/mysql/pymysql.py:116: in import_dbapi
+    return __import__("pymysql")
+           ^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pymysql'
+_____________ ERROR collecting tests/test_energy_qualification.py ______________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_energy_qualification.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_energy_qualification.py:17: in <module>
+    from backend.app.services import energy_qualification as service
+backend/app/services/energy_qualification.py:16: in <module>
+    from backend.app.core.database import SessionLocal
+backend/app/core/database.py:81: in <module>
+    engine = create_engine(
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/engine/create.py:617: in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/dialects/mysql/pymysql.py:116: in import_dbapi
+    return __import__("pymysql")
+           ^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pymysql'
+_______________ ERROR collecting tests/test_enforcement_guard.py _______________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_enforcement_guard.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_enforcement_guard.py:19: in <module>
+    from backend.app.services.decision_persistence import (
+backend/app/services/decision_persistence.py:21: in <module>
+    from backend.app.core.database import SessionLocal
+backend/app/core/database.py:81: in <module>
+    engine = create_engine(
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/engine/create.py:617: in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/dialects/mysql/pymysql.py:116: in import_dbapi
+    return __import__("pymysql")
+           ^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pymysql'
+______________ ERROR collecting tests/test_evidence_freshness.py _______________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_evidence_freshness.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_evidence_freshness.py:40: in <module>
+    from backend.app.services.decision_persistence import (
+backend/app/services/decision_persistence.py:21: in <module>
+    from backend.app.core.database import SessionLocal
+backend/app/core/database.py:81: in <module>
+    engine = create_engine(
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/engine/create.py:617: in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/dialects/mysql/pymysql.py:116: in import_dbapi
+    return __import__("pymysql")
+           ^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pymysql'
+______________ ERROR collecting tests/test_execution_attempts.py _______________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_execution_attempts.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_execution_attempts.py:10: in <module>
+    from backend.app.services.kubernetes_jobs import (
+backend/app/services/kubernetes_jobs.py:19: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+______________ ERROR collecting tests/test_execution_identity.py _______________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_execution_identity.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_execution_identity.py:217: in <module>
+    from kubernetes.client.exceptions import ApiException
+E   ModuleNotFoundError: No module named 'kubernetes'
+_____________ ERROR collecting tests/test_feasibility_sequence.py ______________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_feasibility_sequence.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_feasibility_sequence.py:8: in <module>
+    from tools import feasibility_runner as runner
+tools/feasibility_runner.py:35: in <module>
+    from backend.app.core.database import SessionLocal
+backend/app/core/database.py:81: in <module>
+    engine = create_engine(
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/engine/create.py:617: in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/dialects/mysql/pymysql.py:116: in import_dbapi
+    return __import__("pymysql")
+           ^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pymysql'
+_________________ ERROR collecting tests/test_job_recovery.py __________________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_job_recovery.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_job_recovery.py:13: in <module>
+    from kubernetes.client.rest import ApiException
+E   ModuleNotFoundError: No module named 'kubernetes'
+________________ ERROR collecting tests/test_kubernetes_jobs.py ________________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_kubernetes_jobs.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_kubernetes_jobs.py:13: in <module>
+    from kubernetes.client.rest import ApiException
+E   ModuleNotFoundError: No module named 'kubernetes'
+______________ ERROR collecting tests/test_profile_integration.py ______________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_profile_integration.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_profile_integration.py:17: in <module>
+    from backend.app.services import kubernetes_jobs
+backend/app/services/kubernetes_jobs.py:19: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+______________ ERROR collecting tests/test_profile_persistence.py ______________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_profile_persistence.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_profile_persistence.py:15: in <module>
+    from backend.app.services.submission_intent import (
+backend/app/services/submission_intent.py:22: in <module>
+    from backend.app.services.kubernetes_jobs import (
+backend/app/services/kubernetes_jobs.py:19: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+______________ ERROR collecting tests/test_recovery_controller.py ______________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_recovery_controller.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_recovery_controller.py:12: in <module>
+    from backend.app.services.workload_reconciler import (
+backend/app/services/workload_reconciler.py:20: in <module>
+    from backend.app.core.database import SessionLocal
+backend/app/core/database.py:81: in <module>
+    engine = create_engine(
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/engine/create.py:617: in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/dialects/mysql/pymysql.py:116: in import_dbapi
+    return __import__("pymysql")
+           ^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pymysql'
+______________ ERROR collecting tests/test_research_dashboard.py _______________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_research_dashboard.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_research_dashboard.py:5: in <module>
+    from backend.app.main import app
+backend/app/main.py:6: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+_______________ ERROR collecting tests/test_research_decision.py _______________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_research_decision.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_research_decision.py:5: in <module>
+    from backend.app.main import app
+backend/app/main.py:6: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+______________ ERROR collecting tests/test_research_energy_api.py ______________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_research_energy_api.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_research_energy_api.py:9: in <module>
+    from backend.app.main import app
+backend/app/main.py:6: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+______________ ERROR collecting tests/test_research_operations.py ______________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_research_operations.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_research_operations.py:3: in <module>
+    from backend.app.main import app
+backend/app/main.py:6: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+_______________ ERROR collecting tests/test_research_results.py ________________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_research_results.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_research_results.py:7: in <module>
+    from backend.app.main import app
+backend/app/main.py:6: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+______________ ERROR collecting tests/test_research_scheduler.py _______________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_research_scheduler.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_research_scheduler.py:13: in <module>
+    from backend.app.main import app
+backend/app/main.py:6: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+___________________ ERROR collecting tests/test_retry_api.py ___________________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_retry_api.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_retry_api.py:14: in <module>
+    from kubernetes.client.rest import ApiException
+E   ModuleNotFoundError: No module named 'kubernetes'
+_________________ ERROR collecting tests/test_retry_intent.py __________________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_retry_intent.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_retry_intent.py:20: in <module>
+    from backend.app.services.kubernetes_jobs import (
+backend/app/services/kubernetes_jobs.py:19: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+_______________ ERROR collecting tests/test_smoke_submission.py ________________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_smoke_submission.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_smoke_submission.py:13: in <module>
+    from kubernetes.client.rest import ApiException
+E   ModuleNotFoundError: No module named 'kubernetes'
+_______________ ERROR collecting tests/test_submission_intent.py _______________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_submission_intent.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_submission_intent.py:13: in <module>
+    from backend.app.services.submission_intent import (
+backend/app/services/submission_intent.py:22: in <module>
+    from backend.app.services.kubernetes_jobs import (
+backend/app/services/kubernetes_jobs.py:19: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+____________ ERROR collecting tests/test_submission_persistence.py _____________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_submission_persistence.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_submission_persistence.py:18: in <module>
+    from backend.app.services.submission_intent import (
+backend/app/services/submission_intent.py:22: in <module>
+    from backend.app.services.kubernetes_jobs import (
+backend/app/services/kubernetes_jobs.py:19: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+______________ ERROR collecting tests/test_submission_recovery.py ______________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_submission_recovery.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_submission_recovery.py:24: in <module>
+    from kubernetes.client.rest import ApiException
+E   ModuleNotFoundError: No module named 'kubernetes'
+________________ ERROR collecting tests/test_workload_carbon.py ________________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_workload_carbon.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_workload_carbon.py:29: in <module>
+    from backend.app.services import workload_carbon
+backend/app/services/workload_carbon.py:23: in <module>
+    from backend.app.core.database import SessionLocal
+backend/app/core/database.py:81: in <module>
+    engine = create_engine(
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/engine/create.py:617: in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/dialects/mysql/pymysql.py:116: in import_dbapi
+    return __import__("pymysql")
+           ^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pymysql'
+________________ ERROR collecting tests/test_workload_centre.py ________________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_workload_centre.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_workload_centre.py:3: in <module>
+    from backend.app.main import app
+backend/app/main.py:6: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+_______________ ERROR collecting tests/test_workload_profiles.py _______________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_workload_profiles.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_workload_profiles.py:14: in <module>
+    from backend.app.services.kubernetes_jobs import (
+backend/app/services/kubernetes_jobs.py:19: in <module>
+    from kubernetes import client, config
+E   ModuleNotFoundError: No module named 'kubernetes'
+_________________ ERROR collecting tests/test_workload_sync.py _________________
+ImportError while importing test module '/mnt/data/work/CarbonFlow-Edge/tests/test_workload_sync.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_workload_sync.py:13: in <module>
+    from backend.app.services.workload_sync import (
+backend/app/services/workload_sync.py:16: in <module>
+    from backend.app.core.database import SessionLocal
+backend/app/core/database.py:81: in <module>
+    engine = create_engine(
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/engine/create.py:617: in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/dialects/mysql/pymysql.py:116: in import_dbapi
+    return __import__("pymysql")
+           ^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'pymysql'
+=========================== short test summary info ============================
+ERROR tests/test_benchmark_builder_integration.py
+ERROR tests/test_benchmark_energy_carbon_profiles.py
+ERROR tests/test_benchmark_resource_profiles.py
+ERROR tests/test_benchmark_submission_profiles.py
+ERROR tests/test_benchmark_variant_identity.py
+ERROR tests/test_campaign_end_to_end.py
+ERROR tests/test_campaign_execution.py
+ERROR tests/test_campaign_runner.py
+ERROR tests/test_carbon_api.py
+ERROR tests/test_carbon_centre.py
+ERROR tests/test_carbon_intelligence_api.py
+ERROR tests/test_control_centre.py
+ERROR tests/test_controlled_benchmark_api.py
+ERROR tests/test_decision_api.py
+ERROR tests/test_decision_centre.py
+ERROR tests/test_decision_persistence.py
+ERROR tests/test_energy_api.py
+ERROR tests/test_energy_persistence.py
+ERROR tests/test_energy_qualification.py
+ERROR tests/test_enforcement_guard.py
+ERROR tests/test_evidence_freshness.py
+ERROR tests/test_execution_attempts.py
+ERROR tests/test_execution_identity.py
+ERROR tests/test_feasibility_sequence.py
+ERROR tests/test_job_recovery.py
+ERROR tests/test_kubernetes_jobs.py
+ERROR tests/test_profile_integration.py
+ERROR tests/test_profile_persistence.py
+ERROR tests/test_recovery_controller.py
+ERROR tests/test_research_dashboard.py
+ERROR tests/test_research_decision.py
+ERROR tests/test_research_energy_api.py
+ERROR tests/test_research_operations.py
+ERROR tests/test_research_results.py
+ERROR tests/test_research_scheduler.py
+ERROR tests/test_retry_api.py
+ERROR tests/test_retry_intent.py
+ERROR tests/test_smoke_submission.py
+ERROR tests/test_submission_intent.py
+ERROR tests/test_submission_persistence.py
+ERROR tests/test_submission_recovery.py
+ERROR tests/test_workload_carbon.py
+ERROR tests/test_workload_centre.py
+ERROR tests/test_workload_profiles.py
+ERROR tests/test_workload_sync.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 45 errors during collection !!!!!!!!!!!!!!!!!!!
+45 errors in 7.42s

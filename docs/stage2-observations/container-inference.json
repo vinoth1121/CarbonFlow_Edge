@@ -1,0 +1,25 @@
+{
+  "scope": "fixed independently initialized two-layer inference kernel; not trained AI or production latency",
+  "torch_version": "2.10.0+cpu",
+  "samples": 5,
+  "size": 64,
+  "gpu": null,
+  "cpu": {
+    "duration_seconds": 0.0002199219998146873,
+    "latency": {
+      "samples": 5,
+      "mean_ms": 0.037781,
+      "max_ms": 0.118459,
+      "p95_ms": 0.118459,
+      "p99_ms": 0.118459,
+      "jitter_stddev_ms": 0.04079689747517573,
+      "deadline_misses": 0,
+      "all_samples_below_target": true,
+      "target_ms": 20.0
+    },
+    "rapl_domains": [],
+    "sampled_gpu_energy": {},
+    "workload_gpu_energy_joules": null
+  },
+  "gpu_status": "cuda_unavailable"
+}

@@ -1,0 +1,72 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  namespace: carbonflow-jobs
+  labels:
+    app: carbonflow-energy-benchmark
+    component: energy-validation
+    carbonflow-benchmark-version: foreground-v2
+  generateName: carbonflow-energy-bench-
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 180
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels:
+        app: carbonflow-energy-benchmark
+        component: energy-validation
+        carbonflow-benchmark-version: foreground-v2
+    spec:
+      serviceAccountName: carbonflow-workload
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: energy-benchmark
+        image: busybox:1.36.1
+        imagePullPolicy: IfNotPresent
+        command:
+        - /bin/sh
+        - -c
+        args:
+        - "set -eu\nexec busybox awk -v duration=120 'function monotonic_seconds(\
+          \    line, fields, rc) {\n    rc = (getline line < \"/proc/uptime\")\n\n\
+          \    close(\"/proc/uptime\")\n\n    if (rc != 1 || line !~ /^[0-9]+[.][0-9]+[\
+          \ \\t]/) {\n        print \"Cannot read monotonic uptime\" > \"/dev/stderr\"\
+          \n        exit 1\n    }\n\n    split(line, fields)\n\n    return fields[1]\
+          \ + 0\n}\n\nBEGIN {\n    if (duration < 1 || duration > 120 || duration\
+          \ != int(duration)) {\n        print \"Invalid duration\" > \"/dev/stderr\"\
+          \n        exit 1\n    }\n\n    print \"CarbonFlow Energy Benchmark Started\"\
+          \n\n    printf \"Duration: %d seconds\\n\", duration\n\n    print \"Benchmark\
+          \ version: foreground-v2\"\n\n    fflush()\n\n    started = monotonic_seconds()\n\
+          \n    previous = started\n\n    count = 0\n\n    checksum = 1\n\n    do\
+          \ {\n        for (i = 0; i < 1024; i++) {\n            checksum = (checksum\
+          \ * 33 + 17) % 65521\n            count++\n        }\n\n        now = monotonic_seconds()\n\
+          \n        if (now < previous) {\n            print \"Monotonic clock moved\
+          \ backward\" > \"/dev/stderr\"\n            exit 1\n        }\n\n      \
+          \  previous = now\n\n    } while (now - started < duration)\n\n    printf\
+          \ \"Iterations: %.0f\\n\", count\n\n    printf \"Checksum: %.0f\\n\", checksum\n\
+          \n    printf \"Elapsed: %.3f seconds\\n\", now - started\n\n    print \"\
+          CarbonFlow Energy Benchmark Completed\"\n}'\n"
+        resources:
+          requests:
+            cpu: 250m
+            memory: 64Mi
+          limits:
+            cpu: 500m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+  completions: 1
+  parallelism: 1

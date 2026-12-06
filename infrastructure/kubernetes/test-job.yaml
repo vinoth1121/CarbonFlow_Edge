@@ -1,0 +1,82 @@
+# ==========================================
+# CarbonFlow-Edge
+# First Kubernetes Test Workload
+# ==========================================
+
+apiVersion: batch/v1
+kind: Job
+
+metadata:
+  name: carbonflow-smoke-001
+  namespace: carbonflow-jobs
+  labels:
+    app: carbonflow-edge
+    workload-type: smoke-test
+
+spec:
+  # Do not retry a failed test job.
+  backoffLimit: 0
+
+  # Maximum execution duration.
+  activeDeadlineSeconds: 180
+
+  # Automatically remove the completed Job
+  # after one hour.
+  ttlSecondsAfterFinished: 3600
+
+  template:
+    metadata:
+      labels:
+        app: carbonflow-edge
+        workload-type: smoke-test
+
+    spec:
+      serviceAccountName: carbonflow-workload
+      automountServiceAccountToken: false
+
+      restartPolicy: Never
+      enableServiceLinks: false
+
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+
+      containers:
+        - name: carbonflow-test
+
+          image: busybox:1.36.1
+          imagePullPolicy: IfNotPresent
+
+          command:
+            - /bin/sh
+            - -c
+
+          args:
+            - |
+              echo "CarbonFlow-Edge Job Started"
+
+              echo "Executing test workload..."
+
+              sleep 5
+
+              echo "Workload execution completed successfully"
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+
+            limits:
+              cpu: "250m"
+              memory: "128Mi"
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+
+            capabilities:
+              drop:
+                - ALL
