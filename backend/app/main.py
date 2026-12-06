@@ -268,3 +268,10 @@ def dashboard():
 from backend.app.control_centre_csp import ControlCentreCSP
 
 app.add_middleware(ControlCentreCSP)
+
+# CNCIE read-only experimental research endpoint.
+from backend.app.cncie_research_api import (
+    router as cncie_research_router,
+)
+
+app.include_router(cncie_research_router)

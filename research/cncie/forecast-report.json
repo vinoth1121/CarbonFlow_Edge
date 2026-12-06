@@ -1,0 +1,72 @@
+{
+  "engine": "CNCIE",
+  "region": "IN-TN",
+  "unit": "gCO2/kWh",
+  "source_sha256": "c633e148f8a6b0ee5de8abe9e03526f49b1f20a3b678057258a868869588fb54",
+  "unique_observations": 672,
+  "first_observation": "2026-11-29T13:51:00+00:00",
+  "last_observation": "2026-12-06T13:38:00+00:00",
+  "latest_age_minutes": 11.634515249729157,
+  "forecast_horizon_minutes": 60,
+  "training_samples": 302,
+  "validation_samples": 130,
+  "test_samples": 131,
+  "validation_results": {
+    "persistence": {
+      "mae": 35.16538461538462,
+      "rmse": 59.048241685539175,
+      "samples": 130
+    },
+    "seasonal_naive": {
+      "mae": 33.68000000000001,
+      "rmse": 40.665033174423,
+      "samples": 130
+    },
+    "ridge": {
+      "mae": 23.3102613511476,
+      "rmse": 28.349462405105555,
+      "samples": 130
+    },
+    "gradient_boosting": {
+      "mae": 23.469937826081857,
+      "rmse": 26.076202601532888,
+      "samples": 130
+    }
+  },
+  "selected_model": "ridge",
+  "held_out_results": {
+    "persistence": {
+      "mae": 38.61984732824428,
+      "rmse": 72.69591376317238,
+      "samples": 131
+    },
+    "seasonal_naive": {
+      "mae": 22.403816793893128,
+      "rmse": 33.838366363758446,
+      "samples": 131
+    },
+    "ridge": {
+      "mae": 25.18792515037884,
+      "rmse": 35.46734501704531,
+      "samples": 131
+    },
+    "gradient_boosting": {
+      "mae": 21.90199331251638,
+      "rmse": 34.447965172179885,
+      "samples": 131
+    }
+  },
+  "mae_improvement_percent": 34.77984276763861,
+  "experimental_forecast": {
+    "issued_at": "2026-12-06T13:49:38.070915+00:00",
+    "data_origin": "2026-12-06T13:30:00+00:00",
+    "target_time": "2026-12-06T14:30:00+00:00",
+    "estimated_intensity_gco2_kwh": 738.1957447009779,
+    "experimental": true
+  },
+  "evaluation_type": "retrospective_source_snapshot",
+  "original_publication_times_verified": false,
+  "live_forecast_qualified": false,
+  "scheduler_eligible": false,
+  "execution_authorized": false
+}
