@@ -25,7 +25,11 @@ REPORT = (
 def get_cncie_status():
 
     try:
-        return research_status(REPORT)
+        from backend.app.services.cncie_live_status import live_status
+
+        result = research_status(REPORT)
+        result["live_worker"] = live_status()
+        return result
 
     except (
         OSError,
@@ -60,6 +64,28 @@ def cncie_dashboard():
             if value is None
             else f"{float(value):.2f}"
         )
+
+
+    live = data["live_worker"]
+    latest = live.get("latest_forecast", {})
+
+    rows = [
+        ("Worker status", live["status"]),
+        ("Latest prediction", number(latest.get("predicted"))),
+        ("Target time (UTC)", latest.get("target")),
+        ("Last worker update (UTC)", live.get("updated_at")),
+        ("Observation age (minutes)", live.get("observation_age_minutes")),
+        ("Total forecasts", live.get("total_forecasts")),
+        ("Scored forecasts", live.get("scored_forecasts")),
+        ("Prospective MAE", number(live.get("prospective_mae"))),
+        ("Prospective baseline MAE", number(live.get("prospective_baseline_mae"))),
+        ("Forecast expired", latest.get("expired")),
+    ]
+
+    live_html = "".join(
+        f"<tr><td>{safe(label)}</td><td>{safe(value if value is not None else 'Unavailable')}</td></tr>"
+        for label, value in rows
+    )
 
     return HTMLResponse(f"""
 <!DOCTYPE html>
@@ -211,6 +237,20 @@ Return to research control centre
 <td>Forecast state</td>
 <td>{safe(data["forecast_state"])}</td>
 </tr>
+</table>
+</section>
+
+
+<section class="panel">
+<h2>Periodic CNCIE Forecast Intelligence</h2>
+<p>
+Research-only provider estimates in gCO₂/kWh.
+Refresh this page to retrieve the latest worker status.
+Expired and stale predictions must not be used
+for operational scheduling.
+</p>
+<table>
+{live_html}
 </table>
 </section>
 
