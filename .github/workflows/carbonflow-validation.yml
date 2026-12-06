@@ -60,3 +60,47 @@ jobs:
           name: carbonflow-regression
           path: regression.log
           retention-days: 14
+
+
+  release_delivery:
+    needs: regression
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout validated commit
+        uses: actions/checkout@v4
+
+      - name: Package validated release
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p delivery
+
+          NAME="CarbonFlow-Edge-${GITHUB_SHA}"
+
+          git archive \
+            --format=tar.gz \
+            --prefix="${NAME}/" \
+            --output="delivery/${NAME}.tar.gz" \
+            "${GITHUB_SHA}"
+
+          cd delivery
+
+          sha256sum "${NAME}.tar.gz" > SHA256SUMS
+
+          sha256sum -c SHA256SUMS
+
+          gzip -t "${NAME}.tar.gz"
+
+          printf '%s\n' "${GITHUB_SHA}" > RELEASE-COMMIT.txt
+
+      - name: Upload validated release
+        uses: actions/upload-artifact@v4
+        with:
+          name: carbonflow-validated-release
+          path: delivery/
+          retention-days: 14
