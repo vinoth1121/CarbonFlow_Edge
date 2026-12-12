@@ -148,14 +148,17 @@ class CNSIInput(StrictModel):
 
 _cnsi_slots=BoundedSemaphore(1)
 
+from typing import Literal as _CNSILiteral
+from backend.app.services.cnsi_r10_advisory import advise_r10 as _advise_r10
+
 @router.post('/cnsi')
-def cnsi(data:CNSIInput):
+def cnsi(data:CNSIInput, checkpoint:_CNSILiteral['r07','r10']='r07'):
     if len({n.id for n in data.nodes})!=len(data.nodes):
         raise HTTPException(422,'Duplicate node identity')
     if not _cnsi_slots.acquire(blocking=False):
         raise HTTPException(429,'Experimental advisor busy')
     try:
-        return advise(data.model_dump())
+        return (_advise_r10(data) if checkpoint == 'r10' else advise(data.model_dump()))
     except (ValueError,OSError,subprocess.SubprocessError) as exc:
         raise HTTPException(503,'Experimental checkpoint unavailable or failed verification') from exc
     finally:

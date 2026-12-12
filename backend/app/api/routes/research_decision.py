@@ -275,6 +275,7 @@ def decision(
         60, ge=0, le=86400
     ),
     allow_delay: bool = True,
+    include_cncie_readiness: bool = False,
 ):
 
     try:
@@ -289,6 +290,14 @@ def decision(
             delay_seconds,
             allow_delay,
         )
+
+        if include_cncie_readiness:
+            from backend.app.services.cncie_live_status import live_status
+            from backend.app.services.when_scheduler import cncie_when_readiness
+
+            result["cncie_when_readiness"] = (
+                cncie_when_readiness(live_status())
+            )
 
         return {
             **result,

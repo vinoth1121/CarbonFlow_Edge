@@ -29,6 +29,14 @@ def get_cncie_status():
 
         result = research_status(REPORT)
         result["live_worker"] = live_status()
+
+        from backend.app.services.when_scheduler import (
+            cncie_when_readiness,
+        )
+
+        result["when_scheduler_advisory"] = (
+            cncie_when_readiness(result["live_worker"])
+        )
         return result
 
     except (
@@ -68,6 +76,14 @@ def cncie_dashboard():
 
     live = data["live_worker"]
     latest = live.get("latest_forecast", {})
+    advisory = data["when_scheduler_advisory"]
+
+    point = advisory["experimental_point"] or {}
+
+    blockers_html = "".join(
+        f"<li>{safe(item.replace('_', ' '))}</li>"
+        for item in advisory["blockers"]
+    )
 
     rows = [
         ("Worker status", live["status"]),
@@ -252,6 +268,51 @@ for operational scheduling.
 <table>
 {live_html}
 </table>
+</section>
+
+<section class="panel">
+<h2>CNCIE-WHEN Scheduler Advisory</h2>
+
+<p>Readiness: {safe(advisory["status"])}</p>
+
+<table>
+<tr>
+<td>Experimental prediction</td>
+<td>{number(point.get("predicted_intensity"))} gCO2/kWh</td>
+</tr>
+<tr>
+<td>Prediction target (UTC)</td>
+<td>{safe(point.get("target") or "Unavailable")}</td>
+</tr>
+<tr>
+<td>Qualified scheduling forecasts</td>
+<td>{safe(advisory["qualified_forecast_count"])}</td>
+</tr>
+<tr>
+<td>Recommended execution time</td>
+<td>Withheld</td>
+</tr>
+</table>
+
+<h3>Qualification blockers</h3>
+<ul>{blockers_html}</ul>
+
+<p>
+No point forecast is converted into an hourly
+consumption-based lifecycle carbon forecast.
+No workload is delayed or submitted.
+</p>
+
+<p>
+<a href="/api/v1/research/decision?include_cncie_readiness=true">
+View scheduler scenario and CNCIE readiness
+</a>
+</p>
+
+<p>
+The existing scheduler scenario uses caller-supplied
+intensity assumptions, not CNCIE operational forecasts.
+</p>
 </section>
 
 <section class="warning">

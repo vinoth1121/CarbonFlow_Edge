@@ -642,3 +642,86 @@ def select_when(
 
         optimized=True,
     )
+
+
+# CNCIE experimental point-forecast readiness bridge.
+# Does not convert point predictions into hourly forecasts.
+
+def cncie_when_readiness(live):
+
+    import math
+
+    blockers = [
+        "prospective_forecast_not_qualified",
+        "provider_publication_times_unverified",
+        "point_prediction_not_hourly_interval",
+        "consumption_lifecycle_co2e_basis_unverified",
+        "complete_comparable_execution_windows_missing"
+    ]
+
+    point = None
+
+    safe_flags = (
+        live.get("research_only") is True
+        and live.get("live_forecast_qualified") is False
+        and live.get("scheduler_eligible") is False
+        and live.get("execution_authorized") is False
+    )
+
+    latest = live.get("latest_forecast") or {}
+
+    predicted = latest.get("predicted")
+
+    valid_point = (
+        type(predicted) in (int, float)
+        and math.isfinite(predicted)
+        and 0 <= predicted <= 10000
+        and isinstance(latest.get("target"), str)
+        and isinstance(latest.get("issued_at"), str)
+    )
+
+    if (
+        safe_flags
+        and live.get("available") is True
+        and live.get("status") == "EXPERIMENTAL_FORECAST"
+        and live.get("region") == "IN-TN"
+        and live.get("unit") == "gCO2/kWh"
+        and latest.get("expired") is False
+        and valid_point
+    ):
+
+        point = {
+            "region": "IN-TN",
+            "predicted_intensity": predicted,
+            "unit": "gCO2/kWh",
+            "target": latest["target"],
+            "issued_at": latest["issued_at"],
+            "signal_type": "experimental_point_prediction"
+        }
+
+    else:
+        blockers.insert(
+            0,
+            "fresh_valid_research_point_unavailable"
+        )
+
+    if not safe_flags:
+        blockers.insert(0, "unsafe_or_missing_governance_flags")
+
+    return {
+        "policy": "cncie_when_readiness_v1",
+        "status": (
+            "POINT_AVAILABLE_BUT_BLOCKED"
+            if point is not None
+            else "FORECAST_UNAVAILABLE_OR_UNSAFE"
+        ),
+        "experimental_point": point,
+        "qualified_forecast_count": 0,
+        "blockers": blockers,
+        "recommended_start_at": None,
+        "forecast_optimized": False,
+        "research_only": True,
+        "live_forecast_qualified": False,
+        "scheduler_eligible": False,
+        "execution_authorized": False
+    }
