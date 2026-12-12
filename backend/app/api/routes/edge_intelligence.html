@@ -10,6 +10,7 @@
 <select id="cnsi-checkpoint-select">
 <option value="r07" selected>CNSI R0.7 - Neural Research Model</option>
 <option value="r10">CNSI R1.0 - Experimental Semantic Engine</option>
+<option value="r11">CNSI R1.1 - Experimental</option>
 </select>
 </label>
 <label>Instruction<input id="cnsiquestion" value="Choose a node by energy demand"></label><label>Scenario nodes (JSON)<textarea id="cnsiinput" spellcheck="false"></textarea></label><button id="cnsi">Run experimental CNSI</button><pre id="cnsiresult">Not evaluated.</pre></section><section><h2>6. Research evidence history</h2><p>Collect actual hardware windows using the local collector. Scenario inputs are labeled separately. Missing values are not plotted as zero.</p><button id="history">Refresh history</button><div class="grid"><div><h3>Battery SoC (%)</h3><svg id="batteryplot" viewBox="0 0 360 120" width="100%"></svg></div><div><h3>Renewable power (W)</h3><svg id="solarplot" viewBox="0 0 360 120" width="100%"></svg></div><div><h3>GPU window energy (J; first device)</h3><svg id="gpuplot" viewBox="0 0 360 120" width="100%"></svg></div><div><h3>Observed C6 mean residency (%)</h3><svg id="idleplot" viewBox="0 0 360 120" width="100%"></svg></div></div><pre id="historyresult">No records loaded.</pre></section></main>

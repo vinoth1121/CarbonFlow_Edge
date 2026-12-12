@@ -151,14 +151,45 @@ _cnsi_slots=BoundedSemaphore(1)
 from typing import Literal as _CNSILiteral
 from backend.app.services.cnsi_r10_advisory import advise_r10 as _advise_r10
 
+from hashlib import sha256 as _cnsi_sha256
+from pathlib import Path as _CNSIPath
+
+from backend.app.services import (
+    cnsi_r11_advisory as _cnsi_r11
+)
+
+_CNSI_R11_SHA256 = "c5f0e1074a2b561277c2efecc0b90e4419c668a04b93ef90116296764caf27d3"
+
+
 @router.post('/cnsi')
-def cnsi(data:CNSIInput, checkpoint:_CNSILiteral['r07','r10']='r07'):
+def cnsi(data:CNSIInput, checkpoint:_CNSILiteral['r07','r10','r11']='r07'):
     if len({n.id for n in data.nodes})!=len(data.nodes):
         raise HTTPException(422,'Duplicate node identity')
     if not _cnsi_slots.acquire(blocking=False):
         raise HTTPException(429,'Experimental advisor busy')
     try:
-        return (_advise_r10(data) if checkpoint == 'r10' else advise(data.model_dump()))
+        if checkpoint == 'r11':
+            actual = _cnsi_sha256(
+                _CNSIPath(
+                    _cnsi_r11.__file__
+                ).read_bytes()
+            ).hexdigest()
+
+            if actual != _CNSI_R11_SHA256:
+                raise HTTPException(
+                    503,
+                    'CNSI R1.1 integrity verification failed'
+                )
+
+            result = _cnsi_r11.advise_r11(data)
+            result["semantic_engine_sha256"] = actual
+            return result
+
+        return (
+            _advise_r10(data)
+            if checkpoint == 'r10'
+            else advise(data.model_dump())
+        )
     except (ValueError,OSError,subprocess.SubprocessError) as exc:
         raise HTTPException(503,'Experimental checkpoint unavailable or failed verification') from exc
     finally:
