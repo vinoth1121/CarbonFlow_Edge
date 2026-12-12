@@ -133,8 +133,11 @@ class SplitExecutor:
     def __init__(self, demo, measured):
         self.demo, self.measured = demo, measured
         self.measured_enabled = measured is not None
+        self.demo_enabled = demo is not None
 
     def submit(self, identifier):
+        if not self.demo_enabled:
+            raise RuntimeError("Demo executor unavailable")
         return self.demo.submit(identifier)
 
     def submit_measured(self, identifier, selection, now):
@@ -143,6 +146,8 @@ class SplitExecutor:
         return self.measured.submit_measured(identifier, selection, now)
 
     def observe(self, identifier, uid):
+        if not self.demo_enabled:
+            raise RuntimeError("Demo executor unavailable")
         return self.demo.observe(identifier, uid)
 
     def observe_measured(self, identifier, uid):
@@ -180,17 +185,16 @@ def build_controlled_adapter(environ=None):
         "CARBONFLOW_EXECUTOR_KUBECONFIG"
     )
 
-    if not path:
-        raise RuntimeError(
-            "Live execution requires separate provisioning"
-        )
-
-    demo = scoped_executor(path, NAMESPACE)
     measured_path = environ.get("CARBONFLOW_MEASURED_EXECUTOR_KUBECONFIG")
+    if not path and (environ.get("CARBONFLOW_MEASURED_ONLY") != "1" or not measured_path):
+        raise RuntimeError("Live execution requires separate provisioning")
+
+    demo = scoped_executor(path, NAMESPACE) if path else None
     try:
         measured = scoped_executor(measured_path, MEASURED_NAMESPACE) if measured_path else None
     except Exception:
-        demo.adapter.batch_api.api_client.close()
+        if demo is not None:
+            demo.adapter.batch_api.api_client.close()
         raise
     return SplitExecutor(demo, measured)
 

@@ -27,7 +27,7 @@ class Policy(BaseModel):
 
 
 def reconcile(policy, ledger, api, sample=collect):
-    if policy.node != socket.gethostname() or policy.expires <= datetime.now(timezone.utc):
+    if policy.node.casefold() != socket.gethostname().casefold() or policy.expires <= datetime.now(timezone.utc):
         return "policy_inactive"
     job = api("get", "job", policy.job)
     if job["metadata"]["uid"] != policy.uid:

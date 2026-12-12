@@ -74,7 +74,7 @@ def test_battery_suspends_then_verifies_and_resumes(tmp_path, monkeypatch):
     ledger = RecoveryLedger(tmp_path / "recovery.sqlite")
     node = "fixture-node"
     name = "cf-edge-restartable-example"
-    monkeypatch.setattr(edge_battery_enforce.socket, "gethostname", lambda: node)
+    monkeypatch.setattr(edge_battery_enforce.socket, "gethostname", lambda: node.upper())
     monkeypatch.setattr(edge_battery_enforce, "previous_action_blocks", lambda *_: False)
     job = {
         "metadata": {"namespace": NAMESPACE, "name": name, "uid": "selected", "resourceVersion": "1",
@@ -231,3 +231,29 @@ def test_broker_bootstrap_requires_trusted_https_and_starts_without_token(tmp_pa
     assert doc["clusters"][0]["cluster"]["server"] == "https://cluster:6443"
     with pytest.raises(ValueError, match="HTTPS"):
         bootstrap_config("http://cluster:6443", ca)
+
+
+def test_projector_uses_separate_namespace_and_scoped_measured_role():
+    from tools.broker_deployment import NAMESPACE, deployment
+
+    items = deployment("qualified-node", "/var/lib/carbonflow/broker-exchange")["items"]
+    projector = next(item for item in items if item["kind"] == "Deployment")
+    binding = next(item for item in items if item["kind"] == "RoleBinding")
+    assert projector["metadata"]["namespace"] == binding["subjects"][0]["namespace"] == NAMESPACE
+    assert binding["metadata"]["namespace"] == "carbonflow-measured"
+    assert projector["spec"]["template"]["spec"]["automountServiceAccountToken"] is False
+
+
+def test_measured_only_does_not_construct_a_demo_executor(monkeypatch, tmp_path):
+    from backend.app import controlled_adapter
+    from fastapi import HTTPException
+
+    calls = []
+    monkeypatch.setattr(controlled_adapter, "scoped_executor", lambda *args: calls.append(args) or object())
+    adapter = controlled_adapter.build_controlled_adapter({
+        "CARBONFLOW_CONTROLLED_MODE": "live", "CARBONFLOW_ENABLE_EXPERIMENTAL_BENCHMARKS": "0",
+        "CARBONFLOW_MEASURED_ONLY": "1", "CARBONFLOW_MEASURED_EXECUTOR_KUBECONFIG": "/private/config",
+    })
+    assert calls == [("/private/config", "carbonflow-measured")]
+    with pytest.raises(HTTPException, match="Demo execution is disabled"):
+        Ledger(tmp_path / "db.sqlite", adapter).request("admin")

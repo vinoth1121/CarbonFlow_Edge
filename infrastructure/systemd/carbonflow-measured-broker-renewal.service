@@ -1,0 +1,10 @@
+[Unit]
+Description=Renew the measured executor from its kubelet-projected broker
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/carbonflow-edge/release.env
+ExecStart=/usr/bin/bash -c 'cd "$$CARBONFLOW_RELEASE_DIR" && exec .venv/bin/python -m tools.renew_executor "$$1" --namespace carbonflow-measured --projected-broker-token "$$2"' carbonflow %h/.config/carbonflow-edge/measured/executor.json %h/.config/carbonflow-edge/measured/broker-exchange/token
+UMask=0077
+NoNewPrivileges=true
+TimeoutStartSec=60

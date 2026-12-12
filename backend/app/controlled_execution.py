@@ -558,6 +558,8 @@ class Ledger:
         }
 
     def request(self, actor, *, selection=None):
+        if selection is None:
+            require(getattr(self.adapter, "demo_enabled", True), "Demo execution is disabled", 503)
 
         with self.transaction() as db:
 
