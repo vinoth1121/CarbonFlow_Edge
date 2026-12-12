@@ -3,10 +3,13 @@
 import json
 import os
 import stat
+from threading import RLock
 from pathlib import Path
 
 from backend.app.controlled_execution import (
     KubernetesAdapter,
+    MEASURED_NAMESPACE,
+    NAMESPACE,
     PreviewAdapter,
 )
 
@@ -83,6 +86,71 @@ def read_private_config(path):
     return document
 
 
+class ReloadingExecutor:
+    """Adopt atomically renewed credentials after repeating all startup checks."""
+
+    mode = "live"
+
+    def __init__(self, adapter, path, namespace, version):
+        self.adapter = adapter
+        self.measured_enabled = adapter.measured_enabled
+        self.namespace = namespace
+        self.path = path
+        self.version = version
+        self.lock = RLock()
+
+    @staticmethod
+    def file_version(path):
+        info = os.stat(path, follow_symlinks=False)
+        return info.st_dev, info.st_ino, info.st_mtime_ns, info.st_size
+
+    def dispatch(self, method, *args):
+        with self.lock:
+            version = self.file_version(self.path)
+            if version != self.version:
+                replacement = scoped_executor(self.path, self.namespace, reload_on_change=False)
+                if self.file_version(self.path) != version:
+                    replacement.batch_api.api_client.close()
+                    raise RuntimeError("Executor credentials changed during validation")
+                old = self.adapter
+                self.adapter, self.version = replacement, version
+                old.batch_api.api_client.close()
+            return getattr(self.adapter, method)(*args)
+
+    def submit(self, identifier):
+        return self.dispatch("submit", identifier)
+
+    def submit_measured(self, identifier, selection, now):
+        return self.dispatch("submit_measured", identifier, selection, now)
+
+    def observe(self, identifier, uid):
+        return self.dispatch("observe", identifier, uid)
+
+
+class SplitExecutor:
+    mode = "live"
+
+    def __init__(self, demo, measured):
+        self.demo, self.measured = demo, measured
+        self.measured_enabled = measured is not None
+
+    def submit(self, identifier):
+        return self.demo.submit(identifier)
+
+    def submit_measured(self, identifier, selection, now):
+        if self.measured is None:
+            raise RuntimeError("Measured executor unavailable")
+        return self.measured.submit_measured(identifier, selection, now)
+
+    def observe(self, identifier, uid):
+        return self.demo.observe(identifier, uid)
+
+    def observe_measured(self, identifier, uid):
+        if self.measured is None:
+            raise RuntimeError("Measured executor unavailable")
+        return self.measured.observe(identifier, uid)
+
+
 def build_controlled_adapter(environ=None):
 
     if environ is None:
@@ -117,6 +185,18 @@ def build_controlled_adapter(environ=None):
             "Live execution requires separate provisioning"
         )
 
+    demo = scoped_executor(path, NAMESPACE)
+    measured_path = environ.get("CARBONFLOW_MEASURED_EXECUTOR_KUBECONFIG")
+    try:
+        measured = scoped_executor(measured_path, MEASURED_NAMESPACE) if measured_path else None
+    except Exception:
+        demo.adapter.batch_api.api_client.close()
+        raise
+    return SplitExecutor(demo, measured)
+
+
+def scoped_executor(path, namespace, *, reload_on_change=True):
+    file_version = ReloadingExecutor.file_version(path)
     document = read_private_config(path)
 
     from kubernetes import client, config
@@ -157,7 +237,7 @@ def build_controlled_adapter(environ=None):
 
         username = identity.status.user_info.username
 
-        if username != EXPECTED_IDENTITY:
+        if username != f"system:serviceaccount:{namespace}:carbonflow-executor":
             raise RuntimeError(
                 "Unexpected Kubernetes executor identity"
             )
@@ -199,16 +279,18 @@ def build_controlled_adapter(environ=None):
 
             if not check(
                 verb, "jobs", "batch",
-                "carbonflow-controlled",
+                namespace,
             ):
                 raise RuntimeError(
                     "Required executor permission unavailable"
                 )
 
         forbidden = (
-            ("delete", "jobs", "batch", "carbonflow-controlled"),
-            ("create", "pods", "", "carbonflow-controlled"),
-            ("get", "secrets", "", "carbonflow-controlled"),
+            ("delete", "jobs", "batch", namespace),
+            ("patch", "jobs", "batch", namespace),
+            ("create", "pods", "", namespace),
+            ("get", "secrets", "", namespace),
+            ("create", "jobs", "batch", MEASURED_NAMESPACE if namespace == NAMESPACE else NAMESPACE),
             ("get", "secrets", "", "kube-system"),
             ("create", "jobs", "batch", "carbonflow-jobs"),
             ("delete", "nodes", "", None),
@@ -220,17 +302,24 @@ def build_controlled_adapter(environ=None):
             ),
         )
 
-        for verb, resource, group, namespace in forbidden:
+        for verb, resource, group, forbidden_namespace in forbidden:
 
-            if check(verb, resource, group, namespace):
+            if check(verb, resource, group, forbidden_namespace):
 
                 raise RuntimeError(
                     "Executor has prohibited permissions"
                 )
 
-        return KubernetesAdapter(
-            client.BatchV1Api(api_client)
+        adapter = KubernetesAdapter(
+            client.BatchV1Api(api_client),
+            measured_enabled=namespace == MEASURED_NAMESPACE,
+            namespace=namespace,
         )
+        if reload_on_change:
+            if ReloadingExecutor.file_version(path) != file_version:
+                raise RuntimeError("Executor credentials changed during validation")
+            return ReloadingExecutor(adapter, path, namespace, file_version)
+        return adapter
 
     except Exception:
 

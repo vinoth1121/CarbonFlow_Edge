@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "image": "docker.io/pytorch/pytorch@sha256:c16f4c749e2d9e96878875cdf6cc45cddda1d1a36fddd371dd6f2360f1b6e2a2",
+      "node_uid": "43639a2b-1578-4b8f-a95b-15e802d1cc06",
+      "node_name": "asus-tuf-gaming-f16",
+      "hostname": "asus-tuf-gaming-f16",
+      "evidence_sha256": "98af203f2bea78756ab58bced66b2a7d5507269e32872e10abaa9efebd693430",
+      "measurements_file": "physical-measurements.json",
+      "efficiency_cores": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "green_core_evidence_sha256": "c09ff6a69382700e341ffe77ce3c8c4a918a15648c60b5eb70e656050ea95c8f"
+    }
+  ]
+}

@@ -82,7 +82,7 @@ button.danger {background:#542830;color:#fecaca}
         <div class="metric" id="role">Loading</div>
     </div>
     <div class="card">
-        <div class="muted">Resource limits</div>
+        <div class="muted">Demo resource limits</div>
         <div class="metric">100m / 64 MiB</div>
     </div>
 </div>
@@ -101,6 +101,22 @@ button.danger {background:#542830;color:#fecaca}
     <button id="request" class="primary" hidden>
         Create execution request
     </button>
+
+    <fieldset id="measured" hidden>
+        <legend>Measured FP32 workload</legend>
+        <label>Profile
+            <select id="profile">
+                <option value="auto">Scheduler selection</option>
+                <option value="research-k8s-cpu">CPU</option>
+                <option value="research-k8s-cuda">CUDA</option>
+            </select>
+        </label>
+        <label>Deadline in seconds
+            <input id="deadline" type="number" min="1" max="600" value="120">
+        </label>
+        <label><input id="green-cores" type="checkbox"> Require efficiency-core affinity (CPU)</label>
+        <button id="request-measured" class="primary">Create measured request</button>
+    </fieldset>
 
     <button id="unlock" hidden>Unlock execution gate</button>
 
@@ -219,6 +235,9 @@ function render() {
     el("request").hidden =
         !["administrator","operator"].includes(role);
 
+    el("measured").hidden = el("request").hidden || !state.measured_requests_enabled;
+    el("measured").disabled = busy;
+
     el("unlock").hidden = !admin || !state.locked;
     el("lock").hidden = !admin || state.locked;
 
@@ -247,6 +266,13 @@ function render() {
 
         text(box,"Request: " + row.id,"muted");
         text(box,"Requested by: " + row.requester);
+        if (row.selection) {
+            const selected = row.selection;
+            text(box, selected.profile + " on " + selected.node);
+            text(box, "Observed runtime bound: " + selected.estimated_end_to_end_seconds + " seconds");
+            text(box, "Deadline: " + new Date(selected.deadline * 1000).toLocaleString());
+            if (selected.green_cores) text(box, "Efficiency-core affinity required");
+        }
 
         if (row.approved_by) {
             text(box,"Approved by: " + row.approved_by);
@@ -274,7 +300,7 @@ function render() {
                 tokens.set(row.id,result.token);
 
                 el("message").textContent =
-                    "Approved. Launch within 120 seconds.";
+                    "Approved. Launch within " + result.expires_in_seconds + " seconds.";
 
             }),!state.locked);
         }
@@ -371,6 +397,17 @@ el("request").onclick = () => operate(async () => {
     const result = await api(base + "/request",{});
     el("message").textContent =
         "Request created: " + result.id;
+});
+
+el("request-measured").onclick = () => operate(async () => {
+    const deadline = el("deadline");
+    if (!deadline.reportValidity() || !Number.isInteger(deadline.valueAsNumber)) return;
+    const result = await api(base + "/request-measured", {
+        profile: el("profile").value,
+        deadline_seconds: deadline.valueAsNumber,
+        green_cores: el("green-cores").checked
+    });
+    el("message").textContent = "Measured request created: " + result.id;
 });
 
 el("unlock").onclick = () => operate(async () => {

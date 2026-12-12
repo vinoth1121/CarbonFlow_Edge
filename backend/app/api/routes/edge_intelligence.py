@@ -210,7 +210,24 @@ def scheduler_advisory():
 def measured_which_advisory(
     deadline_seconds: int = 30,
     gpu_available: bool = False,
+    environment: Literal["host", "kubernetes"] = "host",
 ):
+    if environment == "kubernetes":
+        from backend.app.services.measured_container import recommend
+
+        if not 1 <= deadline_seconds <= 86400:
+            raise HTTPException(422, "Invalid deadline")
+        try:
+            selection = recommend(deadline_seconds)
+        except (OSError, ValueError, KeyError, TypeError, ArithmeticError) as exc:
+            raise HTTPException(503, "Measured placement evidence unavailable") from exc
+        return {
+            "environment": environment, "recommendation": selection,
+            "recommended_profile": selection["profile"] if selection else None,
+            "runtime_scope": "observed_end_to_end", "execution_authorized": False,
+            "automatic_execution": False, "carbon_optimized": False,
+        }
+
     from backend.app.services.which_final import advise
 
     try:

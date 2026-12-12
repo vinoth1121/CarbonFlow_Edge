@@ -1,0 +1,64 @@
+import torch
+import time
+import json
+import os
+
+device = os.environ["CF_DEVICE"]
+
+torch.set_num_threads(2)
+torch.set_num_interop_threads(1)
+
+torch.backends.cuda.matmul.allow_tf32 = False
+torch.manual_seed(42)
+
+a = torch.rand((1536, 1536))
+b = torch.rand((1536, 1536))
+
+reference = a @ b
+
+if device == "cuda":
+
+    assert torch.cuda.is_available()
+
+    a = a.cuda()
+    b = b.cuda()
+
+else:
+
+    assert not torch.cuda.is_available()
+
+for _ in range(3):
+    result = a @ b
+
+if device == "cuda":
+    torch.cuda.synchronize()
+
+start = time.perf_counter()
+
+for _ in range(768):
+    result = a @ b
+
+if device == "cuda":
+    torch.cuda.synchronize()
+
+elapsed = time.perf_counter() - start
+
+assert torch.allclose(
+    reference,
+    result.cpu(),
+    rtol=1e-4,
+    atol=1e-4,
+)
+
+print(json.dumps({
+    "device": device,
+    "torch": torch.__version__,
+    "matrix_size": 1536,
+    "iterations": 768,
+    "cpu_threads": 2,
+    "compute_seconds": elapsed,
+    "outputs_match": True,
+    "reference_sum": float(reference.sum()),
+}))
+
+print("CARBONFLOW_MATCHED_WORKLOAD_COMPLETED")

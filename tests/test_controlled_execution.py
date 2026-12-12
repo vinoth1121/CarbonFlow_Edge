@@ -546,3 +546,32 @@ def test_existing_execution_routes_still_blocked(setup):
         headers=ORIGIN,
         json={},
     ).status_code == 403
+
+
+def test_measured_selection_is_audited_and_cannot_be_replayed(setup, monkeypatch):
+    from backend.app.services import measured_container
+
+    ledger, client, clock = setup
+    selection = {
+        "profile": measured_container.CPU, "node": "asus-tuf-gaming-f16",
+        "estimated_end_to_end_seconds": 87, "green_cores": True,
+        "deadline": clock[0] + 120, "reason": "only_one_eligible_execution_candidate",
+    }
+    monkeypatch.setattr(measured_container, "recommend", lambda *args, **kwargs: selection)
+    operator = client("operator")
+    administrator = client("administrator")
+    body = {"deadline_seconds": 120, "green_cores": True}
+    assert post(client("viewer"), "/request-measured", body).status_code == 403
+    response = post(operator, "/request-measured", body)
+    assert response.status_code == 200
+    request_id = response.json()["id"]
+    assert response.json()["selection"] == selection
+    assert post(operator, "/request-measured", body).status_code == 409
+    assert post(operator, "/approve", {"id": request_id}).status_code == 403
+    unlock(administrator)
+    approval = post(administrator, "/approve", {"id": request_id}).json()
+    assert approval["selection"] == selection
+    launch = {"id": request_id, "token": approval["token"]}
+    assert post(administrator, "/launch", launch).json()["state"] == "previewed"
+    assert post(administrator, "/launch", launch).status_code == 409
+    assert ledger.snapshot()["requests"][0]["selection"] == selection

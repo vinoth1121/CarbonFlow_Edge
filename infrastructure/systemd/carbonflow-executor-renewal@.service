@@ -1,0 +1,12 @@
+[Unit]
+Description=Monitor and renew the CarbonFlow executor for %i
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/CarbonFlow-Edge-Secure-Development
+ExecStart=%h/CarbonFlow-Edge-Secure-Development/.venv/bin/python -m tools.renew_executor %h/.config/carbonflow-edge/%i/executor.json --broker %h/.config/carbonflow-edge/%i/broker.json --namespace %i
+Environment=PYTHONDONTWRITEBYTECODE=1
+UnsetEnvironment=KUBECONFIG
+UMask=0077
+NoNewPrivileges=true
+TimeoutStartSec=50

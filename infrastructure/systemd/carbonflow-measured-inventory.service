@@ -1,0 +1,12 @@
+[Unit]
+Description=Refresh the CarbonFlow measured scheduler inventory
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/CarbonFlow-Edge-Secure-Development
+ExecStart=%h/CarbonFlow-Edge-Secure-Development/.venv/bin/python -m tools.collect_measured_inventory %h/.local/state/carbonflow-scheduler-advisory/k3s-reader/config.json
+Environment=PYTHONDONTWRITEBYTECODE=1
+UnsetEnvironment=KUBECONFIG CARBONFLOW_EXECUTOR_KUBECONFIG CARBONFLOW_MEASURED_EXECUTOR_KUBECONFIG
+UMask=0077
+NoNewPrivileges=true
+TimeoutStartSec=30

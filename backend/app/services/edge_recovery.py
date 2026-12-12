@@ -60,6 +60,7 @@ class RecoveryLedger:
         finally:os.close(fd)
         with closing(self.db()) as db,db:
             db.execute('CREATE TABLE IF NOT EXISTS proposals (id TEXT PRIMARY KEY, created REAL, state TEXT, payload TEXT, outcome TEXT)')
+            db.execute('CREATE TABLE IF NOT EXISTS recovery_attempts (id TEXT PRIMARY KEY, pod_uids TEXT NOT NULL, verified REAL)')
     def db(self):return sqlite3.connect(self.path,timeout=5,isolation_level='IMMEDIATE')
     def create(self,p,now=None):
         now=time.time() if now is None else now; text=json.dumps(p,sort_keys=True,separators=(',',':')); identifier=hashlib.sha256((text+'|'+str(now)).encode()).hexdigest()
@@ -85,14 +86,35 @@ class RecoveryLedger:
         with closing(self.db()) as db,db:
             cur=db.execute("UPDATE proposals SET state='approved' WHERE id=? AND state='requested' AND created<=? AND created>=?",(identifier,now,now-120))
             if cur.rowcount!=1:raise ValueError('proposal expired or not requestable')
-    def apply(self,identifier,job,soc,patch,*,now=None):
+    def apply(self,identifier,job,soc,patch,*,now=None,pods=None):
         now=time.time() if now is None else now; row=self.get(identifier);p=row['payload']
         fresh=proposal(job,p['node'],soc,p['action'])
         if {k:v for k,v in fresh.items() if k!='observed_soc'}!={k:v for k,v in p.items() if k!='observed_soc'}:raise ValueError('job identity/version changed; replan required')
+        before = None if pods is None else sorted(pod["metadata"]["uid"] for pod in owned_pods(job, pods))
         # Claim atomically BEFORE I/O, never retry an ambiguous mutation automatically.
         with closing(self.db()) as db,db:
             cur=db.execute("UPDATE proposals SET state='applying' WHERE id=? AND state='approved' AND created<=? AND created>=?",(identifier,now,now-120))
             if cur.rowcount!=1:raise ValueError('approved unexpired unused proposal required')
+            if before is not None:
+                if p["action"] == "resume":
+                    previous = db.execute("""
+                        SELECT proposals.payload, recovery_attempts.pod_uids, recovery_attempts.verified
+                        FROM recovery_attempts JOIN proposals USING (id)
+                        WHERE proposals.state = 'applied'
+                        ORDER BY proposals.created DESC
+                    """).fetchall()
+                    for raw, pod_uids, verified_at in previous:
+                        suspended = json.loads(raw)
+                        if suspended["uid"] == p["uid"] and suspended["action"] == "suspend":
+                            if verified_at is None:
+                                raise ValueError("Verify termination of the latest suspended attempt before resuming")
+                            before = sorted(set(before) | set(json.loads(pod_uids)))
+                            break
+                    else:
+                        raise ValueError("Verify termination of the suspended attempt before resuming")
+                elif not before:
+                    raise ValueError("No owned attempt found to verify suspension")
+                db.execute("INSERT INTO recovery_attempts (id, pod_uids) VALUES (?, ?)", (identifier, json.dumps(before)))
         try:
             result=patch(p['name'],patch_for(p));m=result.get('metadata',{})
             if m.get('uid')!=p['uid'] or m.get('namespace')!=NAMESPACE or m.get('name')!=p['name'] or result.get('spec',{}).get('suspend')!=(p['action']=='suspend'):raise ValueError('unexpected server response')
@@ -101,3 +123,66 @@ class RecoveryLedger:
             state='unknown';outcome='Mutation outcome uncertain; inspect actual Job and do not replay'
         with closing(self.db()) as db,db:db.execute('UPDATE proposals SET state=?,outcome=? WHERE id=? AND state=\'applying\'',(state,outcome,identifier))
         return self.get(identifier)
+
+
+    def verify(self, identifier, job, pods):
+        record = self.get(identifier)
+        if record["state"] != "applied":
+            raise ValueError("Recovery mutation must be recorded as applied")
+        with closing(self.db()) as db, db:
+            row = db.execute("SELECT pod_uids, verified FROM recovery_attempts WHERE id = ?", (identifier,)).fetchone()
+            if row is None:
+                raise ValueError("Pre-mutation attempt identities are unavailable")
+            if row[1] is not None:
+                return True
+            verified = verify_recovery(job, pods, record["payload"], set(json.loads(row[0])))
+            if verified:
+                db.execute("UPDATE recovery_attempts SET verified = ? WHERE id = ?", (time.time(), identifier))
+            return verified
+
+
+def owned_pods(job, pods):
+    uid = job["metadata"]["uid"]
+    return [
+        pod for pod in pods if any(
+            owner.get("uid") == uid and owner.get("kind") == "Job"
+            and owner.get("controller") is True
+            for owner in pod["metadata"].get("ownerReferences", ())
+        )
+    ]
+
+
+def verify_recovery(job, pods, payload, before):
+    """Confirm old attempts stopped, or a distinct attempt completed successfully."""
+    metadata = job["metadata"]
+    if (metadata.get("uid"), metadata.get("namespace"), metadata.get("name")) != (
+        payload["uid"], payload["namespace"], payload["name"],
+    ):
+        raise ValueError("Recovery Job identity changed")
+    current = owned_pods(job, pods)
+    running = [
+        pod for pod in current
+        if pod.get("status", {}).get("phase") not in ("Failed", "Succeeded")
+    ]
+    if payload["action"] == "suspend":
+        return (
+            bool(before) and job["spec"]["suspend"] is True and not running
+            and not job.get("status", {}).get("active", 0)
+        )
+
+    complete = any(
+        status.get("type") == "Complete" and status.get("status") == "True"
+        for status in job.get("status", {}).get("conditions", ())
+    )
+    if not before or job["spec"]["suspend"] is not False or not complete:
+        return False
+    return any(
+        pod["metadata"]["uid"] not in before
+        and pod.get("status", {}).get("phase") == "Succeeded"
+        and bool(pod["status"].get("containerStatuses"))
+        and all(
+            container.get("state", {}).get("terminated", {}).get("exitCode") == 0
+            for container in pod["status"]["containerStatuses"]
+        )
+        for pod in current
+    )

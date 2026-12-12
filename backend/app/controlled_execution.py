@@ -2,8 +2,10 @@
 
 import hashlib
 import hmac
+import json
 import os
 import re
+from typing import Literal
 import secrets
 import sqlite3
 import stat
@@ -28,6 +30,7 @@ LEDGER_PATH = auth.CREDENTIAL_PATH.with_name(
 )
 
 NAMESPACE = "carbonflow-controlled"
+MEASURED_NAMESPACE = "carbonflow-measured"
 
 IMAGE = (
     "docker.io/library/busybox@sha256:"
@@ -76,7 +79,7 @@ def allowed(role, method, path):
     if method != "POST":
         return False
 
-    if path == BASE + "/request":
+    if path in {BASE + "/request", BASE + "/request-measured"}:
         return role in {"administrator", "operator"}
 
     return role == "administrator" and path in ADMIN_PATHS
@@ -110,7 +113,7 @@ def job_name(identifier):
     return "cf-demo-" + identifier
 
 
-def job_manifest(identifier):
+def job_manifest(identifier, selection=None, now=None):
 
     name = job_name(identifier)
 
@@ -124,7 +127,7 @@ def job_manifest(identifier):
         "memory": "64Mi",
     }
 
-    return {
+    manifest = {
         "apiVersion": "batch/v1",
         "kind": "Job",
         "metadata": {
@@ -184,6 +187,12 @@ def job_manifest(identifier):
         },
     }
 
+    if selection is not None:
+        from backend.app.services.measured_container import configure_job
+
+        return configure_job(manifest, selection, now)
+    return manifest
+
 
 class PreviewAdapter:
 
@@ -193,6 +202,10 @@ class PreviewAdapter:
 
         job_manifest(identifier)
 
+        return "previewed", None
+
+    def submit_measured(self, identifier, selection, now):
+        job_manifest(identifier, selection, now)
         return "previewed", None
 
     def observe(self, identifier, uid):
@@ -207,21 +220,34 @@ class KubernetesAdapter:
 
     mode = "live"
 
-    def __init__(self, batch_api):
+    def __init__(self, batch_api, *, measured_enabled=False, namespace=NAMESPACE):
 
         self.batch_api = batch_api
+        self.namespace = namespace
+        self.measured_enabled = measured_enabled
 
     def submit(self, identifier):
+        return self.create(identifier, job_manifest(identifier))
 
+    def submit_measured(self, identifier, selection, now):
+        require(self.measured_enabled, "Measured live execution is disabled", 503)
+        manifest = job_manifest(identifier, selection, now)
+        admitted = self.batch_api.create_namespaced_job(
+            namespace=self.namespace, body=manifest, dry_run="All", _request_timeout=(3, 8),
+        )
+        require(admitted.metadata.name == job_name(identifier), "Unexpected admission response", 502)
+        return self.create(identifier, manifest)
+
+    def create(self, identifier, manifest):
         result = self.batch_api.create_namespaced_job(
-            namespace=NAMESPACE,
-            body=job_manifest(identifier),
+            namespace=self.namespace,
+            body=manifest,
             _request_timeout=(3, 8),
         )
 
         require(
             result.metadata.name == job_name(identifier)
-            and result.metadata.namespace == NAMESPACE
+            and result.metadata.namespace == self.namespace
             and result.metadata.uid,
             "Unexpected Kubernetes response",
             502,
@@ -233,13 +259,13 @@ class KubernetesAdapter:
 
         result = self.batch_api.read_namespaced_job(
             name=job_name(identifier),
-            namespace=NAMESPACE,
+            namespace=self.namespace,
             _request_timeout=(3, 8),
         )
 
         require(
             result.metadata.name == job_name(identifier)
-            and result.metadata.namespace == NAMESPACE
+            and result.metadata.namespace == self.namespace
             and result.metadata.uid
             and (result.metadata.labels or {}).get(
                 "carbonflow-request-id"
@@ -326,9 +352,14 @@ class Ledger:
                     expires REAL,
                     token_hash TEXT,
                     session_hash TEXT,
-                    job_uid TEXT
+                    job_uid TEXT,
+                    selection TEXT
                 )
             """)
+
+            columns = {row["name"] for row in db.execute("PRAGMA table_info(requests)")}
+            if "selection" not in columns:
+                db.execute("ALTER TABLE requests ADD COLUMN selection TEXT")
 
             db.execute("""
                 CREATE TABLE IF NOT EXISTS events (
@@ -443,7 +474,7 @@ class Ledger:
             rows = db.execute("""
                 SELECT id, requester, mode, state,
                        created, approved_by, expires,
-                       job_uid
+                       job_uid, selection
                 FROM requests
                 ORDER BY created DESC, id DESC
                 LIMIT 100
@@ -462,8 +493,13 @@ class Ledger:
                 "live_execution_enabled":
                     self.adapter.mode == "live",
                 "automatic_execution": False,
+                "measured_requests_enabled": (self.adapter.mode == "preview"
+                                              or getattr(self.adapter, "measured_enabled", False)),
                 "scientific_evidence": False,
-                "requests": [dict(row) for row in rows],
+                "requests": [
+                    {**dict(row), "selection": json.loads(row["selection"]) if row["selection"] else None}
+                    for row in rows
+                ],
                 "events": [dict(row) for row in events],
             }
 
@@ -510,7 +546,7 @@ class Ledger:
             "running_jobs_terminated": False,
         }
 
-    def request(self, actor):
+    def request(self, actor, *, selection=None):
 
         with self.transaction() as db:
 
@@ -542,12 +578,13 @@ class Ledger:
 
             db.execute("""
                 INSERT INTO requests (
-                    id, requester, mode, state, created
+                    id, requester, mode, state, created, selection
                 )
-                VALUES (?, ?, ?, 'requested', ?)
+                VALUES (?, ?, ?, 'requested', ?, ?)
             """, (
                 identifier, actor,
                 self.adapter.mode, self.clock(),
+                json.dumps(selection, sort_keys=True) if selection else None,
             ))
 
             self.event(
@@ -558,6 +595,7 @@ class Ledger:
         return {
             "id": identifier,
             "state": "requested",
+            **({"selection": selection} if selection else {}),
             "mode": self.adapter.mode,
             "job_submitted": False,
         }
@@ -584,8 +622,11 @@ class Ledger:
                 "Execution mode changed; cancel request",
             )
 
+            selection = json.loads(row["selection"]) if row["selection"] else None
+            now = self.clock()
+            expires = min(now + TOKEN_SECONDS, selection["deadline"]) if selection else now + TOKEN_SECONDS
+            require(expires > now, "Workload deadline expired; cancel request")
             token = secrets.token_urlsafe(32)
-            expires = self.clock() + TOKEN_SECONDS
 
             db.execute("""
                 UPDATE requests
@@ -608,7 +649,8 @@ class Ledger:
             "id": identifier,
             "state": "approved",
             "token": token,
-            "expires_in_seconds": TOKEN_SECONDS,
+            "expires_in_seconds": int(expires - now),
+            **({"selection": selection} if selection else {}),
             "job_submitted": False,
         }
 
@@ -657,6 +699,23 @@ class Ledger:
                     403,
                 )
 
+                selection = json.loads(row["selection"]) if row["selection"] else None
+                if selection:
+                    from backend.app.services.measured_container import recommend
+
+                    remaining = int(selection["deadline"] - self.clock())
+                    require(remaining > 0, "Workload deadline expired")
+                    try:
+                        current = recommend(
+                            remaining, (selection["profile"],), green_cores=selection["green_cores"],
+                        )
+                    except (OSError, ValueError, KeyError, TypeError, ArithmeticError):
+                        current = None
+                    require(
+                        current and current["node"] == selection["node"],
+                        "Approved placement is no longer feasible",
+                    )
+
                 db.execute("""
                     UPDATE requests
                     SET state = 'launching',
@@ -673,7 +732,10 @@ class Ledger:
             # Authorization is committed before dispatch.
             try:
 
-                state, uid = self.adapter.submit(identifier)
+                if selection:
+                    state, uid = self.adapter.submit_measured(identifier, selection, self.clock())
+                else:
+                    state, uid = self.adapter.submit(identifier)
 
                 valid_result = (
                     self.adapter.mode == "preview"
@@ -761,14 +823,14 @@ class Ledger:
                     "No live Job available for reconciliation",
                 )
 
+                measured = row["selection"] is not None
                 previous = row["state"]
                 uid = row["job_uid"]
 
             try:
 
-                state, observed_uid = (
-                    self.adapter.observe(identifier, uid)
-                )
+                observe = self.adapter.observe_measured if measured else self.adapter.observe
+                state, observed_uid = observe(identifier, uid)
 
                 require(
                     state in {
@@ -812,6 +874,12 @@ class Ledger:
 class EmptyBody(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
+
+
+class MeasuredBody(EmptyBody):
+    profile: Literal["auto", "research-k8s-cpu", "research-k8s-cuda"] = "auto"
+    deadline_seconds: int = Field(default=120, strict=True, ge=1, le=600)
+    green_cores: StrictBool = False
 
 
 class RequestBody(EmptyBody):
@@ -895,6 +963,24 @@ def create_execution_app(ledger):
         )
 
         return ledger.request(actor["username"])
+
+    @app.post(BASE + "/request-measured")
+    def create_measured(request: Request, body: MeasuredBody):
+        from backend.app.services.measured_container import PROFILES, recommend
+
+        actor = identity(request, {"administrator", "operator"})
+        if ledger.adapter.mode == "live":
+            require(
+                getattr(ledger.adapter, "measured_enabled", False),
+                "Measured live execution is disabled", 503,
+            )
+        profiles = tuple(PROFILES) if body.profile == "auto" else (body.profile,)
+        try:
+            selection = recommend(body.deadline_seconds, profiles, green_cores=body.green_cores)
+        except (OSError, ValueError, KeyError, TypeError, ArithmeticError) as exc:
+            raise HTTPException(503, "Measured placement evidence unavailable") from exc
+        require(selection is not None, "No feasible measured placement")
+        return ledger.request(actor["username"], selection=selection)
 
     @app.post(BASE + "/lock")
     def lock(request: Request, body: LockBody):

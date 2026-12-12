@@ -1,0 +1,10 @@
+[Unit]
+Description=Keep the CarbonFlow measured scheduler inventory fresh
+
+[Timer]
+OnStartupSec=20s
+OnUnitActiveSec=45s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

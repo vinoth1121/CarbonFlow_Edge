@@ -33,38 +33,23 @@ jobs:
         shell: bash
         run: |
           set -Eeuo pipefail
-          umask 077
-
-          TEST_HOME=$(mktemp -d "$RUNNER_TEMP/carbonflow-ci-XXXXXX")
-          trap 'rm -rf -- "$TEST_HOME"' EXIT
-
-          CONFIG="$TEST_HOME/.config/carbonflow-edge"
-          mkdir -p "$CONFIG"
-
-          python -c 'import secrets; print(secrets.token_hex(32))' \
-            > "$CONFIG/mysql-app-password"
-
-          chmod 600 "$CONFIG/mysql-app-password"
-
-          echo "ISOLATED_CI_CONFIGURATION_READY"
-
-          HOME="$TEST_HOME" \
-          XDG_CONFIG_HOME="$TEST_HOME/.config" \
-          python -m pytest tests/ -q \
-            2>&1 | tee regression.log
+          PYTHON_BIN=python bash scripts/test-offline.sh tests/ -q \
+            --junitxml=regression.xml 2>&1 | tee regression.log
 
       - name: Upload regression evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: carbonflow-regression
-          path: regression.log
+          path: |
+            regression.log
+            regression.xml
           retention-days: 14
 
 
   release_delivery:
     needs: regression
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/carbonflow-v'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

@@ -1,0 +1,16 @@
+{
+  "research-k8s-cpu": {
+    "samples": 3,
+    "mean_compute_seconds": 77.98079144266619,
+    "mean_end_to_end_seconds": 84.52331408133614,
+    "maximum_observed_end_to_end_seconds": 86.1101512430032,
+    "all_outputs_correct": true
+  },
+  "research-k8s-cuda": {
+    "samples": 3,
+    "mean_compute_seconds": 1.1501345469975301,
+    "mean_end_to_end_seconds": 9.383690153663338,
+    "maximum_observed_end_to_end_seconds": 10.782392108994827,
+    "all_outputs_correct": true
+  }
+}
