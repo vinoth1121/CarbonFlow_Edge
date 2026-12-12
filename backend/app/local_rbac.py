@@ -86,6 +86,7 @@ READ_PATTERNS = [
 ]
 
 ADMIN_READ_PATHS = {
+    "/api/v1/research/edge/which-measured",
     "/api/v1/research/edge/scheduler-advisory",
     "/docs",
     "/docs/oauth2-redirect",

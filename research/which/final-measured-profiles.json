@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "source": "physical_paired_benchmark",
+  "source_sha256": "f413ab962ee772d4f2665d527a763da14a09006455b14ea22b75ac997faa5942",
+  "workload": {
+    "operation": "fp32_matrix_multiplication",
+    "matrix_size": 1536,
+    "iterations": 768,
+    "cpu_threads": 4,
+    "initial_tensor_transfer_included": false
+  },
+  "profiles": {
+    "cpu": {
+      "samples": 4,
+      "mean_runtime_seconds": 13.736388573999648,
+      "minimum_observed_runtime_seconds": 13.607077355998626,
+      "maximum_observed_runtime_seconds": 13.833798758001649,
+      "mean_cpu_package_energy_j": 517.334171,
+      "qualified_gpu_energy_samples": 2
+    },
+    "cuda": {
+      "samples": 4,
+      "mean_runtime_seconds": 1.166419834999033,
+      "minimum_observed_runtime_seconds": 1.1569849019979301,
+      "maximum_observed_runtime_seconds": 1.1815468159984448,
+      "mean_cpu_package_energy_j": 15.218238,
+      "qualified_gpu_energy_samples": 0
+    }
+  },
+  "gpu_speedup": 11.776538911489821,
+  "runtime_evidence_available": true,
+  "cpu_package_evidence_available": true,
+  "gpu_device_energy_qualified": false,
+  "total_energy_comparison_qualified": false,
+  "carbon_comparison_qualified": false,
+  "execution_authorized": false,
+  "automatic_execution": false
+}

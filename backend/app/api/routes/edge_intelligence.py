@@ -202,3 +202,24 @@ def scheduler_advisory():
     from backend.app.services.scheduler_research import advise
 
     return advise()
+
+
+# CarbonFlow measured CPU/GPU research advisory.
+
+@router.get("/which-measured")
+def measured_which_advisory(
+    deadline_seconds: int = 30,
+    gpu_available: bool = False,
+):
+    from backend.app.services.which_final import advise
+
+    try:
+        return advise(
+            deadline_seconds=deadline_seconds,
+            gpu_available=gpu_available,
+            environment="host",
+        )
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=422, detail=str(exc)
+        ) from exc
