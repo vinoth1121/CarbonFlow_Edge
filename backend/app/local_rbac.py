@@ -86,6 +86,7 @@ READ_PATTERNS = [
 ]
 
 ADMIN_READ_PATHS = {
+    "/api/v1/research/edge/scheduler-advisory",
     "/docs",
     "/docs/oauth2-redirect",
     "/redoc",
@@ -892,7 +893,7 @@ class RBACGateway:
                 max_age=auth.SESSION_SECONDS,
                 httponly=True,
                 samesite="strict",
-                secure=False,
+                secure=True,
                 path="/",
             )
 
@@ -978,6 +979,7 @@ class RBACGateway:
             response.delete_cookie(
                 auth.COOKIE,
                 path="/",
+                secure=True,
                 httponly=True,
                 samesite="strict",
             )

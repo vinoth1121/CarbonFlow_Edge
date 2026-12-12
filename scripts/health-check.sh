@@ -13,23 +13,23 @@ fi
 
 echo "Original API port 8002: CLOSED"
 
-LOGIN_STATUS="$(curl --ipv4 --noproxy '*' \
+LOGIN_STATUS="$(curl --cacert "$ROOT/.carbonflow-tls/ca.crt" --ipv4 --noproxy '*' \
     --silent --show-error \
     --max-time 5 \
     --output /dev/null \
     --write-out '%{http_code}' \
-    http://localhost:8004/auth/login)"
+    https://localhost:8004/auth/login)"
 
 test "$LOGIN_STATUS" = "200"
 
 echo "Application login page: HEALTHY"
 
-AUTH_STATUS="$(curl --ipv4 --noproxy '*' \
+AUTH_STATUS="$(curl --cacert "$ROOT/.carbonflow-tls/ca.crt" --ipv4 --noproxy '*' \
     --silent --show-error \
     --max-time 5 \
     --output /dev/null \
     --write-out '%{http_code}' \
-    http://localhost:8004/api/v1/workloads)"
+    https://localhost:8004/api/v1/workloads)"
 
 test "$AUTH_STATUS" = "401"
 

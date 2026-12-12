@@ -46,7 +46,7 @@ MAX_SESSIONS = 32
 
 COOKIE = "carbonflow_local_session"
 
-ORIGIN = "http://localhost:8004"
+ORIGIN = "https://localhost:8004"
 
 HOST = "localhost:8004"
 
@@ -703,7 +703,7 @@ class AuthenticationGateway:
                 max_age=SESSION_SECONDS,
                 httponly=True,
                 samesite="strict",
-                secure=False,
+                secure=True,
                 path="/",
             )
 
@@ -763,6 +763,7 @@ class AuthenticationGateway:
             response.delete_cookie(
                 COOKIE,
                 path="/",
+                secure=True,
                 httponly=True,
                 samesite="strict",
             )

@@ -36,6 +36,7 @@ SECURITY_HEADERS = {
 }
 
 AUDITED_ROUTES = {
+    "/api/v1/research/edge/scheduler-advisory": "scheduler_research_advisory",
     "/auth/login": "authentication",
     "/auth/logout": "logout",
     "/auth/users": "user_management",
@@ -359,6 +360,11 @@ class HardenedGateway:
             await deny(400, "GET request body not allowed")
 
             return
+
+        if method == "GET" and path == "/api/v1/research/edge/scheduler-advisory":
+            if not audit("request_attempt"):
+                await deny(503, "Security journal unavailable")
+                return
 
         forwarded_receive = receive
 

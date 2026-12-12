@@ -194,3 +194,11 @@ def cnsi(data:CNSIInput, checkpoint:_CNSILiteral['r07','r10','r11']='r07'):
         raise HTTPException(503,'Experimental checkpoint unavailable or failed verification') from exc
     finally:
         _cnsi_slots.release()
+
+
+
+@router.get("/scheduler-advisory")
+def scheduler_advisory():
+    from backend.app.services.scheduler_research import advise
+
+    return advise()

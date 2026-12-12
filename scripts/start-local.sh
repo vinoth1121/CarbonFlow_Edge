@@ -44,7 +44,7 @@ echo
 echo "Starting CarbonFlow-Edge..."
 echo "Execution mode: $CARBONFLOW_CONTROLLED_MODE"
 echo "Experimental execution: DISABLED"
-echo "Dashboard: http://localhost:8004/auth/login"
+echo "Dashboard: https://localhost:8004/auth/login"
 echo "Press Ctrl+C to stop the server."
 
 exec ./.venv/bin/python -m uvicorn \
