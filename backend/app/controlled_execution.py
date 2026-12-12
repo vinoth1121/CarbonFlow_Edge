@@ -1,5 +1,6 @@
 """Approval-based execution with a persistent local safety ledger."""
 
+import asyncio
 import hashlib
 import hmac
 import json
@@ -18,7 +19,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
-from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StrictBool
 
 from backend.app import local_auth as auth
 
@@ -61,6 +62,7 @@ READ_PATHS = {
 
 ADMIN_PATHS = {
     BASE + "/approve",
+    BASE + "/schedule-release",
     BASE + "/launch",
     BASE + "/lock",
     BASE + "/cancel",
@@ -360,6 +362,8 @@ class Ledger:
             columns = {row["name"] for row in db.execute("PRAGMA table_info(requests)")}
             if "selection" not in columns:
                 db.execute("ALTER TABLE requests ADD COLUMN selection TEXT")
+            if "release_at" not in columns:
+                db.execute("ALTER TABLE requests ADD COLUMN release_at REAL")
 
             db.execute("""
                 CREATE TABLE IF NOT EXISTS events (
@@ -474,7 +478,7 @@ class Ledger:
             rows = db.execute("""
                 SELECT id, requester, mode, state,
                        created, approved_by, expires,
-                       job_uid, selection
+                       job_uid, selection, release_at
                 FROM requests
                 ORDER BY created DESC, id DESC
                 LIMIT 100
@@ -492,7 +496,7 @@ class Ledger:
                 "profile": PROFILE,
                 "live_execution_enabled":
                     self.adapter.mode == "live",
-                "automatic_execution": False,
+                "automatic_execution": self.enforcement_enabled(),
                 "measured_requests_enabled": (self.adapter.mode == "preview"
                                               or getattr(self.adapter, "measured_enabled", False)),
                 "scientific_evidence": False,
@@ -654,7 +658,57 @@ class Ledger:
             "job_submitted": False,
         }
 
-    def launch(self, actor, session, identifier, token):
+    def enforcement_enabled(self):
+        return (
+            os.environ.get("CARBONFLOW_SCHEDULED_ENFORCEMENT") == "1"
+            and self.adapter.mode == "live"
+            and getattr(self.adapter, "measured_enabled", False)
+        )
+
+    def schedule_release(self, actor, identifier, release_at):
+        require(self.enforcement_enabled(), "Scheduled enforcement is disabled", 503)
+        with self.transaction() as db:
+            require(not self.locked(db), "Execution is locked", 423)
+            row = self.get(db, identifier)
+            require(row["state"] == "requested" and row["mode"] == "live" and row["selection"],
+                    "Measured live request required")
+            selection = json.loads(row["selection"])
+            now = self.clock()
+            require(
+                now <= release_at <= now + 600
+                and release_at + selection["estimated_end_to_end_seconds"] <= selection["deadline"],
+                "Release time exceeds the feasible approval window",
+            )
+            db.execute("""
+                UPDATE requests
+                SET state = 'approved', approved_by = ?, expires = ?, release_at = ?
+                WHERE id = ?
+            """, (actor, selection["deadline"], release_at, identifier))
+            self.event(db, actor, identifier, "scheduled_release_approved")
+        return {"id": identifier, "release_at": release_at, "job_submitted": False}
+
+    def dispatch_scheduled(self):
+        if not self.enforcement_enabled():
+            return None
+        with self.transaction() as db:
+            row = db.execute("""
+                SELECT id, expires FROM requests
+                WHERE state = 'approved' AND release_at IS NOT NULL AND release_at <= ?
+                ORDER BY release_at LIMIT 1
+            """, (self.clock(),)).fetchone()
+            if row is None:
+                return None
+            if row["expires"] <= self.clock():
+                db.execute("UPDATE requests SET state = 'cancelled' WHERE id = ?", (row["id"],))
+                self.event(db, "system", row["id"], "scheduled_release_expired")
+                return None
+        try:
+            return self.launch("system", None, row["id"], None, scheduled=True)
+        except HTTPException:
+            # An infeasible placement may recover before the deadline. No Job was submitted.
+            return None
+
+    def launch(self, actor, session, identifier, token, *, scheduled=False):
 
         with self.mutex:
 
@@ -678,26 +732,21 @@ class Ledger:
                     "Execution mode changed",
                 )
 
-                require(
-                    row["approved_by"] == actor
-                    and row["session_hash"] == session,
-                    "Approval belongs to another session",
-                    403,
-                )
-
-                require(
-                    row["expires"] > self.clock(),
-                    "Approval expired; cancel request",
-                )
-
-                require(
-                    hmac.compare_digest(
-                        row["token_hash"],
-                        digest(token),
-                    ),
-                    "Invalid approval token",
-                    403,
-                )
+                require(row["expires"] > self.clock(), "Approval expired; cancel request")
+                if scheduled:
+                    require(
+                        self.enforcement_enabled() and row["selection"] and row["release_at"] is not None
+                        and row["release_at"] <= self.clock(),
+                        "Scheduled release authorization unavailable",
+                    )
+                else:
+                    require(row["release_at"] is None, "Scheduled approval can only be released by policy")
+                    require(
+                        row["approved_by"] == actor and row["session_hash"] == session,
+                        "Approval belongs to another session", 403,
+                    )
+                    require(hmac.compare_digest(row["token_hash"], digest(token)),
+                            "Invalid approval token", 403)
 
                 selection = json.loads(row["selection"]) if row["selection"] else None
                 if selection:
@@ -887,6 +936,10 @@ class RequestBody(EmptyBody):
     id: str = Field(pattern=r"^[0-9a-f]{32}$")
 
 
+class ScheduledBody(RequestBody):
+    release_at: AwareDatetime
+
+
 class LaunchBody(RequestBody):
 
     token: str = Field(
@@ -1002,6 +1055,11 @@ def create_execution_app(ledger):
             body.id,
         )
 
+    @app.post(BASE + "/schedule-release")
+    def schedule_release(request: Request, body: ScheduledBody):
+        actor = identity(request, admin)
+        return ledger.schedule_release(actor["username"], body.id, body.release_at.timestamp())
+
     @app.post(BASE + "/launch")
     def launch(request: Request, body: LaunchBody):
 
@@ -1041,8 +1099,23 @@ class ControlledCore:
 
         self.core = core
         self.execution = create_execution_app(ledger)
+        self.ledger = ledger
+
+    async def release_loop(self):
+        while True:
+            await asyncio.to_thread(self.ledger.dispatch_scheduled)
+            await asyncio.sleep(1)
 
     async def __call__(self, scope, receive, send):
+
+        if scope["type"] == "lifespan" and self.ledger.enforcement_enabled():
+            task = asyncio.create_task(self.release_loop())
+            try:
+                await self.core(scope, receive, send)
+            finally:
+                task.cancel()
+                await asyncio.gather(task, return_exceptions=True)
+            return
 
         path = scope.get("path", "")
 

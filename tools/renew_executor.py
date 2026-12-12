@@ -1,12 +1,14 @@
 """Inspect or renew the scoped executor using a separately provisioned TokenRequest broker."""
 import argparse
 import base64
+from contextlib import contextmanager
 from datetime import datetime, timezone
 import fcntl
 import json
 import os
 from pathlib import Path
 import subprocess
+import stat
 import tempfile
 import time
 
@@ -30,7 +32,34 @@ def token_in(document):
     return document["users"][0]["user"]["token"]
 
 
-def renew(path, broker, threshold, namespace):
+@contextmanager
+def broker_config(executor, broker, projected_token, directory):
+    if projected_token is None:
+        if read_private_config(broker)["clusters"][0]["cluster"] != executor["clusters"][0]["cluster"]:
+            raise ValueError("Broker and executor API TLS configurations differ")
+        yield broker
+        return
+
+    # Kubelet rotates a projected token using symlink replacement. Read a
+    # single inode, and never put the token on a subprocess command line.
+    with projected_token.open("rb") as source:
+        mode = os.fstat(source.fileno()).st_mode
+        if not stat.S_ISREG(mode) or mode & 0o007:
+            raise PermissionError("Projected broker token must be a private regular file")
+        raw = source.read(16385)
+    if len(raw) > 16384:
+        raise ValueError("Projected broker token exceeds the expected size")
+    token = raw.decode("ascii").strip()
+    if expiration(token) <= time.time():
+        raise ValueError("Projected broker token is expired")
+    with tempfile.NamedTemporaryFile(mode="w", dir=directory) as config:
+        users = [{**executor["users"][0], "user": {"token": token}}]
+        json.dump({**executor, "users": users}, config)
+        config.flush()
+        yield config.name
+
+
+def renew(path, broker, threshold, namespace, *, projected_token=None):
     private_directory(path.parent)
     lock = os.open(path.with_name(path.name + ".lock"), os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
     with os.fdopen(lock, "rb") as handle:
@@ -38,15 +67,12 @@ def renew(path, broker, threshold, namespace):
         document = read_private_config(path)
         if expiration(token_in(document)) - time.time() > threshold:
             return False
-        # Require explicit TLS and a distinct, privately provisioned broker credential.
-        broker_document = read_private_config(broker)
-        if broker_document["clusters"][0]["cluster"] != document["clusters"][0]["cluster"]:
-            raise ValueError("Broker and executor API TLS configurations differ")
-        result = subprocess.run(
-            ["kubectl", "--kubeconfig", str(broker), "--request-timeout=8s", "-n", namespace,
-             "create", "token", SERVICE_ACCOUNT, "--duration=1h"],
-            capture_output=True, text=True, timeout=12, check=True,
-        )
+        with broker_config(document, broker, projected_token, path.parent) as credential:
+            result = subprocess.run(
+                ["kubectl", "--kubeconfig", str(credential), "--request-timeout=8s", "-n", namespace,
+                 "create", "token", SERVICE_ACCOUNT, "--duration=1h"],
+                capture_output=True, text=True, timeout=12, check=True,
+            )
         replacement = result.stdout.strip()
         if expiration(replacement) - time.time() <= threshold:
             raise ValueError("Replacement lifetime too short")
@@ -67,12 +93,16 @@ def renew(path, broker, threshold, namespace):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("executor", type=Path)
-    parser.add_argument("--broker", type=Path)
+    broker = parser.add_mutually_exclusive_group()
+    broker.add_argument("--broker", type=Path)
+    broker.add_argument("--projected-broker-token", type=Path)
     parser.add_argument("--namespace", choices=(NAMESPACE, MEASURED_NAMESPACE), default=NAMESPACE)
     parser.add_argument("--threshold", type=int, choices=range(60, 1801), metavar="SECONDS", default=900)
     args = parser.parse_args()
     try:
-        changed = renew(args.executor, args.broker, args.threshold, args.namespace) if args.broker else False
+        changed = renew(
+            args.executor, args.broker, args.threshold, args.namespace, projected_token=args.projected_broker_token,
+        ) if args.broker or args.projected_broker_token else False
         expires = expiration(token_in(read_private_config(args.executor)))
         remaining = expires - time.time()
         print(json.dumps({

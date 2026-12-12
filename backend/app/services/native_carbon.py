@@ -135,6 +135,20 @@ def make_record(meta, source_file, *, at=None):
             raise ValueError('UTC hourly alignment required')
         value = number(meta['carbon_intensity'])
         detail = {'consumption_method': text(meta['consumption_method'])}
+    elif kind == 'marginal':
+        if resolution != 'hourly' or meta.get('marginal_method_reviewed') is not True:
+            raise ValueError('Marginal dispatch method and hourly resolution must be reviewed')
+        if start.minute or start.second or start.microsecond:
+            raise ValueError('UTC hourly alignment required')
+        baseline_mwh = number(meta['baseline_mwh'])
+        incremental_mwh = number(meta['dispatch_mwh']) - baseline_mwh
+        incremental_kg = number(meta['dispatch_emissions_kg']) - number(meta['baseline_emissions_kg'])
+        if incremental_mwh <= 0 or incremental_kg < 0:
+            raise ValueError('Invalid incremental dispatch or emissions')
+        # kg/MWh has the same numeric magnitude as g/kWh.
+        value = incremental_kg / incremental_mwh
+        detail = {'marginal_method': text(meta['marginal_method']),
+                  'incremental_mwh': str(incremental_mwh), 'incremental_emissions_kg': str(incremental_kg)}
     else:
         raise ValueError('Unknown accounting basis')
     if value > 10000:

@@ -60,3 +60,17 @@ def test_dashboard_native_panel(monkeypatch,tmp_path):
     assert response.headers['cache-control']=='no-store'
     assert b'CNCIE' in response.body
     assert b'Carbon Intelligence Command Centre' in response.body
+
+
+def test_marginal_dispatch_remains_distinct_from_average(source, tmp_path):
+    m = meta()
+    m.update(accounting_basis="marginal", resolution="hourly", period_start="2026-12-06T10:00:00Z",
+             period_end="2026-12-06T11:00:00Z", published_at="2026-12-06T11:15:00Z",
+             marginal_method_reviewed=True, marginal_method="independent test dispatch",
+             baseline_mwh="100", dispatch_mwh="110", baseline_emissions_kg="1000",
+             dispatch_emissions_kg="3000")
+    result = make_record(m, source, at=AT)
+    assert Decimal(result["carbon_intensity"]) == 200
+    assert result["accounting_basis"] == "marginal" and not result["scheduler_eligible"]
+    save(result, tmp_path / "history.sqlite")
+    assert scheduler_inputs("IN-SO", at=AT, path=tmp_path / "history.sqlite") == (None, ())

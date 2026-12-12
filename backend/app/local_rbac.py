@@ -37,6 +37,7 @@ USERNAME_PATTERN = re.compile(r"[A-Za-z0-9_.-]{3,32}")
 
 READ_PATHS = {
     "/api/v1/health",
+    "/api/v1/original-proposal/nodes",
     "/api/v1/research/edge",
     "/api/v1/research/edge/host",
     "/api/v1/research/edge/history",
@@ -150,6 +151,11 @@ def permission_allowed(role, method, path):
         "/api/v1/research/edge/eviction",
         "/api/v1/research/edge/sla",
         "/api/v1/research/edge/cnsi",
+        "/api/v1/original-proposal/dag",
+        "/api/v1/original-proposal/cnsi",
+        "/api/v1/original-proposal/precision",
+        "/api/v1/original-proposal/calibration",
+        "/api/v1/original-proposal/migration",
     }:
 
         return role in {

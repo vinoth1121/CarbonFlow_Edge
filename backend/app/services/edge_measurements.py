@@ -29,14 +29,21 @@ def integrate_power(samples, *, max_gap=5.0):
 def gpu_power_snapshot():
     if not shutil.which('nvidia-smi'):return {}
     try:
-        r=subprocess.run(['nvidia-smi','--query-gpu=uuid,power.draw,temperature.gpu,utilization.gpu','--format=csv,noheader,nounits'],capture_output=True,text=True,timeout=2,check=True)
+        r=subprocess.run(['nvidia-smi','--query-gpu=uuid,power.draw,power.limit,temperature.gpu,utilization.gpu','--format=csv,noheader,nounits'],capture_output=True,text=True,timeout=2,check=True)
         result={}
         def numeric(x):
             try:return number(float(x),'sensor')
             except ValueError:return None
         for row in csv.reader(r.stdout.splitlines(),skipinitialspace=True):
-            if len(row)==4 and row[0].startswith('GPU-'):
-                result[row[0]]={'power_w':numeric(row[1]),'temperature_c':numeric(row[2]),'utilization_percent':numeric(row[3])}
+            if len(row) == 5 and row[0].startswith("GPU-"):
+                watts, limit = numeric(row[1]), numeric(row[2])
+                valid = watts is not None and limit is not None and limit > 0 and watts <= 1.25 * limit
+                result[row[0]] = {
+                    "power_w": watts if valid else None,
+                    "reported_power_w": watts, "reported_limit_w": limit,
+                    "power_qualified": valid,
+                    "temperature_c": numeric(row[3]), "utilization_percent": numeric(row[4]),
+                }
         return result
     except (OSError,subprocess.SubprocessError):return {}
 

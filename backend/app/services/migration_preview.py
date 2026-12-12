@@ -32,3 +32,40 @@ def preview(scenario: MigrationScenario, now: datetime):
     return {"net_saving_gco2e": str(saving), "policy_satisfied": not blockers,
             "blockers": blockers, "execution_authorized": False,
             "evidence_origin": "caller_supplied_unverified"}
+
+
+class RestartMigration(MigrationScenario):
+    """Account for measured restart and transfer before recommending a move."""
+
+    critical: bool
+    restartable: bool
+    target_ready: bool
+    checkpoint_bytes: int = Field(ge=0, le=10**15, strict=True)
+    available_bytes_per_second: Decimal = Field(gt=0, le=10**12)
+    network_joules_per_gib: Decimal = Field(ge=0, le=10**12)
+    restart_seconds: Decimal = Field(ge=0, le=86400)
+    checkpoint_seconds: Decimal = Field(ge=0, le=86400)
+    target_compute_seconds: Decimal = Field(gt=0, le=10**9)
+    checkpoint_restart_joules: Decimal = Field(ge=0, le=10**12)
+    overhead_intensity: Decimal = Field(ge=0, le=10000)
+    deadline: AwareDatetime
+
+
+def evaluate_restart(scenario: RestartMigration, now: datetime):
+    transfer_time = scenario.checkpoint_bytes / scenario.available_bytes_per_second
+    transfer_energy = scenario.checkpoint_bytes * scenario.network_joules_per_gib / (2**30)
+    overhead_energy = transfer_energy + scenario.checkpoint_restart_joules
+    overhead_carbon = overhead_energy * scenario.overhead_intensity / Decimal(3600000)
+    result = preview(scenario.model_copy(update={
+        "transfer_gco2e": scenario.transfer_gco2e + overhead_carbon,
+    }), now)
+    required = scenario.checkpoint_seconds + transfer_time + scenario.restart_seconds + scenario.target_compute_seconds
+    if scenario.critical or not scenario.restartable:
+        result["blockers"].append("protected_or_nonrestartable")
+    if not scenario.target_ready:
+        result["blockers"].append("target_unavailable")
+    if required > Decimal(str((scenario.deadline - now).total_seconds())):
+        result["blockers"].append("deadline")
+    return {**result, "policy_satisfied": not result["blockers"],
+            "transfer_seconds": str(transfer_time), "overhead_joules": str(overhead_energy),
+            "overhead_gco2e": str(overhead_carbon), "required_seconds": str(required)}

@@ -275,3 +275,8 @@ from backend.app.cncie_research_api import (
 )
 
 app.include_router(cncie_research_router)
+
+
+from backend.app.api.routes.original_proposal import router as original_proposal_router
+
+app.include_router(original_proposal_router, prefix="/api/v1")
