@@ -29,4 +29,9 @@ Paths in the implementation and tests columns are relative to the repository. Th
 
 ## Release acceptance
 
-The exact candidate release is identified by the annotated tag `carbonflow-v2026.12.12-proposal`. Physical evidence remains bounded to the workloads above. This report records any software commissioning or physical qualification that remains open.
+- Release `carbonflow-v2026.12.12-proposal` points to exact deployed commit `39e6ff55c23fc10bd3fbd964f4b1cce1f336c835`. This report records acceptance after publication without moving the release tag.
+- The exact candidate passed **1,631 tests** locally, with zero failures or skips. Dependency consistency passed. JUnit evidence is in `/tmp/carbonflow-original.pMxnKVDv/final-regression.xml`.
+- [GitHub Actions run 48971598573](https://github.com/vinoth1121/CarbonFlow_Edge/actions/runs/48971598573) passed both `regression` and `release_delivery` at that commit. The local archive SHA-256 is `42b1eae92d781789e05681f9a3fe1938d3e0f719f8ee0ab176033e756bc4d4cb`.
+- The rollback-capable manager backed up the deployment metadata, verified the archive and existing certificate, and promoted release directory `39e6ff55c23f-j1m1agdq`. The service is active and loopback-only on port 8004. With TLS verification successful, login returned 200 and anonymous workloads, controlled execution and the new node inventory route returned 401. Port 8002 remains closed.
+- A fresh physical GPU read reported 590.01 W with no limit available through the driver query. The collector discarded the reading. The battery reported 100% on AC from Linux sysfs, so a fresh physical low-SoC trigger was unavailable. Earlier physical CPU and CUDA acceptance evidence passed its recorded SHA-256 checks.
+- Production execution is still in preview. The candidate does not commission automatic battery suspension, executable carbon-aware DAGs, checkpoint restoration or cross-node migration. Scenario-based precision, renewable, energy calibration and CNSI results cannot replace the required physical and independent evidence.
