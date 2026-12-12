@@ -1,0 +1,10 @@
+[Unit]
+Description=CarbonFlow approved battery enforcement for %i
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/carbonflow-edge/release.env
+ExecStart=/usr/bin/bash -c 'cd "$$CARBONFLOW_RELEASE_DIR" && exec .venv/bin/python -m tools.edge_battery_enforce --policy "$$1" --kubeconfig "$$2"' carbonflow %h/.config/carbonflow-edge/battery/%i.json %h/.config/carbonflow-edge/battery/%i.kubeconfig
+UMask=0077
+NoNewPrivileges=true
+TimeoutStartSec=60

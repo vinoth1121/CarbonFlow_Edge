@@ -1,0 +1,10 @@
+[Unit]
+Description=Sample and reconcile the approved CarbonFlow battery Job %i
+
+[Timer]
+OnStartupSec=30s
+OnUnitInactiveSec=30s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

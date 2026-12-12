@@ -1,0 +1,102 @@
+"""Checkpoint protocol for the fixed FP32 matrix workload."""
+import hashlib
+import hmac
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import stat
+import tempfile
+
+import torch
+
+RUN = os.environ["CF_RUN"]
+DEVICE = os.environ["CF_DEVICE"]
+ROOT = Path("/checkpoint")
+STEPS = 768
+if not re.fullmatch("[a-f0-9]{32}", RUN) or DEVICE not in {"cpu", "cuda"}:
+    raise ValueError("Unsupported workload identity")
+DESTINATION = ROOT / (RUN + ".json")
+SIGNATURE = "fp32-1536x1536-seed42-v1"
+
+
+def checksum(progress):
+    return hashlib.sha256(f"{SIGNATURE}:{RUN}:{progress}".encode()).hexdigest()
+
+
+def restore():
+    try:
+        fd = os.open(DESTINATION, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    except FileNotFoundError:
+        if os.environ["CF_RESTORE"] == "1":
+            raise ValueError("Required checkpoint is unavailable")
+        return 0
+    with os.fdopen(fd, "rb") as source:
+        if not stat.S_ISREG(os.fstat(source.fileno()).st_mode):
+            raise ValueError("Checkpoint is not a regular file")
+        data = source.read(4097)
+    if len(data) > 4096:
+        raise ValueError("Checkpoint is oversized")
+    record = json.loads(data)
+    progress = record["completed"]
+    if (record["run"] != RUN or record["signature"] != SIGNATURE or
+            type(progress) is not int or not 0 <= progress <= STEPS or
+            not hmac.compare_digest(record["sha256"], checksum(progress))):
+        raise ValueError("Checkpoint identity or integrity failure")
+    return progress
+
+
+def save(progress):
+    fd, name = tempfile.mkstemp(dir=ROOT, prefix=RUN + "-")
+    try:
+        with os.fdopen(fd, "w") as output:
+            json.dump({"run": RUN, "signature": SIGNATURE, "completed": progress,
+                       "sha256": checksum(progress)}, output)
+            output.flush()
+            os.fsync(output.fileno())
+        os.replace(name, DESTINATION)
+        directory = os.open(ROOT, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(directory)
+        finally:
+            os.close(directory)
+    finally:
+        Path(name).unlink(missing_ok=True)
+
+
+stopping = False
+
+
+def stop(signum, frame):
+    global stopping
+    stopping = True
+
+
+signal.signal(signal.SIGTERM, stop)
+torch.set_num_threads(2)
+torch.set_num_interop_threads(1)
+torch.backends.cuda.matmul.allow_tf32 = False
+torch.manual_seed(42)
+a, b = torch.rand((1536, 1536)), torch.rand((1536, 1536))
+reference = a @ b
+a, b = a.to(DEVICE), b.to(DEVICE)
+
+progress = restore()
+print(json.dumps({"checkpoint_run": RUN, "restored_iterations": progress}), flush=True)
+save(progress)
+while progress < STEPS and not stopping:
+    result = a @ b
+    if DEVICE == "cuda":
+        torch.cuda.synchronize()
+    progress += 1
+    if progress % 8 == 0 or stopping:
+        if not torch.allclose(reference, result.cpu(), rtol=1e-4, atol=1e-4):
+            raise ValueError("Checkpoint output failed verification")
+        save(progress)
+
+if progress < STEPS:
+    raise SystemExit(75)
+if not torch.allclose(reference, (a @ b).cpu(), rtol=1e-4, atol=1e-4):
+    raise ValueError("Restored output failed verification")
+print(json.dumps({"checkpoint_run": RUN, "iterations": STEPS, "outputs_match": True}), flush=True)

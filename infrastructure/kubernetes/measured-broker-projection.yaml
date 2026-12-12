@@ -1,0 +1,17 @@
+# Pod spec fragment for the measured broker container in carbonflow-measured.
+# Mount only in the container running tools.renew_executor.
+serviceAccountName: carbonflow-executor-token-broker
+automountServiceAccountToken: false
+volumes:
+  - name: broker-identity
+    projected:
+      defaultMode: 0440
+      sources:
+        - serviceAccountToken:
+            path: token
+            expirationSeconds: 3600
+        - configMap:
+            name: kube-root-ca.crt
+            items:
+              - key: ca.crt
+                path: ca.crt

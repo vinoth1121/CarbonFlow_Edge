@@ -22,6 +22,7 @@ from fastapi.responses import HTMLResponse
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StrictBool
 
 from backend.app import local_auth as auth
+from backend.app.services import dag_execution
 
 
 BASE = "/api/v1/controlled-execution"
@@ -63,6 +64,8 @@ READ_PATHS = {
 ADMIN_PATHS = {
     BASE + "/approve",
     BASE + "/schedule-release",
+    BASE + "/dag/approve",
+    BASE + "/dag/status",
     BASE + "/launch",
     BASE + "/lock",
     BASE + "/cancel",
@@ -418,6 +421,8 @@ class Ledger:
                     "approval_revoked_on_restart",
                 )
 
+        self.dags = dag_execution.ExecutionDAGs(self)
+
     @contextmanager
     def transaction(self):
 
@@ -524,6 +529,8 @@ class Ledger:
                 )
 
             if locked:
+                for workflow in db.execute("SELECT id FROM measured_dags WHERE state = 'running'").fetchall():
+                    self.dags.finish(db, workflow["id"], "locked")
 
                 rows = db.execute("""
                     SELECT id FROM requests
@@ -554,6 +561,8 @@ class Ledger:
 
         with self.transaction() as db:
 
+            require(db.execute("SELECT 1 FROM measured_dags WHERE state = 'running'").fetchone() is None,
+                    "An approved DAG reserves the execution lane")
             placeholders = ",".join(
                 "?" for _ in ACTIVE_STATES
             )
@@ -1055,6 +1064,19 @@ def create_execution_app(ledger):
             body.id,
         )
 
+    @app.post(BASE + "/dag/approve")
+    def approve_dag(request: Request, body: dag_execution.MeasuredDAG):
+        actor = identity(request, admin)
+        try:
+            return ledger.dags.approve(actor["username"], body)
+        except (OSError, ValueError, KeyError, TypeError, ArithmeticError) as exc:
+            raise HTTPException(422, "DAG or qualified scheduling evidence is invalid") from exc
+
+    @app.post(BASE + "/dag/status")
+    def dag_status(request: Request, body: RequestBody):
+        identity(request, admin)
+        return ledger.dags.status(body.id)
+
     @app.post(BASE + "/schedule-release")
     def schedule_release(request: Request, body: ScheduledBody):
         actor = identity(request, admin)
@@ -1103,6 +1125,7 @@ class ControlledCore:
 
     async def release_loop(self):
         while True:
+            await asyncio.to_thread(self.ledger.dags.tick)
             await asyncio.to_thread(self.ledger.dispatch_scheduled)
             await asyncio.sleep(1)
 

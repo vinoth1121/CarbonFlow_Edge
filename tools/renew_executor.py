@@ -59,14 +59,41 @@ def broker_config(executor, broker, projected_token, directory):
         yield config.name
 
 
-def renew(path, broker, threshold, namespace, *, projected_token=None):
+def bootstrap_config(server, ca_path):
+    from urllib.parse import urlsplit
+
+    endpoint = urlsplit(server)
+    if (endpoint.scheme != "https" or not endpoint.hostname or endpoint.username or endpoint.password
+            or endpoint.path not in ("", "/") or endpoint.query or endpoint.fragment):
+        raise ValueError("Explicit HTTPS Kubernetes server required")
+    with ca_path.open("rb") as source:
+        ca = source.read(16385)
+    if len(ca) > 16384 or b"-----BEGIN CERTIFICATE-----" not in ca:
+        raise ValueError("Trusted Kubernetes CA certificate required")
+    return {
+        "apiVersion": "v1", "kind": "Config", "current-context": "scoped",
+        "clusters": [{"name": "cluster", "cluster": {
+            "server": server, "certificate-authority-data": base64.b64encode(ca).decode("ascii"),
+        }}],
+        "users": [{"name": "executor", "user": {"token": ""}}],
+        "contexts": [{"name": "scoped", "context": {"cluster": "cluster", "user": "executor"}}],
+    }
+
+
+def renew(path, broker, threshold, namespace, *, projected_token=None, bootstrap=None):
     private_directory(path.parent)
     lock = os.open(path.with_name(path.name + ".lock"), os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
     with os.fdopen(lock, "rb") as handle:
         fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        document = read_private_config(path)
-        if expiration(token_in(document)) - time.time() > threshold:
-            return False
+        try:
+            document = read_private_config(path)
+        except FileNotFoundError:
+            if bootstrap is None or projected_token is None:
+                raise
+            document = bootstrap_config(*bootstrap)
+        else:
+            if expiration(token_in(document)) - time.time() > threshold:
+                return False
         with broker_config(document, broker, projected_token, path.parent) as credential:
             result = subprocess.run(
                 ["kubectl", "--kubeconfig", str(credential), "--request-timeout=8s", "-n", namespace,
@@ -98,10 +125,18 @@ def main():
     broker.add_argument("--projected-broker-token", type=Path)
     parser.add_argument("--namespace", choices=(NAMESPACE, MEASURED_NAMESPACE), default=NAMESPACE)
     parser.add_argument("--threshold", type=int, choices=range(60, 1801), metavar="SECONDS", default=900)
+    parser.add_argument("--bootstrap-server")
+    parser.add_argument("--bootstrap-ca", type=Path)
     args = parser.parse_args()
+    if bool(args.bootstrap_server) != bool(args.bootstrap_ca) or (
+        args.bootstrap_server and not args.projected_broker_token
+    ):
+        parser.error("Bootstrap requires server, CA, and projected broker token")
+    bootstrap = (args.bootstrap_server, args.bootstrap_ca) if args.bootstrap_server else None
     try:
         changed = renew(
-            args.executor, args.broker, args.threshold, args.namespace, projected_token=args.projected_broker_token,
+            args.executor, args.broker, args.threshold, args.namespace,
+            projected_token=args.projected_broker_token, bootstrap=bootstrap,
         ) if args.broker or args.projected_broker_token else False
         expires = expiration(token_in(read_private_config(args.executor)))
         remaining = expires - time.time()

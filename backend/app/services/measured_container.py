@@ -115,6 +115,7 @@ def recommend(deadline_seconds, profiles=tuple(PROFILES), *, now=None, green_cor
     return {
         "profile": candidate.execution_profile,
         "node": candidate.node.node_name,
+        "region": candidate.node.region,
         "estimated_end_to_end_seconds": candidate.estimated_runtime_seconds,
         "deadline": deadline.timestamp(),
         "reason": result.decision_reason,
