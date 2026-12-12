@@ -51,6 +51,8 @@ exec ./.venv/bin/python -m uvicorn \
     backend.app.secure_entrypoint:app \
     --host 127.0.0.1 \
     --port 8004 \
+    --ssl-certfile "$ROOT/.carbonflow-tls/server.crt" \
+    --ssl-keyfile "$ROOT/.carbonflow-tls/server.key" \
     --workers 1 \
     --no-proxy-headers \
     --no-server-header \
