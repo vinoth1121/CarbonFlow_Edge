@@ -13,7 +13,7 @@ import sqlite3
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from backend.app.local_auth import private_directory
-from backend.app.services import checkpoint_job
+from backend.app.services import checkpoint_job, source_fencing
 from backend.app.services.dag_execution import private_json
 from backend.app.services.edge_recovery import owned_pods
 from backend.app.services.migration_preview import RestartMigration, evaluate_restart
@@ -29,6 +29,7 @@ class Policy(BaseModel):
     start_by: AwareDatetime
     migration: RestartMigration
     device: str = Field(pattern=r"^(cpu|cuda)$")
+    fence_key_sha256: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
 
 
 def qualification(policy, inventory, now):
@@ -90,17 +91,24 @@ def transition(db, run, state, job_uid=None):
     db.commit()
 
 
-def reconcile(db, policy, api, placements, eligible, now, *, start=False):
+def reconcile(db, policy, api, placements, eligible, now, *, start=False, source_unreachable=False, fence=None):
     """Journal before every write. An uncertain create is never repeated."""
     run = policy.run
     ns = checkpoint_job.NAMESPACE
     db.execute("CREATE TABLE IF NOT EXISTS migration_scope (run TEXT PRIMARY KEY, digest TEXT NOT NULL)")
+    db.execute("CREATE TABLE IF NOT EXISTS failover_fence (id TEXT PRIMARY KEY, run TEXT UNIQUE NOT NULL)")
     scope = db.execute("SELECT digest FROM migration_scope WHERE run = ?", (run,)).fetchone()
     digest = hashlib.sha256(policy.model_dump_json().encode()).hexdigest()
     if scope is not None and scope[0] != digest:
         raise ValueError("Migration policy changed after fencing authorization")
     record = db.execute("SELECT state FROM progress WHERE run = ? ORDER BY seq DESC LIMIT 1", (run,)).fetchone()
     state = record[0] if record else "new"
+    fence_binding = db.execute("SELECT id FROM failover_fence WHERE run = ?", (run,)).fetchone()
+    hard_fence = fence is not None and (
+        fence.run == run and fence.job_uid == policy.source_uid and fence.held
+        and fence.observed_at <= now < fence.valid_until
+    ) and (fence_binding is None or fence_binding[0] == fence.fence_id)
+    requires_fence = source_unreachable or fence_binding is not None
     source_expected = checkpoint_job.manifest(run, "source", placements[policy.migration.current_node], policy.device)
     target_expected = checkpoint_job.manifest(run, "target", placements[policy.migration.target_node], policy.device)
 
@@ -133,7 +141,7 @@ def reconcile(db, policy, api, placements, eligible, now, *, start=False):
         persist("source_creating")
         api("create", "-f", "-", data=source_expected)
         return persist("source_running")
-    if state in ("completed", "rolled_back", "source_completed"):
+    if state in ("completed", "rolled_back", "source_completed", "target_failed_source_fenced"):
         return state
     if not policy.source_uid:
         raise ValueError("Approve exact source Job UID before migration")
@@ -142,21 +150,33 @@ def reconcile(db, policy, api, placements, eligible, now, *, start=False):
     source_pods = api("get", "pods", "-l", f"batch.kubernetes.io/job-name={source['metadata']['name']}")["items"]
 
     if state in ("new", "source_running", "source_creating"):
+        if requires_fence and not hard_fence:
+            return "unreachable_source_fence_unverified"
         if condition(source, "Complete"):
             return persist("source_completed")
-        if (now >= policy.start_by or source["spec"]["suspend"] or condition(source, "Failed")
-                or not source.get("status", {}).get("active")
+        if (now >= policy.start_by or (
+                    not hard_fence and (source["spec"]["suspend"] or condition(source, "Failed")
+                                        or not source.get("status", {}).get("active"))
+                )
                 or not fits_wall_deadline or not eligible[policy.migration.target_node]
                 or not evaluate_restart(policy.migration, now)["policy_satisfied"]):
             raise ValueError("Source or migration policy is ineligible")
         db.execute("INSERT INTO migration_scope VALUES (?, ?)", (run, digest))
+        if hard_fence:
+            db.execute("INSERT INTO failover_fence VALUES (?, ?)", (fence.fence_id, run))
+            if source["spec"]["suspend"]:
+                return persist("source_suspending")
         return patch(source, True, "source_suspending")
     if state == "source_suspending":
-        if not source["spec"]["suspend"] or not quiescent(source, source_pods):
+        if requires_fence and not hard_fence:
+            return "unreachable_source_fence_unverified"
+        if not source["spec"]["suspend"] or (not hard_fence and not quiescent(source, source_pods)):
             return "waiting_for_source_fence"
+        if hard_fence and fence_binding is None:
+            db.execute("INSERT INTO failover_fence VALUES (?, ?)", (fence.fence_id, run))
         if (now >= policy.start_by or not fits_wall_deadline or not eligible[policy.migration.target_node]
                 or not evaluate_restart(policy.migration, now)["policy_satisfied"]):
-            if fits_wall_deadline and eligible[policy.migration.current_node]:
+            if not requires_fence and not hard_fence and fits_wall_deadline and eligible[policy.migration.current_node]:
                 return patch(source, False, "source_rolling_back")
             return "source_fenced_rollback_requires_capacity_and_deadline"
         persist("target_creating")
@@ -176,6 +196,8 @@ def reconcile(db, policy, api, placements, eligible, now, *, start=False):
             return persist("completed")
         target_pods = api("get", "pods", "-l", f"batch.kubernetes.io/job-name={target['metadata']['name']}")["items"]
         if condition(target, "Failed") and quiescent(target, target_pods):
+            if requires_fence or hard_fence:
+                return persist("target_failed_source_fenced")
             if (source["spec"]["suspend"] and quiescent(source, source_pods)
                     and fits_wall_deadline and eligible[policy.migration.current_node]):
                 return patch(source, False, "source_rolling_back")
@@ -193,11 +215,34 @@ def main():
     parser.add_argument("--kubeconfig", required=True, type=Path)
     parser.add_argument("--journal", required=True, type=Path)
     parser.add_argument("--start", action="store_true")
+    parser.add_argument("--fence-attestation", type=Path)
+    parser.add_argument("--fence-public-key", type=Path)
     args = parser.parse_args()
     policy = Policy.model_validate(private_json(args.policy))
     now = datetime.now(timezone.utc)
     snapshot = private_json(STATE / "measured-inventory.json", 4 * 1024**2)
     placements, eligible = qualification(policy, snapshot, now)
+    source = next(
+        (node for node in snapshot["nodes"] if node["metadata"]["name"] == policy.migration.current_node),
+        None,
+    )
+    source_node = next(
+        node for node in environments().values() if node["node_name"] == policy.migration.current_node
+    )
+    if source is not None and source["metadata"].get("uid") != source_node["node_uid"]:
+        raise ValueError("Source node identity changed")
+    source_unreachable = source is None or not any(
+        condition["type"] == "Ready" and condition.get("status") == "True"
+        for condition in source["status"].get("conditions", ())
+    )
+    fence = None
+    if args.fence_attestation or args.fence_public_key:
+        if not (args.fence_attestation and args.fence_public_key and policy.fence_key_sha256):
+            parser.error("Attestation, public key and enrolled key digest are required")
+        fence = source_fencing.read_attestation(
+            args.fence_attestation, args.fence_public_key, policy.fence_key_sha256, now,
+            node_uid=source_node["node_uid"], job_uid=policy.source_uid, run=policy.run,
+        )
     private_directory(args.journal.parent)
 
     def api(*argv, data=None):
@@ -229,7 +274,10 @@ def main():
         fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
         with closing(sqlite3.connect(args.journal, timeout=5)) as db:
             db.execute("CREATE TABLE IF NOT EXISTS progress (seq INTEGER PRIMARY KEY, run TEXT, state TEXT, job_uid TEXT, at TEXT DEFAULT CURRENT_TIMESTAMP)")
-            print(reconcile(db, policy, api, placements, eligible, now, start=args.start))
+            print(reconcile(
+                db, policy, api, placements, eligible, now, start=args.start,
+                source_unreachable=source_unreachable, fence=fence,
+            ))
 
 
 if __name__ == "__main__":
