@@ -28,12 +28,9 @@ if os.environ.get(
     )
 
 
-if os.environ.get(
-    "CARBONFLOW_CONTROLLED_MODE", "preview"
-) != "preview":
-    raise RuntimeError(
-        "Live execution requires separate provisioning"
-    )
+from backend.app.controlled_adapter import (
+    build_controlled_adapter,
+)
 
 
 administrator_credentials = load_credentials()
@@ -45,7 +42,7 @@ core_application.state.edge_history_enabled = True
 
 execution_ledger = Ledger(
     LEDGER_PATH,
-    PreviewAdapter(),
+    build_controlled_adapter(),
 )
 
 controlled_application = ControlledCore(

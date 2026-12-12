@@ -17,7 +17,7 @@ unset ELECTRICITY_MAPS_TOKEN CARBONFLOW_ACTUAL_FEED CARBONFLOW_FORECAST_FEED
 export CARBONFLOW_CARBON_MODE=native
 
 # Always enforce safe local application mode.
-export CARBONFLOW_CONTROLLED_MODE=preview
+export CARBONFLOW_CONTROLLED_MODE="${CARBONFLOW_CONTROLLED_MODE:-preview}"
 export CARBONFLOW_ENABLE_EXPERIMENTAL_BENCHMARKS=0
 
 test -x .venv/bin/python
@@ -42,7 +42,7 @@ curl --noproxy '*' \
 
 echo
 echo "Starting CarbonFlow-Edge..."
-echo "Execution mode: PREVIEW ONLY"
+echo "Execution mode: $CARBONFLOW_CONTROLLED_MODE"
 echo "Experimental execution: DISABLED"
 echo "Dashboard: http://localhost:8004/auth/login"
 echo "Press Ctrl+C to stop the server."
